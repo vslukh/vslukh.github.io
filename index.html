@@ -7621,6 +7621,9 @@ function socBox(id){
 }
 
 const BOOK='https://t.me/vslukh_help';
+/* Каждая кнопка заявки открывает Telegram с готовым текстом: что нужно и откуда пришли */
+const tgLink=(want,from,...more)=>BOOK+'?text='+encodeURIComponent([`Привет! ${want}`,...more,`Откуда: ${from}`,'Мой аккаунт: '].join('\n'));
+let cpFrom='';
 function about(){
  const cases=[
   {t:'Йога с Дашей',a:'dasha',w:'Январь — май 2026 · преподаватель йоги',
@@ -7662,8 +7665,8 @@ function about(){
   <h2>Разберём ваш SMM по косточкам</h2>
   <p class="sub">Без «осталось два места» и «успешного успеха». Смотрим на ваши соцсети и решаем, что делать дальше.</p>
   <div class="opts">
-   <div class="opt"><h3>Разбор аккаунта</h3><p>Посмотрю профиль, контент и статистику. Покажу, что мешает расти и что исправить в первую очередь.</p><a class="ab-btn" href="${BOOK}" target="_blank" rel="noopener">Записаться на разбор</a></div>
-   <div class="opt"><h3>Консультация</h3><p>Отвечу на ваши вопросы: с чего начать, как выбрать тон общения, что снимать и как читать аналитику.</p><a class="ab-btn" href="${BOOK}" target="_blank" rel="noopener">Записаться на консультацию</a></div>
+   <div class="opt"><h3>Разбор аккаунта</h3><p>Посмотрю профиль, контент и статистику. Покажу, что мешает расти и что исправить в первую очередь.</p><a class="ab-btn" href="${tgLink('Хочу получить разбор аккаунта.','сайт «Вслух», страница «Об авторе»','Что беспокоит: ')}" target="_blank" rel="noopener">Записаться на разбор</a></div>
+   <div class="opt"><h3>Консультация</h3><p>Отвечу на ваши вопросы: с чего начать, как выбрать тон общения, что снимать и как читать аналитику.</p><a class="ab-btn" href="${tgLink('Хочу получить консультацию по SMM.','сайт «Вслух», страница «Об авторе»','Мой вопрос: ')}" target="_blank" rel="noopener">Записаться на консультацию</a></div>
   </div>
  </div></div></section>
  <section class="band"><div class="wrap">
@@ -7683,7 +7686,7 @@ const CP=[
 {"t":"Магазин одежды","d":[["Клип, 15 секунд","Одна вещь, три образа","Один ракурс в полный рост, смена образа по хлопку.","Один [пиджак]: офис, прогулка, ужин","Собрали три образа с одной вещью. Размеры и замеры в комментариях. Какой ваш: 1, 2 или 3?",["Распаковка новинок","Опрос: «Образ 1 или 2?»","Часы работы и адрес"]],["Карусель, 5 карточек","Как выбрать размер","Замеры сантиметром на вещи, одна вещь на двух разных фигурах.","Между S и M? Смотрите сюда","Показываем, что измерить дома, и как вещь сидит на росте [160] и [175]. Напишите свои замеры, подскажем размер.",["Перепост: «Сохраните таблицу»","Вещь в движении на двух девушках","Окошко: «Рост и обычный размер? Подберём»"]]]},
 {"t":"Ремонт и интерьер","d":[["Клип, 20 секунд","Было и стало","Одна точка съёмки до ремонта и после. Проход по комнате.","Эта кухня [5,5 метров]. Смотрите, что вышло","Задача: [уместить стол на четверых]. Решение в ролике. Срок: [7 недель]. Что бы вы сделали иначе?",["Фото «до»: «Что бы вы поменяли первым?»","Результат с того же места","Какой объект в работе сейчас"]],["Карусель, 6 карточек","Где нельзя экономить","Электрика, трубы, стяжка: настоящие фото с объекта.","Сэкономите здесь, потом переделаете всё","Три места, где дешевле сделать сразу. И два, где можно сберечь деньги. Сохраните до начала ремонта.",["Перепост: «Отправьте тем, кто начинает ремонт»","Тест: «Сколько розеток нужно на кухне?»","Ответ и схема от руки"]]]}];
 let cpN=0;
-const cpLink=n=>BOOK+'?text='+encodeURIComponent(`Здравствуйте! Хочу контент-план на неделю с сайта «Вслух».\nНиша: ${n<CP.length?CP[n].t:''}\nМой аккаунт: `);
+const cpLink=n=>tgLink(n<CP.length?'Хочу получить контент-план на неделю.':'Хочу получить контент-план на неделю. Моей ниши нет в списке.','сайт «Вслух», '+(cpFrom?`материал «${cpFrom}»`:'главная страница'),'Ниша: '+(n<CP.length?CP[n].t:''));
 function cpOut(){
  const p=CP[cpN];
  const days=p?`<div class="cp-days">${p.d.map((d,i)=>`<article class="cp-day"><p class="cp-top"><span>${i?'Вторник':'Понедельник'}</span>${d[0]}</p><h3>${d[1]}</h3><dl><dt>Что снять</dt><dd>${d[2]}</dd><dt>Текст на экране</dt><dd><b>${d[3]}</b></dd><dt>Подпись</dt><dd>${d[4]}</dd><dt>Сторис</dt><dd><ol>${d[5].map(x=>`<li>${x}</li>`).join('')}</ol></dd></dl></article>`).join('')}</div>`:'';
@@ -7835,6 +7838,7 @@ function drawHits(){
 
 function render(){
  const h=location.hash.slice(1)||'home';
+ if(h!=='plan')cpFrom='';
  let html;
  if(h.startsWith('s-')) html=section(h.slice(2));
  else if(h.startsWith('r-')) html=routePage(h.slice(2));
@@ -7849,7 +7853,7 @@ function render(){
  if(h==='routes'||h==='plan'){const r=$('#'+h);r&&r.scrollIntoView()}
 }
 
-document.addEventListener('click',e=>{const cb=e.target.closest('[data-cp]');if(cb){cpN=+cb.dataset.cp;$('#cp').innerHTML=cpOut();$(`[data-cp="${cpN}"]`).focus({preventScroll:true});return}const pa=e.target.closest('.pall button');if(pa){const d=[...document.querySelectorAll('.pex')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);pa.textContent=o?'Свернуть все примеры':'Раскрыть все примеры';return}const hb=$('#hits');if(hb&&!e.target.closest('.search'))hb.hidden=true;
+document.addEventListener('click',e=>{if(e.target.closest('.cp-strip'))cpFrom=A[location.hash.slice(3)]?.t||'';const cb=e.target.closest('[data-cp]');if(cb){cpN=+cb.dataset.cp;$('#cp').innerHTML=cpOut();$(`[data-cp="${cpN}"]`).focus({preventScroll:true});return}const pa=e.target.closest('.pall button');if(pa){const d=[...document.querySelectorAll('.pex')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);pa.textContent=o?'Свернуть все примеры':'Раскрыть все примеры';return}const hb=$('#hits');if(hb&&!e.target.closest('.search'))hb.hidden=true;
  const b=e.target.closest('[data-q]');
  if(b){st.ans[+b.dataset.q]=+b.dataset.v;drawTest();snap();return}
  if(e.target.id==='treset'){st.ans=[];drawTest();snap()}
