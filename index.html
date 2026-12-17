@@ -222,6 +222,9 @@ body.lock{overflow:hidden}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 26px}.dl a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--lime);border-radius:14px;padding:12px 14px;color:inherit}.dl a:hover{border-color:var(--bl)}.dl b{font-size:15px;line-height:1.3}.dl i{flex:none;font-style:normal;font-weight:700;color:var(--bl)}
 .sw{background:var(--soft);border-radius:18px;padding:18px 20px;margin:14px 0}.sw p{margin:8px 0}.sw-h{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}.sw-h b{font-size:20px;margin-right:6px}.sw-h span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--mute)}.sw-h span:last-child{background:var(--lime);color:#15151c}.sw-l{font-weight:700;margin-bottom:0}.sw-ru{font-size:15px;color:var(--mute)}.sw-v{display:grid;gap:8px;margin-top:12px}.sw-v a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border-radius:12px;padding:10px 12px;border:1.5px solid transparent}.sw-v a:hover{border-color:var(--bl)}.sw-v i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}.sw-v span{display:flex;flex-direction:column;min-width:0}.sw-v b{font-size:15px;white-space:normal}.sw-v small{font-size:13px;color:var(--mute)}
 .rother{display:flex;flex-wrap:wrap;gap:8px}.rother a{text-decoration:none;border:1.5px solid var(--bl);color:var(--bl);padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px}.rother a:hover{background:var(--bl);color:#fff}
+.rf-lead{max-width:640px;margin:0 0 18px}.rf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.rf-c{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;min-width:0}.rf-n{font-weight:700;font-size:18px;color:var(--bl);text-decoration:none;overflow-wrap:anywhere}.rf-n:hover{text-decoration:underline}.rf-c small{color:var(--mute);margin-top:2px}
+.rf-r{display:block;margin:14px 0 12px;padding:12px 14px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}.rf-r b{display:block;line-height:1.3}.rf-r span{display:block;font-size:14px;color:var(--mute);margin-top:4px}.rf-r:hover b{text-decoration:underline}.rf-c p{margin:0;font-size:15px}.rf-note{font-size:14px;color:var(--mute);margin-top:16px}
 .rsteps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .rsteps a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;border-radius:18px;background:var(--card);text-decoration:none;color:inherit}
 .rsteps a:hover b{text-decoration:underline}
@@ -487,6 +490,39 @@ const R=[
  {id:'ugc',t:'UGC-креатор',d:'Снимаете ролики для брендов: сценарии, хуки, съёмка, монтаж, портфолио, цены и договоры.',m:['ugc','ugc-creator','video-basics','video-script','hooks-gallery','software','clips','video-editing','visual-gallery','pricing','contract-blogger','copyright','marking']},
  {id:'business',t:'Продвигаю свой бизнес',d:'Для собственников: что даёт SMM, как поставить задачу, найти подрядчика, оценить результат и не нарушить закон.',m:['role','task','audience','platforms-overview','sell-content','reviews','biz-find','biz-eval','budget','metrics-funnel','is-ad','marking']}
 ];
+/* Бонус маршрутов: [ник, ниша, рилс, название рилса, просмотры, что взять себе] */
+const REF={
+ newbie:[
+  ['smmashaa','Обучение SMM, Петербург','DgR8QIMAy21','Урок № 9: типы контента','108 тыс.','Сериал из коротких уроков в одном оформлении: увидел один — ищешь остальные.'],
+  ['yafarov.smm','SMM-стратег','DeLF7EsohXX','Реально классные люди из СММ','42 тыс.','Подборка, которую хочется сохранить. Аккаунт небольшой, а ролик разошёлся далеко за его пределы.'],
+  ['iamagency.smm','SMM-агентство','DfgQ9r7NTuN','8 ситуаций, где застревает новичок','2,8 тыс.','Чистая вёрстка обложек: крупный заголовок, много воздуха, ничего лишнего.']],
+ deeper:[
+  ['lesha_grigorkin','Директор по маркетингу','Dge9T_6sNAe','Себестоимость фрилансера','476 тыс.','Сложная тема через простую рисованную историю.'],
+  ['thirdegg1','Контент-агентство «Третье яйцо»','DgpmDfQBjRb','Ты — бусинка!','189 тыс.','Свои персонажи и ролик, который хочется переслать.'],
+  ['vrekmedia','Контент-агентство','DEEtE3wNHoO','Сериал «Стажёр»','604 тыс.','Вертикальный сериал вместо рассказа об агентстве.'],
+  ['spotlabmedia','Рекламное агентство','DZ-LXRQs9N9','Топ идей для офиса от сотрудников','465 тыс.','Команда становится героями, и за ней интересно следить.'],
+  ['aviasales','Сервис авиабилетов','DGBPDLVi6Ad','Почему сммщики Авиасейлс такие гении???','5 млн','Голос бренда, который узнаётся и без логотипа.']],
+ blog:[
+  ['makc_galishnikov','Шеф-повар','DgmYDP7AmJa','Хрустящий мандарин в шоколаде','676 тыс.','Крупный план в первом кадре, а весь рецепт — в подписи.'],
+  ['alisa_anglichanka','Репетитор английского','DbBV2t-sdkn','Слова для аэропорта','128 тыс.','Зритель проверяет себя и пишет ответы в комментариях.']],
+ ugc:[
+  ['yankovskiyk','Видеограф, Казань','DebVF3hqLz6','Кот на роликах','1,7 млн','Съёмка и цвет, а ещё смешные сюжеты с нейросетями.'],
+  ['nastyaprougc','UGC-креатор','Dg5f_JRxl_8','5 базовых заходов для UGC‑роликов','2,8 тыс.','Варианты первых фраз для роликов, когда нет идей.'],
+  ['iana.loginovaa','UGC-креатор, США','Ddch6eGtNg-','Как снимать волосы','250 тыс.','Закулисье съёмки: видно, как поставлен кадр. Блог на русском.']],
+ business:[
+  ['yung.gabi_','Кофейни, Казань','Df4QNKyg5I6','Как правильно общаться с бариста?','46 тыс.','Владелец сам в кадре, а вопрос вызывает спор в комментариях.'],
+  ['ist.kazan','Кофейня и стрит-фуд, Казань','Dgg-doxNN3t','Нужно уволить сотрудника, но ты ненавидишь конфликты','104 тыс.','Юмор про работу вместо показа меню.'],
+  ['brooklynpizzakzn','Пиццерия, Казань','DRUEA5gDBH3','Как правильно нести пиццу','40 тыс.','Шуточная инструкция и единый тёплый цвет во всех роликах.'],
+  ['oneraf.coffee','Кофейня, Тюмень','DgZvirDsega','Трендовые моти-чизкейки в Тюмени','87 тыс.','Город в заголовке и совместный пост с местным обзорщиком.'],
+  ['gafarov.cut','Парикмахер, Казань','DgAIhEYRbHJ','Стрижка с разбором','74 тыс.','Один и тот же кадр в каждом ролике: мастера узнают сразу.'],
+  ['minem.kiem','Бренд одежды, Казань','De5Fyocxtnn','Футболка «Татарстан»','1 млн','Товар через гордость за своё место.'],
+  ['lenar__remont','Ремонт квартир, Казань','C601QzQtkvz','Почему все переходят с ламината на кварцвинил','1,1 млн','Тема, о которой спрашивают клиенты, и слово «Смета» для заявки.'],
+  ['kaya.hot.yoga','Студия йоги, Казань','Dbf-ddtoAcV','Инферно, хот-пилатес','105 тыс.','Спокойный визуал в одной гамме.']]
+};
+const refs=id=>REF[id]?`<h2 style="margin-top:40px">Бонус: на кого ориентироваться</h2>
+   <p class="rf-lead">Живые аккаунты в Instagram*. У каждого — ролик, с которого стоит начать, и приём, который можно взять себе.</p>
+   <div class="rf">${REF[id].map(([n,w,r,t,v,k])=>`<div class="rf-c"><a class="rf-n" href="https://www.instagram.com/${n}/" target="_blank" rel="noopener">@${n}</a><small>${w}</small><a class="rf-r" href="https://www.instagram.com/reel/${r}/" target="_blank" rel="noopener"><b>${t}</b><span>${v} просмотров ↗</span></a><p>${k}</p></div>`).join('')}</div>
+   <p class="rf-note">Просмотры указаны на 17 декабря 2026 года. Это не реклама: аккаунты выбраны как примеры.<br>* Instagram принадлежит компании Meta, которая признана экстремистской организацией и запрещена в России.</p>`:'';
 const sec=id=>S.find(x=>x.id===id);
 
 /* ссылки на версии материала в соцсетях: заполните поля, пустые показываются как «скоро» */
@@ -7747,6 +7783,7 @@ function routePage(id){
  </div></section>
  <section class="band"><div class="wrap">
   <ol class="rsteps">${r.m.map((id,i)=>{const [m,s]=mm(id);const a=A[id];return `<li><a href="#m-${id}"><span class="rn">${i+1}</span><span class="rt"><b>${a.t}</b><small>${a.lead}</small></span><span class="rtags"><span class="tag kd">${m?KD[m[2]]:''}</span><span class="tag">${a.time}</span></span></a></li>`}).join('')}</ol>
+  ${refs(r.id)}
   <h2 style="margin-top:40px">Другие маршруты</h2>
   <div class="rother">${R.filter(x=>x.id!==id).map(x=>`<a href="#r-${x.id}">${x.t} →</a>`).join('')}</div>
  </div></section>`;
