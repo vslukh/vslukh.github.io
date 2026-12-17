@@ -65,7 +65,7 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .ddp .all{color:var(--bl);border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px}
 .ab-hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .ab-hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block}
-.ab-hero h1{font-size:clamp(30px,5vw,52px);margin-bottom:.3em}
+.ab-hero h1{font-size:clamp(24px,5vw,52px);margin-bottom:.3em;hyphens:manual;overflow-wrap:normal}
 .ab-role{display:inline-block;background:var(--lime);color:var(--graph);font-weight:700;padding:6px 14px;border-radius:999px;margin:0 0 16px}
 .ab-lead{font-size:18px;line-height:1.55;max-width:620px;margin:0;color:var(--ink)}
 .ab-crumbs{font-size:14px;color:var(--mute);margin-bottom:18px}.ab-crumbs a{color:var(--bl)}
@@ -93,6 +93,7 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .band:has(.ab-crumbs){padding-top:clamp(24px,3vw,44px)}
 .band:has(.ab-gal){padding-bottom:clamp(32px,5vw,72px)}
 .ab-more{margin-bottom:0}
+@media(max-width:480px){.ab-role{font-size:3.55vw;padding:6px 12px;white-space:nowrap}}
 .ab-book{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,44px)}
 .ab-book h2{margin-bottom:.35em}
 .ab-book .sub{font-size:18px;line-height:1.55;max-width:680px;margin:0 0 24px}
@@ -349,6 +350,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 @media(max-width:520px){.g-ba{gap:8px}.g-ost{font-size:17px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+/* Типографика: предлоги, союзы и частицы не остаются в конце строки, тире не начинает строку */
+(()=>{const N='\u00a0',
+ W=/(^|[\s\u00a0(«„"—–])([авикосуя]|во|ко|со|об|от|до|из|за|на|по|но|не|ни|да|то|для|без|под|над|при|про|или|что|как|чем|если|чтобы|когда|через|перед|между|после|около|либо|хотя|из-за|из-под)[ \n\t]+(?=\S|$)/gi,
+ P=/(\S)[ \n\t]+(?=(?:бы|же|ли|б|ж)(?![а-яё-])|[—–](?:\s|$))/gi,
+ U=/(\d)[ \n\t]+(?=(?:млн|млрд|тыс|руб|год|₽|%))/gi,
+ SK='script,style,pre,code,.code,textarea,svg',
+ fix=n=>{const a=n.nodeValue;if(!/\s/.test(a)||!/\S/.test(a)||n.parentElement?.closest(SK))return;
+  const b=a.replace(P,'$1'+N).replace(U,'$1'+N).replace(W,'$1$2'+N).replace(W,'$1$2'+N);if(b!==a)n.nodeValue=b},
+ walk=r=>{if(r.nodeType===3)return fix(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())fix(n)};
+ new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)walk(n)}).observe(document,{childList:true,subtree:true})})()
+</script>
 </head>
 <body>
 <header><div class="wrap">
@@ -7039,7 +7052,7 @@ function about(){
    <div><h1>Эмиль Валиуллин</h1><p class="ab-role">SMM-специалист · контент-мейкер · мемолог</p>
    <p class="ab-lead">Автор «Вслух». Веду соцсети брендов, школ и молодёжных проектов с 2023 года: стратегия и тон общения, съёмка и монтаж, контент-план и аналитика. Большая часть проектов — в Казани и Татарстане.</p></div></div>
   <div class="ab-stats">
-   <div><b>3+ млн</b><span>просмотров у роликов «Йоги с Дашей»</span></div>
+   <div><b>4,5+ млн</b><span>просмотров у роликов «Йоги с Дашей»</span></div>
    <div><b>+329,5%</b><span>охваченных аккаунтов без рекламы</span></div>
    <div><b>12% →&nbsp;24%</b><span>вовлечённость (ER) Scratch DJ School</span></div>
    <div><b>1&nbsp;000 →&nbsp;3&nbsp;950</b><span>подписчиков «Движения Первых» Казани</span></div>
@@ -7090,7 +7103,7 @@ function home(){
   <p class="rlead">Выберите, кто вы, — и проходите материалы по порядку.</p><div class="rgrid">${R.map(r=>`<a class="route rcard" href="#r-${r.id}"><h3>${r.t}</h3><p class="rd">${r.d}</p><p class="rm">${rmeta(r)}</p><span class="rbtn">Смотреть маршрут →</span></a>`).join('')}</div>
  </div></section>
  <section class="band"><div class="wrap">
-  <div class="author"><img src="emil.jpg" alt="Эмиль Валиуллин" loading="lazy"><div><h3>Кто делает «Вслух»</h3><p>Эмиль Валиуллин, SMM-специалист и контент-мейкер. Ролики «Йоги с Дашей» набрали больше 3 млн просмотров, а охват проекта с нуля вырос на 329,5% без рекламы.</p></div><a class="go" href="#about">Об авторе →</a></div>
+  <div class="author"><img src="emil.jpg" alt="Эмиль Валиуллин" loading="lazy"><div><h3>Кто делает «Вслух»</h3><p>Эмиль Валиуллин, SMM-специалист и контент-мейкер. Ролики «Йоги с Дашей» набрали больше 4,5 млн просмотров, а охват проекта с нуля вырос на 329,5% без рекламы.</p></div><a class="go" href="#about">Об авторе →</a></div>
  </div></section>
  <section class="band"><div class="wrap">
   <h2>Как устроены материалы</h2>
