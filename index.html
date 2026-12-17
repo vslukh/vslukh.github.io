@@ -110,6 +110,25 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .ab-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:auto;padding:0 22px;border-radius:999px;background:var(--lime);color:var(--graph);font-weight:800;text-decoration:none}
 @media(max-width:640px){.ab-book .opts{grid-template-columns:minmax(0,1fr)}.ab-btn{width:100%;padding:0 12px;text-align:center;font-size:15px}}
 .ab-note{font-size:13px;color:var(--mute);margin-top:18px}
+.cp-sub{font-size:18px;line-height:1.55;max-width:720px;margin:0 0 20px}
+.cp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cp-tabs button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.cp-tabs button:hover{border-color:var(--bl)}
+.cp-tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cp-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.cp-day{background:var(--card);border-radius:24px;padding:clamp(20px,2.4vw,28px)}
+.cp-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;font-size:15px;color:var(--mute)}
+.cp-top span{background:var(--lime);color:var(--graph);font-weight:700;padding:3px 12px;border-radius:999px}
+.cp-day h3{margin:0 0 14px;font-size:21px;line-height:1.25}
+.cp-day dl{margin:0}.cp-day dt{font-size:14px;color:var(--mute);margin-top:12px}.cp-day dd{margin:2px 0 0;line-height:1.5}
+.cp-day ol{margin:0;padding-left:1.3em}
+.cp-get{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--blue);color:#fff;border-radius:24px;padding:clamp(20px,2.4vw,28px)}
+.cp-get h3,.cp-strip b{text-wrap:balance}
+.cp-get h3{margin:0 0 6px;font-size:21px;line-height:1.25}.cp-get p{margin:0;line-height:1.5;max-width:640px}
+.cp-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px;margin-top:32px;padding:20px 22px;border-radius:20px;background:var(--blue);color:#fff;text-decoration:none}
+.cp-strip span{flex:1 1 260px;line-height:1.45}.cp-strip b{display:block;font-size:18px;line-height:1.3;margin-bottom:4px}
+.cp-strip i{font-style:normal;font-weight:800;background:var(--lime);color:var(--graph);padding:11px 18px;border-radius:999px;white-space:nowrap}
+@media(max-width:760px){.cp-days,.cp-get{grid-template-columns:minmax(0,1fr)}}
 .author{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--card);border-radius:24px;padding:22px 26px}
 .author img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
 .author h3{margin:0 0 4px;font-size:20px}
@@ -382,7 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
  U=/(\d)[ \n\t]+(?=[а-яё₽%]|\d{3}(?!\d))/gi,
  SK='script,style,pre,code,.code,textarea,svg',
  fix=n=>{const a=n.nodeValue;if(!/\s/.test(a)||!/\S/.test(a)||n.parentElement?.closest(SK))return;
-  const b=a.replace(/(\d)–(?=\d)/g,'$1–\u2060').replace(P,'$1'+N).replace(U,'$1'+N).replace(W,'$1$2'+N).replace(W,'$1$2'+N);if(b!==a)n.nodeValue=b},
+  const b=a.replace(/(\d)–(?=\d)/g,'$1–\u2060').replace(P,'$1'+N).replace(U,'$1'+N).replace(W,'$1$2'+N).replace(W,'$1$2'+N).replace(/№[ \n]+(?=\d)/g,'№'+N).replace(/(^|[^а-яё])(из)-(за|под)(?![а-яё])/gi,'$1$2-\u2060$3');if(b!==a)n.nodeValue=b},
  walk=r=>{if(r.nodeType===3)return fix(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())fix(n)};
  /* Слова в заголовках не рвутся: если слово шире колонки, уменьшается шрифт заголовка */
  fit=()=>{const a=[...document.querySelectorAll('h1,h2')];for(const h of a)h.style.fontSize='';
@@ -7654,6 +7673,24 @@ function about(){
  </div></section>`;
 }
 
+const CP=[
+{"t":"Кафе и пекарня","d":[["Клип, 15 секунд","Утро до открытия","Тесто, печь, первый противень, включённый свет, открытая дверь. По 2 секунды на кадр.","6:40. Пока город спит, у нас уже третья партия","Каждое утро начинаем в [5:30], чтобы к открытию всё было тёплым. Что берёте на завтрак: круассан или сырники?",["Видео: достаёте противень из печи. «Доброе утро, уже открыты»","Фото витрины. Опрос: «Сладкое или сытное?»","Адрес, часы работы и карта"]],["Карусель, 5 карточек","Что взять, если вы у нас впервые","Три позиции у окна, крупно, на одном фоне. И общий кадр зала.","Впервые у нас? Начните с этих трёх","Собрали три позиции, которые чаще всего берут снова. Сохраните, чтобы не выбирать у кассы. А что добавили бы вы?",["Перепост карусели: «Листайте, там наш топ-3»","Бариста называет свою любимую позицию, 10 секунд","Окошко для вопросов: «Что спросить у пекаря?»"]]]},
+{"t":"Бьюти-мастер","d":[["Клип, 15 секунд","До и после одной работы","Один ракурс и один свет: до, два кадра процесса, результат в движении.","Пришла с отросшим, ушла с таким","Работа заняла [2 часа]. Сделали [покрытие и укрепление]. Напишите «хочу так», и подскажу, подойдёт ли вам.",["Кадр «до»: «Как думаете, что сделаем?»","Результат крупно","Свободные окна на неделю"]],["Карусель, 5 карточек","Как подготовиться к записи","Рабочее место, инструменты, материалы. По одному фото на карточку.","Запись завтра? Сделайте эти 3 вещи","Из-за этих мелочей результат держится меньше. Сохраните перед визитом. Что ещё рассказать о подготовке?",["Перепост карусели: «Сохраните перед записью»","Тест: «Можно ли приходить с [остатками покрытия]?»","Ответ и короткое объяснение"]]]},
+{"t":"Фитнес и йога","d":[["Клип, 20 секунд","Три движения после сна","Коврик у окна, вид сбоку, по 5 секунд на движение.","Проснулись? Дайте себе две минуты","Три спокойных движения на 2 минуты. Если что-то болит, пропустите и спросите врача. Сохраните на завтра.",["Вы на коврике утром: «Кто уже размялся?»","Опрос: «Когда тренируетесь: утром или вечером?»","Расписание на неделю"]],["Карусель, 5 карточек","С чего начать новичку","Форма, коврик, зал, вы показываете простой вариант упражнения.","Боитесь прийти первый раз? Вот как всё проходит","Рассказываю по шагам: что взять, куда встать и что делать, если не получается. Что вас останавливает?",["Перепост: «Отправьте подруге, которая давно собирается»","Видео зала без людей: где раздевалка, где коврики","Окошко: «Что страшно спросить у тренера?»"]]]},
+{"t":"Онлайн-школа и курсы","d":[["Клип, 25 секунд","Один приём из урока","Экран или руки в процессе, голос за кадром. Один приём от начала до конца.","Этому учат на [третьем] уроке. Забирайте сразу","Показываю приём целиком: [название]. Попробуйте сегодня и напишите, получилось ли.",["Преподаватель готовится к уроку","Тест по теме ролика: один вопрос","Ответ и ссылка на ролик"]],["Карусель, 6 карточек","Подойдёт ли вам курс","Скриншоты уроков, рабочее место, страница программы.","Кому наш курс не подойдёт","Честно рассказываем, кому курс не нужен, а кому поможет. Узнали себя? Напишите свой уровень, подскажем, с чего начать.",["Перепост: «Проверьте себя за минуту»","Опрос: «Ваш уровень: с нуля или уже пробовали?»","Окошко: «Что хотите узнать о курсе?»"]]]},
+{"t":"Эксперт и консультации","d":[["Клип, 30 секунд","Ответ на частый вопрос","Вы в камеру у окна, крупный план. Субтитры обязательно.","Меня спрашивают об этом каждую неделю","Вопрос звучит так: «[вопрос клиента]». Коротко отвечаю в ролике. Есть свой? Напишите, разберу в следующем.",["Рабочий стол и чай: «Чем занят сегодня»","Окошко: «Задайте вопрос по теме [тема]»","Ссылка на ролик"]],["Карусель, 6 карточек","Чек-лист перед решением","Текст на простом фоне и одно ваше фото на обложке.","Проверьте 5 пунктов, прежде чем [подписывать договор]","Этот список я даю клиентам на первой встрече. Сохраните и пройдитесь по нему. Какой пункт удивил?",["Перепост: «Сохраните, пригодится»","Тест: «Верно или миф?» Одно утверждение","Ответ с объяснением в двух фразах"]]]},
+{"t":"Товар на Wildberries и Ozon","d":[["Клип, 15 секунд","Проблема и решение","Беспорядок или неудобство, ваш товар в деле, результат. Без заставки.","Надоело, что [крышки падают из шкафа]?","Показываем, как [органайзер] решает это за минуту. Артикул: [номер]. А что бесит на кухне вас?",["Кадр проблемы. Опрос: «У вас так же?»","Товар в деле, 10 секунд","Артикул крупно и ссылка"]],["Карусель, 5 карточек","Как выбрать и не ошибиться","Товар с линейкой, в руке, на своём месте в доме. Отдельно материал крупно.","Измерьте это, прежде чем заказывать","Товар часто возвращают из-за размера. Показываем, что измерить и какой вариант взять. Сохраните до заказа.",["Перепост: «Сначала измерьте, потом заказывайте»","Товар рядом с обычной кружкой для масштаба","Окошко: «Что ещё показать?»"]]]},
+{"t":"Магазин одежды","d":[["Клип, 15 секунд","Одна вещь, три образа","Один ракурс в полный рост, смена образа по хлопку.","Один [пиджак]: офис, прогулка, ужин","Собрали три образа с одной вещью. Размеры и замеры в комментариях. Какой ваш: 1, 2 или 3?",["Распаковка новинок","Опрос: «Образ 1 или 2?»","Часы работы и адрес"]],["Карусель, 5 карточек","Как выбрать размер","Замеры сантиметром на вещи, одна вещь на двух разных фигурах.","Между S и M? Смотрите сюда","Показываем, что измерить дома, и как вещь сидит на росте [160] и [175]. Напишите свои замеры, подскажем размер.",["Перепост: «Сохраните таблицу»","Вещь в движении на двух девушках","Окошко: «Рост и обычный размер? Подберём»"]]]},
+{"t":"Ремонт и интерьер","d":[["Клип, 20 секунд","Было и стало","Одна точка съёмки до ремонта и после. Проход по комнате.","Эта кухня [5,5 метров]. Смотрите, что вышло","Задача: [уместить стол на четверых]. Решение в ролике. Срок: [7 недель]. Что бы вы сделали иначе?",["Фото «до»: «Что бы вы поменяли первым?»","Результат с того же места","Какой объект в работе сейчас"]],["Карусель, 6 карточек","Где нельзя экономить","Электрика, трубы, стяжка: настоящие фото с объекта.","Сэкономите здесь, потом переделаете всё","Три места, где дешевле сделать сразу. И два, где можно сберечь деньги. Сохраните до начала ремонта.",["Перепост: «Отправьте тем, кто начинает ремонт»","Тест: «Сколько розеток нужно на кухне?»","Ответ и схема от руки"]]]}];
+let cpN=0;
+const cpLink=n=>BOOK+'?text='+encodeURIComponent(`Здравствуйте! Хочу контент-план на неделю с сайта «Вслух».\nНиша: ${n<CP.length?CP[n].t:''}\nМой аккаунт: `);
+function cpOut(){
+ const p=CP[cpN];
+ const days=p?`<div class="cp-days">${p.d.map((d,i)=>`<article class="cp-day"><p class="cp-top"><span>${i?'Вторник':'Понедельник'}</span>${d[0]}</p><h3>${d[1]}</h3><dl><dt>Что снять</dt><dd>${d[2]}</dd><dt>Текст на экране</dt><dd><b>${d[3]}</b></dd><dt>Подпись</dt><dd>${d[4]}</dd><dt>Сторис</dt><dd><ol>${d[5].map(x=>`<li>${x}</li>`).join('')}</ol></dd></dl></article>`).join('')}</div>`:'';
+ return `<div class="cp-tabs" role="group" aria-label="Ниша">${CP.map((x,i)=>`<button type="button" data-cp="${i}" aria-pressed="${i===cpN}">${x.t}</button>`).join('')}<button type="button" data-cp="${CP.length}" aria-pressed="${!p}">Другая ниша</button></div>${days}
+ <div class="cp-get"><div><h3>${p?'Ещё пять дней пришлю лично':'Не нашли свою нишу?'}</h3><p>${p?'Бесплатно. Нажмите кнопку: откроется Telegram с готовым сообщением. Добавьте ссылку на свой аккаунт и отправьте.':'Напишите, чем занимаетесь, и пришлите ссылку на аккаунт. Соберу план на неделю под вас, бесплатно.'}</p></div><a class="ab-btn" href="${cpLink(cpN)}" target="_blank" rel="noopener">${p?'Получить всю неделю':'Написать в Telegram'}</a></div>`;
+}
+
 function home(){
  return `<section class="hero"><div class="wrap">
   <div class="txt">
@@ -7670,6 +7707,11 @@ function home(){
   </div>
  </div></section>
  <div class="tick"><div class="tr">${[0,1].map(k=>S.map(s=>`<a href="#s-${s.id}"${k?' class="dup" tabindex="-1" aria-hidden="true"':''}>${s.t}</a><i${k?' class="dup"':''} aria-hidden="true">·</i>`).join('')).join('')}</div></div>
+ <section class="band" id="plan"><div class="wrap">
+  <h2>Контент-план на неделю</h2>
+  <p class="cp-sub">Выберите нишу и посмотрите первые два дня: что снять, что написать и что показать в сторис. В [скобках] впишите своё.</p>
+  <div id="cp">${cpOut()}</div>
+ </div></section>
  <section class="band"><div class="wrap">
   <h2>Разделы <span class="cnt">${S.length}</span></h2>
   <div class="grid">${S.map(s=>`<a class="card${s.hot?' hot':''}" href="#s-${s.id}"><b>${s.t}</b><span>${s.d}</span><em>${pm(s.m.length)}</em></a>`).join('')}</div>
@@ -7732,7 +7774,7 @@ function article(id){
   <div class="meta">${me?`<span class="tag kd">${KD[me[2]]}</span>`:''}<span class="tag">${LV[a.lvl]}</span><span class="tag">${a.time}</span><span class="tag">Обновлено ${a.upd}</span></div>
  </div></section>
  <section class="band"><div class="wrap art">
-  <main>${a.body}</main>
+  <main>${a.body}<a class="cp-strip" href="#plan"><span><b>Контент-план на неделю под вашу нишу</b>Бесплатно. Восемь ниш: от кафе до товаров на Wildberries.</span><i>Выбрать нишу →</i></a></main>
   <aside>${socBox(id)}
    ${rel.length?`<div class="box"><h3>Ещё в разделе</h3>${rel.map(m=>`<p><a href="#m-${m[3]}">${m[0]}</a></p>`).join('')}</div>`:''}
    <div class="box"><h3>Раздел</h3><p style="margin:0"><a href="#s-${s.id}">${s.t}</a></p><span style="color:var(--mute);font-size:15px">${pm(s.m.length)}</span></div>
@@ -7804,10 +7846,10 @@ function render(){
  {const b=$('.ddb');b&&b.classList.toggle('on',h.startsWith('s-'))}
  const q=$('#q'); if(q){q.value=st.q;drawHits()}
  drawTest();drawCalc();drawEr();
- if(h==='routes'){const r=$('#routes');r&&r.scrollIntoView()}
+ if(h==='routes'||h==='plan'){const r=$('#'+h);r&&r.scrollIntoView()}
 }
 
-document.addEventListener('click',e=>{const pa=e.target.closest('.pall button');if(pa){const d=[...document.querySelectorAll('.pex')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);pa.textContent=o?'Свернуть все примеры':'Раскрыть все примеры';return}const hb=$('#hits');if(hb&&!e.target.closest('.search'))hb.hidden=true;
+document.addEventListener('click',e=>{const cb=e.target.closest('[data-cp]');if(cb){cpN=+cb.dataset.cp;$('#cp').innerHTML=cpOut();$(`[data-cp="${cpN}"]`).focus({preventScroll:true});return}const pa=e.target.closest('.pall button');if(pa){const d=[...document.querySelectorAll('.pex')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);pa.textContent=o?'Свернуть все примеры':'Раскрыть все примеры';return}const hb=$('#hits');if(hb&&!e.target.closest('.search'))hb.hidden=true;
  const b=e.target.closest('[data-q]');
  if(b){st.ans[+b.dataset.q]=+b.dataset.v;drawTest();snap();return}
  if(e.target.id==='treset'){st.ans=[];drawTest();snap()}
@@ -7817,7 +7859,7 @@ document.addEventListener('click',e=>{const pa=e.target.closest('.pall button');
 document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;drawHits();snap()}
  if(e.target.id?.startsWith('e-')){st.er[e.target.id.slice(2)]=parseFloat(e.target.value.replace(',','.'))||0;$('#eout').innerHTML=erOut();snap()}
  if(e.target.id?.startsWith('c-')){st.calc[e.target.id.slice(2)]=parseFloat(e.target.value.replace(',','.'));$('#cout').innerHTML=calcOut();snap()}});
-addEventListener('hashchange',()=>{megaOpen(false);mnavOpen(false);render();if(location.hash!=='#routes')scrollTo(0,0)});
+addEventListener('hashchange',()=>{megaOpen(false);mnavOpen(false);render();if(location.hash!=='#routes'&&location.hash!=='#plan')scrollTo(0,0)});
 
 const hot=window.claude?.hot;
 function snap(){hot?.snapshot?.(()=>st)}
