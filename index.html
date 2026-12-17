@@ -77,8 +77,14 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .ab-case{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:start}
 .ab-case h3{margin:0;font-size:20px;grid-column:1/-1}
 .ab-case .when{grid-column:1/-1;color:var(--mute);font-size:14px;margin:-2px 0 8px}
+.ab-top{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.ab-top img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.ab-top .when{margin:4px 0 0}
+@media(max-width:480px){.ab-top{gap:12px}.ab-top img{width:56px;height:56px}}
 .ab-case h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .ab-case ul{margin:0;padding-left:18px;line-height:1.55}
+.ab-case .res{margin:0;padding:0}
+@media(max-width:860px){.ab-case .res{margin-top:12px}}
 .ab-case .res li::marker{color:var(--bl)}
 .ab-case .lnk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ab-case .lnk a{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--ink)}
@@ -355,7 +361,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 (()=>{const N='\u00a0',
  W=/(^|[\s\u00a0(«„"—–])([авикосуя]|во|ко|со|об|от|до|из|за|на|по|но|не|ни|да|то|для|без|под|над|при|про|или|что|как|чем|если|чтобы|когда|через|перед|между|после|около|либо|хотя|из-за|из-под)[ \n\t]+(?=\S|$)/gi,
  P=/(\S)[ \n\t]+(?=(?:бы|же|ли|б|ж)(?![а-яё-])|[—–](?:\s|$))/gi,
- U=/(\d)[ \n\t]+(?=(?:млн|млрд|тыс|руб|год|₽|%))/gi,
+ U=/(\d)[ \n\t]+(?=[а-яё₽%]|\d{3}(?!\d))/gi,
  SK='script,style,pre,code,.code,textarea,svg',
  fix=n=>{const a=n.nodeValue;if(!/\s/.test(a)||!/\S/.test(a)||n.parentElement?.closest(SK))return;
   const b=a.replace(P,'$1'+N).replace(U,'$1'+N).replace(W,'$1$2'+N).replace(W,'$1$2'+N);if(b!==a)n.nodeValue=b},
@@ -7028,19 +7034,19 @@ function socBox(id){
 const BOOK='https://t.me/yaa_1ts';
 function about(){
  const cases=[
-  {t:'Йога с Дашей',w:'Январь — май 2026 · преподаватель йоги',
+  {t:'Йога с Дашей',a:'dasha',w:'Январь — май 2026 · преподаватель йоги',
    d:['Задача: запустить аккаунт с нуля, построить узнаваемый бренд и превращать просмотры в заявки.','Провёл анализ ЦА и конкурентов, определил тон общения и позиционирование.','Разработал фирменный стиль в Figma, монтировал в CapCut, вёл таблицы результатов и правил контент-план по данным.'],
    r:['Ставка на Reels: на них пришлось 93,4% охвата.','Самый популярный ролик — 1 738 138 просмотров, ещё 7 роликов — от 130 000 до 960 000.','Охваченные аккаунты выросли на 329,5% — без платного продвижения.'],
    l:[['ВКонтакте','https://vk.ru/yogaxdasha'],['Telegram','https://t.me/yogaxdasha'],['Instagram*','https://www.instagram.com/dasha.x.fitness/']]},
-  {t:'Scratch DJ School',w:'Март — сентябрь 2025 · школа диджеинга',
+  {t:'Scratch DJ School',a:'scratch',w:'Март — сентябрь 2025 · школа диджеинга',
    d:['Регулярная аналитика: вовлечённость, конверсии, правки контент-плана.','Вместе с PR-директором выстроили единый стиль аккаунта, сделал хайлайты с нуля.','Запустил рубрику «Плейлист от…» с известными диджеями России и ближнего зарубежья.'],
    r:['ER вырос с 12% до 24%.','Больше 1 000 000 просмотров со 2 марта по 2 октября.','Контент-план на месяц поднял охват на 29%, сторителлинг дал +15% новых заявок.'],
    l:[['Telegram','https://t.me/kznscratchdjschool'],['Instagram*','https://www.instagram.com/kzn.scratchdjschool/'],['Пример: плейлист с DJ Лёшей Мироновым (Instagram*)','https://www.instagram.com/reel/DIjHL3lNlvq/']]},
-  {t:'Школьный кубок чистоты',w:'Август — ноябрь 2025 · молодёжный проект',
+  {t:'Школьный кубок чистоты',a:'kubok',w:'Август — ноябрь 2025 · молодёжный проект',
    d:['Разработал SMM-стратегию и новый тон общения.','Запустил и вёл аккаунт в TikTok.','Договорился о коллаборациях с городскими, районными и республиканскими организациями.'],
    r:['Аудитория выросла с 865 до 2 200 человек на пике.','Коллаборации с «Движением Первых» Татарстана и подростковым медиа «ПОВ».'],
    l:[['Telegram','https://t.me/cubokrt']]},
-  {t:'«Движение Первых», Казань',w:'Октябрь 2023 — октябрь 2025 · молодёжное движение',
+  {t:'«Движение Первых», Казань',a:'pervye',w:'Октябрь 2023 — октябрь 2025 · молодёжное движение',
    d:['Снимал ролики и репортажи: Игры Будущего, Kazan Digital Week, форум «ТЕМП», рубрики с блогерами.','Вёл программу «Пойдём вместе с Первыми» на «Татарстан 24».','Ролик к выборам 2024 года использовали «Казанские ведомости».'],
    r:['Подписчиков стало 3 950 вместо 1 000.','Выросла узнаваемость «Движения Первых» у целевой аудитории.'],
    l:[['Telegram','https://t.me/myperviekzn'],['ВКонтакте','https://vk.com/myperviekzn']]}
@@ -7060,7 +7066,7 @@ function about(){
  </div></section>
  <section class="band"><div class="wrap">
   <h2>Кейсы</h2>
-  <div class="ab-cases">${cases.map(c=>`<article class="ab-case"><h3>${c.t}</h3><p class="when">${c.w}</p><div><h4>Что делал</h4><ul>${c.d.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="res"><h4>Результат</h4><ul>${c.r.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="lnk">${c.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></article>`).join('')}</div>
+  <div class="ab-cases">${cases.map(c=>`<article class="ab-case"><div class="ab-top"><img src="img/cases/${c.a}.jpg" width="64" height="64" alt="" loading="lazy"><div><h3>${c.t}</h3><p class="when">${c.w}</p></div></div><div><h4>Что делал</h4><ul>${c.d.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="res"><h4>Результат</h4><ul>${c.r.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="lnk">${c.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></article>`).join('')}</div>
   <p class="ab-more">Ещё работал с архитектурным проектом «Архдесант» и банным комплексом «АйсПар», снимаю как фотограф.</p>
  </div></section>
  <section class="band"><div class="wrap"><div class="ab-book">
