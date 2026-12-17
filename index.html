@@ -7021,7 +7021,7 @@ function about(){
  const gal=[['babushka','С бабушкой на съёмках ролика'],['camera','Снимаю и монтирую сам'],['talk','Выступаю с лекцией'],['forum','Вопрос из зала на форуме'],['startup','На мероприятии «Конструктор стартапа»']];
  return `<section class="band"><div class="wrap">
   <div class="ab-crumbs"><a href="#home">Главная</a> / Об авторе</div>
-  <div class="ab-hero"><img src="img/author/emil.jpg" alt="Эмиль Валиуллин, автор «Вслух»">
+  <div class="ab-hero"><img src="emil.jpg" alt="Эмиль Валиуллин, автор «Вслух»">
    <div><h1>Эмиль Валиуллин</h1><p class="ab-role">SMM-специалист · контент-мейкер · мемолог</p>
    <p class="ab-lead">Автор «Вслух». Веду соцсети брендов, школ и молодёжных проектов с 2023 года: стратегия и тон общения, съёмка и монтаж, контент-план и аналитика. Большая часть проектов — в Казани и Татарстане.</p></div></div>
   <div class="ab-stats">
@@ -7038,7 +7038,7 @@ function about(){
  </div></section>
  <section class="band"><div class="wrap">
   <h2>За кадром</h2>
-  <div class="ab-gal">${gal.map(([f,c])=>`<figure><img src="img/author/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+  <div class="ab-gal">${gal.map(([f,c])=>`<figure><img src="${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
   <p class="ab-note">* Instagram принадлежит компании Meta, которая признана экстремистской организацией и запрещена в России.</p>
  </div></section>`;
 }
@@ -7068,7 +7068,7 @@ function home(){
   <p class="rlead">Выберите, кто вы, — и проходите материалы по порядку.</p><div class="rgrid">${R.map(r=>`<a class="route rcard" href="#r-${r.id}"><h3>${r.t}</h3><p class="rd">${r.d}</p><p class="rm">${rmeta(r)}</p><span class="rbtn">Смотреть маршрут →</span></a>`).join('')}</div>
  </div></section>
  <section class="band"><div class="wrap">
-  <div class="author"><img src="img/author/emil.jpg" alt="Эмиль Валиуллин" loading="lazy"><div><h3>Кто делает «Вслух»</h3><p>Эмиль Валиуллин, SMM-специалист и контент-мейкер. Самый популярный его ролик набрал 1,7 млн просмотров, а охват проекта с нуля вырос на 329,5% без рекламы.</p></div><a class="go" href="#about">Об авторе →</a></div>
+  <div class="author"><img src="emil.jpg" alt="Эмиль Валиуллин" loading="lazy"><div><h3>Кто делает «Вслух»</h3><p>Эмиль Валиуллин, SMM-специалист и контент-мейкер. Самый популярный его ролик набрал 1,7 млн просмотров, а охват проекта с нуля вырос на 329,5% без рекламы.</p></div><a class="go" href="#about">Об авторе →</a></div>
  </div></section>
  <section class="band"><div class="wrap">
   <h2>Как устроены материалы</h2>
