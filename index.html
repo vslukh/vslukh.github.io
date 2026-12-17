@@ -63,6 +63,40 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .ddp a:hover{background:var(--soft)}
 .ddp a[aria-current]{color:var(--bl)}
 .ddp .all{color:var(--bl);border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px}
+.ab-hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ab-hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block}
+.ab-hero h1{font-size:clamp(30px,5vw,52px);margin-bottom:.3em}
+.ab-role{display:inline-block;background:var(--lime);color:var(--graph);font-weight:700;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+.ab-lead{font-size:18px;line-height:1.55;max-width:620px;margin:0;color:var(--ink)}
+.ab-crumbs{font-size:14px;color:var(--mute);margin-bottom:18px}.ab-crumbs a{color:var(--bl)}
+.ab-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:34px 0 0}
+.ab-stats div{background:var(--card);border-radius:18px;padding:18px}
+.ab-stats b{display:block;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(18px,2.1vw,26px);color:var(--bl);line-height:1.15;margin-bottom:6px}
+.ab-stats span{color:var(--mute);font-size:14px;line-height:1.4;display:block}
+.ab-cases{display:grid;gap:14px}
+.ab-case{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:start}
+.ab-case h3{margin:0;font-size:20px;grid-column:1/-1}
+.ab-case .when{grid-column:1/-1;color:var(--mute);font-size:14px;margin:-2px 0 8px}
+.ab-case h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.ab-case ul{margin:0;padding-left:18px;line-height:1.55}
+.ab-case .res li::marker{color:var(--bl)}
+.ab-case .lnk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ab-case .lnk a{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--ink)}
+.ab-case .lnk a:hover{background:var(--lsoft)}
+.ab-more{margin-top:14px;color:var(--mute)}
+.ab-gal{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.ab-gal figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--soft)}
+.ab-gal figure:first-child{grid-row:span 2}
+.ab-gal img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+.ab-gal figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(21,21,28,.78);color:#fff;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;line-height:1.35}
+.ab-note{font-size:13px;color:var(--mute);margin-top:18px}
+.author{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--card);border-radius:24px;padding:22px 26px}
+.author img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
+.author h3{margin:0 0 4px;font-size:20px}
+.author p{margin:0;color:var(--mute);line-height:1.5}
+.author a.go{white-space:nowrap;padding:12px 20px;border-radius:999px;background:var(--lime);color:var(--graph);font-weight:800;text-decoration:none}
+@media(max-width:860px){.ab-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-case{grid-template-columns:minmax(0,1fr)}.ab-gal{grid-template-columns:1fr 1fr}.ab-gal figure:first-child{grid-column:span 2;grid-row:auto}.ab-gal figure:first-child img{aspect-ratio:4/5;height:auto}}
+@media(max-width:640px){.ab-hero{grid-template-columns:minmax(0,1fr)}.ab-hero img{max-width:280px}.author{grid-template-columns:auto minmax(0,1fr);padding:18px}.author{align-items:start}.author img{width:72px;height:72px}.author a.go{grid-column:1/-1;text-align:center}.ab-gal{grid-template-columns:minmax(0,1fr)}.ab-gal figure:first-child{grid-column:auto}}
 .burger{display:none}
 .mnav[hidden]{display:none}
 @media(max-width:760px){
@@ -321,7 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div id="app"><div class="wrap band"><h1>Вслух</h1><p>Загружаем материалы…</p></div></div>
 
 <footer><div class="wrap">
-  <div>Вслух — материалы по SMM для российского рынка.</div>
+  <div>Вслух — материалы по SMM для российского рынка. <a href="#about">Об авторе</a></div>
   <div>Юридические материалы не заменяют консультацию юриста. На каждой странице указана дата обновления.</div>
 </div></footer>
 
@@ -6965,6 +6999,50 @@ function socBox(id){
   :`<span><i>${ic}</i>${n}<small>скоро</small></span>`).join('')}</div></div>`;
 }
 
+function about(){
+ const cases=[
+  {t:'Йога с Дашей',w:'Январь — май 2026 · преподаватель йоги',
+   d:['Задача: запустить аккаунт с нуля, построить узнаваемый бренд и превращать просмотры в заявки.','Провёл анализ ЦА и конкурентов, определил тон общения и позиционирование.','Разработал фирменный стиль в Figma, монтировал в CapCut, вёл таблицы результатов и правил контент-план по данным.'],
+   r:['Ставка на Reels: на них пришлось 93,4% охвата.','Самый популярный ролик — 1 738 138 просмотров, ещё 7 роликов — от 130 000 до 960 000.','Охваченные аккаунты выросли на 329,5% — без платного продвижения.'],
+   l:[['ВКонтакте','https://vk.ru/yogaxdasha'],['Telegram','https://t.me/yogaxdasha'],['Instagram*','https://www.instagram.com/yoga.x.dasha/']]},
+  {t:'Scratch DJ School',w:'Март — сентябрь 2025 · школа диджеинга',
+   d:['Регулярная аналитика: вовлечённость, конверсии, правки контент-плана.','Вместе с PR-директором выстроили единый стиль аккаунта, сделал хайлайты с нуля.','Запустил рубрику «Плейлист от…» с известными диджеями России и ближнего зарубежья.'],
+   r:['ER вырос с 12% до 24%.','Больше 1 000 000 просмотров со 2 марта по 2 октября.','Контент-план на месяц поднял охват на 29%, сторителлинг дал +15% новых заявок.'],
+   l:[['Пример: плейлист с DJ Лёшей Мироновым (Instagram*)','https://www.instagram.com/reel/DIjHL3lNlvq/']]},
+  {t:'Школьный кубок чистоты',w:'Август — ноябрь 2025 · молодёжный проект',
+   d:['Разработал SMM-стратегию и новый тон общения.','Запустил и вёл аккаунт в TikTok.','Договорился о коллаборациях с городскими, районными и республиканскими организациями.'],
+   r:['Аудитория выросла с 865 до 2 200 человек на пике.','Коллаборации с «Движением Первых» Татарстана и подростковым медиа «ПОВ».'],
+   l:[['Telegram','https://t.me/cubokrt']]},
+  {t:'«Движение Первых», Казань',w:'Октябрь 2023 — октябрь 2025 · молодёжное движение',
+   d:['Снимал ролики и репортажи: Игры Будущего, Kazan Digital Week, форум «ТЕМП», рубрики с блогерами.','Вёл программу «Пойдём вместе с Первыми» на «Татарстан 24».','Ролик к выборам 2024 года использовали «Казанские ведомости».'],
+   r:['Подписчиков стало 3 950 вместо 1 000.','Выросла узнаваемость «Движения Первых» у целевой аудитории.'],
+   l:[['Telegram','https://t.me/myperviekzn'],['ВКонтакте','https://vk.com/myperviekzn']]}
+ ];
+ const gal=[['babushka','С бабушкой на съёмках ролика'],['camera','Снимаю и монтирую сам'],['talk','Выступаю с лекцией'],['forum','Вопрос из зала на форуме'],['startup','На мероприятии «Конструктор стартапа»']];
+ return `<section class="band"><div class="wrap">
+  <div class="ab-crumbs"><a href="#home">Главная</a> / Об авторе</div>
+  <div class="ab-hero"><img src="img/author/emil.jpg" alt="Эмиль Валиуллин, автор «Вслух»">
+   <div><h1>Эмиль Валиуллин</h1><p class="ab-role">SMM-специалист · контент-мейкер · мемолог</p>
+   <p class="ab-lead">Автор «Вслух». Веду соцсети брендов, школ и молодёжных проектов с 2023 года: стратегия и тон общения, съёмка и монтаж, контент-план и аналитика. Большая часть проектов — в Казани и Татарстане.</p></div></div>
+  <div class="ab-stats">
+   <div><b>1,7 млн</b><span>просмотров у самого популярного ролика</span></div>
+   <div><b>+329,5%</b><span>охваченных аккаунтов без рекламы</span></div>
+   <div><b>12% →&nbsp;24%</b><span>вовлечённость (ER) Scratch DJ School</span></div>
+   <div><b>1&nbsp;000 →&nbsp;3&nbsp;950</b><span>подписчиков «Движения Первых» Казани</span></div>
+  </div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2>Кейсы</h2>
+  <div class="ab-cases">${cases.map(c=>`<article class="ab-case"><h3>${c.t}</h3><p class="when">${c.w}</p><div><h4>Что делал</h4><ul>${c.d.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="res"><h4>Результат</h4><ul>${c.r.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="lnk">${c.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></article>`).join('')}</div>
+  <p class="ab-more">Ещё работал с архитектурным проектом «Архдесант» и банным комплексом «АйсПар», снимаю как фотограф.</p>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2>За кадром</h2>
+  <div class="ab-gal">${gal.map(([f,c])=>`<figure><img src="img/author/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+  <p class="ab-note">* Instagram принадлежит компании Meta, которая признана экстремистской организацией и запрещена в России.</p>
+ </div></section>`;
+}
+
 function home(){
  return `<section class="hero"><div class="wrap">
   <div class="txt">
@@ -6988,6 +7066,9 @@ function home(){
  <section class="band routes" id="routes"><div class="wrap">
   <h2>Маршруты обучения</h2>
   <p class="rlead">Выберите, кто вы, — и проходите материалы по порядку.</p><div class="rgrid">${R.map(r=>`<a class="route rcard" href="#r-${r.id}"><h3>${r.t}</h3><p class="rd">${r.d}</p><p class="rm">${rmeta(r)}</p><span class="rbtn">Смотреть маршрут →</span></a>`).join('')}</div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <div class="author"><img src="img/author/emil.jpg" alt="Эмиль Валиуллин" loading="lazy"><div><h3>Кто делает «Вслух»</h3><p>Эмиль Валиуллин, SMM-специалист и контент-мейкер. Самый популярный его ролик набрал 1,7 млн просмотров, а охват проекта с нуля вырос на 329,5% без рекламы.</p></div><a class="go" href="#about">Об авторе →</a></div>
  </div></section>
  <section class="band"><div class="wrap">
   <h2>Как устроены материалы</h2>
@@ -7105,6 +7186,7 @@ function render(){
  if(h.startsWith('s-')) html=section(h.slice(2));
  else if(h.startsWith('r-')) html=routePage(h.slice(2));
  else if(h.startsWith('m-')) html=article(h.slice(2));
+ else if(h==='about') html=about();
  else html=home();
  $('#app').innerHTML=html;
  document.querySelectorAll('nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);const on=t===h||(t==='routes'&&h.startsWith('r-'));on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
@@ -7137,7 +7219,7 @@ drawMega();
 document.addEventListener('click',e=>{const b=e.target.closest('.ddb');if(b){megaOpen(b.getAttribute('aria-expanded')==='true'?false:b.getAttribute('aria-controls'));return}if(!e.target.closest('.ddp')||e.target.closest('a'))megaOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.querySelector('.ddb[aria-expanded="true"]');if(b){megaOpen(false);b.focus()}}});
 function drawMnav(){const m=$('#mnav');if(!m)return;const h=location.hash.slice(1)||'home';const cur=t=>t===h||(t==='routes'&&h.startsWith('r-'))?' aria-current="page"':'';const ch=`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
-m.innerHTML=`<p class="mt">Меню</p><div class="ml"><a href="#home"${cur('home')}>Главная</a><a href="#routes"${cur('routes')}>Маршруты</a><details${h.startsWith('s-')?' open':''}><summary>Разделы${ch}</summary><div>${S.map(s=>`<a href="#s-${s.id}"${cur('s-'+s.id)}>${s.t}</a>`).join('')}</div></details><details><summary>Актуально${ch}</summary><div>${HOT.map(x=>`<a href="#m-${x[0]}"${cur('m-'+x[0])}>${x[1]}</a>`).join('')}<a class="all" href="#s-law">Весь раздел «Закон и маркировка» →</a></div></details><a href="#m-templates"${cur('m-templates')}>Шаблоны</a></div><div class="go"><a href="#routes">Начать обучение</a></div>`}
+m.innerHTML=`<p class="mt">Меню</p><div class="ml"><a href="#home"${cur('home')}>Главная</a><a href="#routes"${cur('routes')}>Маршруты</a><details${h.startsWith('s-')?' open':''}><summary>Разделы${ch}</summary><div>${S.map(s=>`<a href="#s-${s.id}"${cur('s-'+s.id)}>${s.t}</a>`).join('')}</div></details><details><summary>Актуально${ch}</summary><div>${HOT.map(x=>`<a href="#m-${x[0]}"${cur('m-'+x[0])}>${x[1]}</a>`).join('')}<a class="all" href="#s-law">Весь раздел «Закон и маркировка» →</a></div></details><a href="#m-templates"${cur('m-templates')}>Шаблоны</a><a href="#about"${cur('about')}>Об авторе</a></div><div class="go"><a href="#routes">Начать обучение</a></div>`}
 function mnavOpen(o){const m=$('#mnav'),b=$('.burger');if(!m||!b)return;if(o)drawMnav();m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');document.body.classList.toggle('lock',o);if(o)m.scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.closest('.burger')){mnavOpen($('#mnav').hidden);return}if(e.target.closest('#mnav a'))mnavOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mnav').hidden){mnavOpen(false);$('.burger').focus()}});
