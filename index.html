@@ -226,6 +226,7 @@ body.lock{overflow:hidden}
 .buy>.buy-f{flex:1 1 100%;border-top:1px solid #ffffff33;padding-top:18px}.buy>.buy-k{flex:0 1 auto}.buy .kform label,.buy .kform-w{color:#fff}.buy .kform .kmsg{color:var(--lime)}
 .kform{max-width:560px}.kform label{display:block;font-weight:700;margin-bottom:10px}.kform div{display:flex;flex-wrap:wrap;gap:8px}.kform input{flex:1 1 230px;min-width:0;height:50px;border-radius:999px;border:1.5px solid var(--bl);padding:0 20px;font:600 16px Manrope,sans-serif;background:#fff;color:#15151c}.kform button{flex:0 0 auto;height:50px;border:0;border-radius:999px;padding:0 24px;font:800 16px Manrope,sans-serif;background:var(--lime);color:var(--graph);cursor:pointer}.kform button:disabled{opacity:.6}.kmsg{margin:10px 0 0;font-size:15px;min-height:1.4em}.lockb .kform{margin-top:22px}
 .buy b.buy-ok{font-size:clamp(20px,3vw,30px)}@media(max-width:560px){.kform button{flex:1 1 100%}}
+.kbar{height:10px;border-radius:99px;background:#ffffff2e;overflow:hidden;margin-top:16px;max-width:420px}.kbar i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .kout{background:none;border:1.5px solid #ffffff80;color:#fff;border-radius:999px;padding:12px 18px;font:700 15px Manrope,sans-serif;cursor:pointer}.kown{display:inline-block;margin:0 0 18px;font-size:13px;font-weight:700;color:var(--mute);background:var(--soft);padding:5px 12px;border-radius:999px}
 .lockb{margin-top:28px;border:1.5px solid var(--bl);border-radius:20px;padding:clamp(18px,3vw,28px)}.lockb .lock-t{font-size:20px;font-weight:800;margin:0 0 12px}.lock-t .lk{color:var(--bl)}
 .lock-r{display:grid;gap:10px;margin-top:18px}.lock-r a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--blue);color:#fff;text-decoration:none;border-radius:16px;padding:16px 18px}.lock-r b{display:block}.lock-r i{font-style:normal;font-weight:800;color:var(--lime);white-space:nowrap}
@@ -5917,6 +5918,11 @@ async function kStart(){
 }
 const kNum=n=>n?'№ '+String(n).padStart(3,'0'):'автора';
 const keyForm=()=>kWait?'<p class="kform-w">Открываем материалы…</p>':`<form class="kform"><label for="kin">Уже купили? Введите ключ из письма</label><div><input id="kin" name="k" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ключ доступа"><button>Открыть</button></div><p class="kmsg" role="status">${kMsg}</p></form>`;
+/* Прохождение: отметки лежат только в браузере покупателя */
+const kDone=()=>{try{return JSON.parse(localStorage.getItem('vsluh-done')||'{}')}catch(e){return {}}};
+const kMark=id=>{const d=kDone();let f=0;R.forEach(r=>{if(isOwn(r.id)&&r.m.includes(id)){const l=d[r.id]=d[r.id]||[];if(!l.includes(id)){l.push(id);f=1}}});if(f)try{localStorage.setItem('vsluh-done',JSON.stringify(d))}catch(e){}};
+const kTag=(r,id)=>(kDone()[r]||[]).includes(id)?'<span class="tag ok">Пройден</span>':'';
+const kBar=rid=>{const m=R.find(r=>r.id===rid).m,n=(kDone()[rid]||[]).filter(x=>m.includes(x)).length;return `<div class="kbar"><i style="width:${Math.round(n/m.length*100)}%"></i></div><p>Пройдено ${n} из ${m.length}</p>`};
 const isOwn=id=>own[id]!==undefined;
 const isLock=id=>!!(A[id]&&A[id].lock);
 const rub=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
@@ -5932,8 +5938,8 @@ function routePage(id){
   <div class="meta"><span class="tag" style="background:var(--lime);color:var(--graph)">${rmeta(r)}</span></div>
  </div></section>
  <section class="band"><div class="wrap">
-  ${isOwn(r.id)?`<div class="buy"><div><b class="buy-ok">Маршрут открыт</b><p>Доступ по ключу ${kNum(own[r.id])}. Ключ личный, не передавайте его другим.</p></div><div class="buy-k"><button type="button" class="kout">Забыть ключ на этом устройстве</button></div></div>`:`<div class="buy"><div><b>${rub(r.p)}</b><p>Сейчас открыто ${pm(rfree(r))}, ещё ${r.m.length-rfree(r)} — после покупки. Доступ на 12 месяцев.</p></div><div class="buy-go"><a href="${tgLink(`Хочу маршрут «${r.t}» за ${rub(r.p)}.`)}" target="_blank" rel="noopener">Хочу этот маршрут</a><small>Оплату скоро подключим. Напишите, и мы сообщим, когда откроем доступ.</small></div><div class="buy-f">${keyForm()}</div></div>`}
-  <ol class="rsteps">${r.m.map((id,i)=>{const [m,s]=mm(id);const a=A[id];return `<li><a href="#m-${id}"><span class="rn">${i+1}</span><span class="rt"><b>${a.t}</b><small>${a.lead}</small></span><span class="rtags">${isLock(id)?`<span class="tag lkt">${LK}В маршруте</span>`:`<span class="tag ok">Открыто</span>`}<span class="tag kd">${m?KD[m[2]]:''}</span><span class="tag">${a.time}</span></span></a></li>`}).join('')}</ol>
+  ${isOwn(r.id)?`<div class="buy"><div><b class="buy-ok">Маршрут открыт</b><p>Доступ по ключу ${kNum(own[r.id])}. Ключ личный, не передавайте его другим.</p>${kBar(r.id)}</div><div class="buy-k"><button type="button" class="kout">Забыть ключ на этом устройстве</button></div></div>`:`<div class="buy"><div><b>${rub(r.p)}</b><p>Сейчас открыто ${pm(rfree(r))}, ещё ${r.m.length-rfree(r)} — после покупки. Доступ на 12 месяцев.</p></div><div class="buy-go"><a href="${tgLink(`Хочу маршрут «${r.t}» за ${rub(r.p)}.`)}" target="_blank" rel="noopener">Хочу этот маршрут</a><small>Оплату скоро подключим. Напишите, и мы сообщим, когда откроем доступ.</small></div><div class="buy-f">${keyForm()}</div></div>`}
+  <ol class="rsteps">${r.m.map((id,i)=>{const [m,s]=mm(id);const a=A[id];return `<li><a href="#m-${id}"><span class="rn">${i+1}</span><span class="rt"><b>${a.t}</b><small>${a.lead}</small></span><span class="rtags">${isOwn(r.id)?kTag(r.id,id):isLock(id)?`<span class="tag lkt">${LK}В маршруте</span>`:`<span class="tag ok">Открыто</span>`}<span class="tag kd">${m?KD[m[2]]:''}</span><span class="tag">${a.time}</span></span></a></li>`}).join('')}</ol>
   ${refs(r.id)}
   <h2 style="margin-top:40px">Другие маршруты</h2>
   <div class="rother">${R.filter(x=>x.id!==id).map(x=>`<a href="#r-${x.id}">${x.t} →</a>`).join('')}</div>
@@ -5978,7 +5984,7 @@ const DOCS={
 <h2>Что с ними делают</h2><p>Собирают, записывают, систематизируют, накапливают, хранят, уточняют, извлекают, используют, передают и удаляют. Данные передаются ООО НКО «ЮМани» (ЮKassa, ИНН 7750005725) для оплаты и ООО «Яндекс» (Яндекс Формы и Яндекс Диск) для приёма и хранения заказов. Обработка идёт с помощью компьютера и без него.</p>
 <h2>Сколько действует</h2><p>Пока открыт доступ и 4 года после этого или пока я его не отзову. После отзыва хранятся только те данные, для которых есть другое законное основание, например налоговый учёт.</p>
 <h2>Как отозвать</h2><p>Написать на <a href="mailto:vslukh_smm@bk.ru">vslukh_smm@bk.ru</a>.</p><p>Это отдельный документ. Для рассылок и публикации отзывов нужны другие согласия, здесь их нет.</p>`},
- cookies:{s:'Файлы куки',t:'Файлы куки',body:`<p>Сейчас сайт не использует файлы куки и сервисы статистики, поэтому согласие на них мы не спрашиваем.</p><p>Если вы ввели ключ доступа, браузер запомнит его в своём хранилище, чтобы не спрашивать снова. Удалить его можно кнопкой «Забыть ключ на этом устройстве» на странице маршрута.</p><p>Если подключим статистику, сначала покажем окно с выбором и обновим эту страницу.</p>`},
+ cookies:{s:'Файлы куки',t:'Файлы куки',body:`<p>Сейчас сайт не использует файлы куки и сервисы статистики, поэтому согласие на них мы не спрашиваем.</p><p>Если вы ввели ключ доступа, браузер запомнит его в своём хранилище, чтобы не спрашивать снова. Удалить его можно кнопкой «Забыть ключ на этом устройстве» на странице маршрута.</p><p>Если ключ введён, браузер запоминает там же, какие материалы вы открыли: так работает полоска «Пройдено». Эти отметки нам не отправляются.</p><p>Если подключим статистику, сначала покажем окно с выбором и обновим эту страницу.</p>`},
 };
 function docPage(id){
  const a=DOCS[id];
@@ -5995,7 +6001,7 @@ function lockBox(id,a){
  return `<div class="lockb"><p class="lock-t">${LK}Продолжение — в маршруте</p>${a.lock.length?`<p>Что ещё внутри:</p><ul>${a.lock.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="lock-r">${rs.map(r=>`<a href="#r-${r.id}"><span><b>${r.t}</b>${pm(r.m.length)} · ${rub(r.p)}</span><i>Смотреть маршрут →</i></a>`).join('')}</div>${keyForm()}</div>`;
 }
 function article(id){
- const a=A[id]; if(!a) return home();
+ const a=A[id]; if(!a) return home();kMark(id);
  const s=sec(a.sec);
  const rel=s.m.filter(m=>m[3]&&m[3]!==id);const me=s.m.find(m=>m[3]===id);
  return `<section class="shead"><div class="wrap band">
