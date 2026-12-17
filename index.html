@@ -218,6 +218,13 @@ body.lock{overflow:hidden}
 .rcard{display:flex;flex-direction:column;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;transition:background .15s,border-color .15s}
 .rcard:hover{background:rgba(255,255,255,.1);border-color:var(--lime)}
 .rcard h3{margin:0 0 8px}.rcard .rd{flex:1}
+.rprice{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 16px}.rprice b{font-family:Unbounded,sans-serif;font-size:22px;font-weight:800;white-space:nowrap}.rprice span{font-size:13px;color:rgba(255,255,255,.78)}
+.lk{width:1em;height:1em;flex:none;vertical-align:-.12em;margin-right:6px}
+.buy{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;background:var(--blue);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);margin-bottom:24px}
+.buy>div{flex:1 1 280px;min-width:0}.buy b{font-family:Unbounded,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;white-space:nowrap}.buy p{margin:8px 0 0;color:#dcdcff;max-width:30em}
+.buy-go a{display:block;text-align:center;background:var(--lime);color:var(--graph);font-weight:800;text-decoration:none;padding:15px 22px;border-radius:999px}.buy-go small{display:block;margin-top:10px;color:#dcdcff;font-size:14px;line-height:1.4}
+.lockb{margin-top:28px;border:1.5px solid var(--bl);border-radius:20px;padding:clamp(18px,3vw,28px)}.lockb .lock-t{font-size:20px;font-weight:800;margin:0 0 12px}.lock-t .lk{color:var(--bl)}
+.lock-r{display:grid;gap:10px;margin-top:18px}.lock-r a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--blue);color:#fff;text-decoration:none;border-radius:16px;padding:16px 18px}.lock-r b{display:block}.lock-r i{font-style:normal;font-weight:800;color:var(--lime);white-space:nowrap}
 .rbtn{align-self:flex-start;margin-top:6px;background:var(--lime);color:var(--graph);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 26px}.dl a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--lime);border-radius:14px;padding:12px 14px;color:inherit}.dl a:hover{border-color:var(--bl)}.dl b{font-size:15px;line-height:1.3}.dl i{flex:none;font-style:normal;font-weight:700;color:var(--bl)}
 .sw{background:var(--soft);border-radius:18px;padding:18px 20px;margin:14px 0}.sw p{margin:8px 0}.sw-h{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}.sw-h b{font-size:20px;margin-right:6px}.sw-h span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--mute)}.sw-h span:last-child{background:var(--lime);color:#15151c}.sw-l{font-weight:700;margin-bottom:0}.sw-ru{font-size:15px;color:var(--mute)}.sw-v{display:grid;gap:8px;margin-top:12px}.sw-v a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border-radius:12px;padding:10px 12px;border:1.5px solid transparent}.sw-v a:hover{border-color:var(--bl)}.sw-v i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}.sw-v span{display:flex;flex-direction:column;min-width:0}.sw-v b{font-size:15px;white-space:normal}.sw-v small{font-size:13px;color:var(--mute)}
@@ -487,11 +494,11 @@ const pm=n=>n+' материал'+(n%100>10&&n%100<20?'ов':n%10===1?'':n%10>1&
 const KD={g:'Гайд',s:'Шпаргалка',r:'Разбор',t:'Задание'};
 const LV={b:'Базовый',m:'Средний',p:'Продвинутый'};
 const R=[
- {id:'newbie',t:'Новичок в SMM',d:'С нуля до первого проекта: что делает SMM-специалист, как писать, снимать и считать результат.',m:['role','terms','process','copy-basics','headlines','photo-basics','software','clips','platforms-overview','content-plan','metrics-funnel','is-ad','resume']},
- {id:'deeper',t:'Углубляю знания',d:'Уже ведёте проекты и растёте до стратега: аудитория, позиционирование, воронки, реклама, KPI.',m:['audience','segments','competitors','positioning','content-strategy','cjm','sell-content','mediaplan','kpi','report','optimize','task-strategy']},
- {id:'blog',t:'Хочу вести свой блог',d:'Для экспертов и авторов: о чём и как писать, клипы, рост аудитории и правила для блогеров.',m:['personal-brand','tov','rubric','headlines','hooks-gallery','software','video-script','clips','telegram','community-basics','blog-money','registry','marking']},
- {id:'ugc',t:'UGC-креатор',d:'Снимаете ролики для брендов: сценарии, хуки, съёмка, монтаж, портфолио, цены и договоры.',m:['ugc','ugc-creator','video-basics','video-script','hooks-gallery','software','clips','video-editing','visual-gallery','pricing','contract-blogger','copyright','marking']},
- {id:'business',t:'Продвигаю свой бизнес',d:'Для собственников: что даёт SMM, как поставить задачу, найти подрядчика, оценить результат и не нарушить закон.',m:['role','task','audience','platforms-overview','sell-content','reviews','biz-find','biz-eval','budget','metrics-funnel','is-ad','marking']}
+ {id:'newbie',p:3900,t:'Новичок в SMM',d:'С нуля до первого проекта: что делает SMM-специалист, как писать, снимать и считать результат.',m:['role','terms','process','copy-basics','headlines','photo-basics','software','clips','platforms-overview','content-plan','metrics-funnel','is-ad','resume']},
+ {id:'deeper',p:4900,t:'Углубляю знания',d:'Уже ведёте проекты и растёте до стратега: аудитория, позиционирование, воронки, реклама, KPI.',m:['audience','segments','competitors','positioning','content-strategy','cjm','sell-content','mediaplan','kpi','report','optimize','task-strategy']},
+ {id:'blog',p:3100,t:'Хочу вести свой блог',d:'Для экспертов и авторов: о чём и как писать, клипы, рост аудитории и правила для блогеров.',m:['personal-brand','tov','rubric','headlines','hooks-gallery','software','video-script','clips','telegram','community-basics','blog-money','registry','marking']},
+ {id:'ugc',p:3900,t:'UGC-креатор',d:'Снимаете ролики для брендов: сценарии, хуки, съёмка, монтаж, портфолио, цены и договоры.',m:['ugc','ugc-creator','video-basics','video-script','hooks-gallery','software','clips','video-editing','visual-gallery','pricing','contract-blogger','copyright','marking']},
+ {id:'business',p:1900,t:'Продвигаю свой бизнес',d:'Для собственников: что даёт SMM, как поставить задачу, найти подрядчика, оценить результат и не нарушить закон.',m:['role','task','audience','platforms-overview','sell-content','reviews','biz-find','biz-eval','budget','metrics-funnel','is-ad','marking']}
 ];
 /* Бонус маршрутов: [ник, ниша, рилс, название рилса, просмотры, что взять себе] */
 const REF={
@@ -750,76 +757,7 @@ body:`
 lead:'Какие есть способы заработка на блоге в России, когда какой подходит, сколько аудитории нужно и что важно знать про налоги, маркировку и реестр блогеров.',
 body:`
 <div class="note">Условия программ монетизации площадок, налоговые ставки и требования закона меняются. Перед запуском проверяйте актуальные правила в справке площадок, на сайте ФНС и в официальных источниках. Налоговые и юридические вопросы лучше уточнить у специалиста.</div>
-
-<h2>Способы заработка</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Способ</th><th>Что это</th><th>Кому подходит</th></tr></thead>
-<tbody>
-<tr><td>Рекламные интеграции</td><td>Бренд платит за упоминание или ролик в вашем блоге</td><td>Блогам с вовлечённой аудиторией в понятной нише</td></tr>
-<tr><td>Платные подписки</td><td>Закрытый контент за ежемесячную оплату: VK Donut, платные подписки и посты в Telegram, подписки на других площадках</td><td>Авторам с уникальным контентом и лояльной аудиторией</td></tr>
-<tr><td>Монетизация площадок</td><td>Площадка платит за просмотры или делится доходом от рекламы: программы монетизации Дзена, Rutube и других</td><td>Авторам с большими охватами; доход зависит от условий площадки</td></tr>
-<tr><td>Свои продукты</td><td>Консультации, курсы, гайды, шаблоны, услуги</td><td>Экспертам — часто самый доходный путь даже при небольшой аудитории</td></tr>
-<tr><td>Партнёрские программы</td><td>Процент с продаж по вашей ссылке или промокоду</td><td>Обзорным и рекомендательным блогам</td></tr>
-<tr><td>Донаты</td><td>Добровольная поддержка от зрителей</td><td>Стримерам и авторам с сильным сообществом</td></tr>
-<tr><td>UGC и съёмка для брендов</td><td>Создание роликов для брендов без публикации у себя</td><td>Тем, кто хорошо снимает, — см. «<a href="#m-ugc-creator">UGC-креатор</a>»</td></tr>
-</tbody></table></div>
-
-<h2>Что выбрать на старте</h2>
-<p>Рекламодателю важны охват и вовлечённость, поэтому интеграции обычно приходят, когда блог уже вырос. А свой продукт можно продавать и маленькой аудитории, если она целевая.</p>
-<div class="ex"><b>Пример.</b> У Маши Telegram-канал на 1 500 подписчиков — владельцы кафе и пекарен. Рекламу ей пока почти не предлагают, но 3 консультации в месяц и мини-гайд «Контент для кафе на месяц» приносят больше, чем принесли бы интеграции. <small>Пример условный.</small></div>
-
-<h2>Рекламные интеграции</h2>
-<h3>Как получать предложения</h3>
-<ul class="tight">
-<li>Укажите в профиле контакт для рекламы.</li>
-<li>Подготовьте медиакит: тематика, аудитория, охваты, форматы, цены, примеры.</li>
-<li>Регистрируйтесь на биржах рекламы и в каталогах каналов.</li>
-<li>Пишите брендам сами — с идеей интеграции под их продукт.</li>
-</ul>
-<h3>Как считать цену</h3>
-<p>Ориентируйтесь на средний охват публикации и CPM в вашей нише: цена ≈ охват ÷ 1000 × CPM. Учитывайте сложность формата, права на использование ролика брендом, срочность. Сравнивайте с ценами похожих блогов на биржах. Подробнее о том, как рекламодатель оценивает интеграцию, — «<a href="#m-integration-eval">Оценка интеграций</a>».</p>
-<h3>Правила</h3>
-<ul class="tight check">
-<li>Берите рекламу, которая подходит аудитории — иначе потеряете доверие</li>
-<li>Заключайте договор — см. «<a href="#m-contract-blogger">Договор с блогером</a>»</li>
-<li>Маркируйте рекламу — см. «<a href="#m-marking">Маркировка</a>»</li>
-<li>Соблюдайте баланс: реклама не должна вытеснять обычный контент</li>
-</ul>
-
-<h2>Свои продукты</h2>
-<ol class="steps">
-<li><div><b>Найдите повторяющийся вопрос</b>То, о чём вас чаще всего спрашивают, — кандидат в продукт.</div></li>
-<li><div><b>Начните с простого</b>Консультация или разбор — без затрат на производство.</div></li>
-<li><div><b>Упакуйте опыт</b>Повторяющиеся консультации → гайд, шаблон, мини-курс.</div></li>
-<li><div><b>Прогревайте контентом</b>Кейсы, ответы на вопросы, отзывы — см. «<a href="#m-sell-content">Как продавать через контент</a>».</div></li>
-<li><div><b>Автоматизируйте продажу</b>Бот или лендинг с оплатой — см. «<a href="#m-bot-landing">Мини-лендинг в боте</a>».</div></li>
-</ol>
-
-<h2>Налоги</h2>
-<p>Доход от блога — это доход, с которого нужно платить налог. Частые варианты для блогеров:</p>
-<ul class="tight">
-<li><b>Самозанятость (НПД).</b> Подходит для старта: простая регистрация в приложении «Мой налог». Ставка зависит от того, кто платит: физлицо или компания. Есть годовой лимит дохода. Ограничение: самозанятый не может нанимать сотрудников и перепродавать чужие товары.</li>
-<li><b>ИП.</b> Когда доход растёт, появляется команда или нужно больше гибкости.</li>
-</ul>
-<p>Точные ставки, лимиты и ограничения проверьте на сайте ФНС. Рекламодатели-компании часто работают только с самозанятыми, ИП или юрлицами — с закрывающими документами.</p>
-
-<h2>Закон</h2>
-<ul class="tight">
-<li><b>Маркировка рекламы</b> — для каждой рекламной публикации. См. «<a href="#m-is-ad">Что считается рекламой</a>».</li>
-<li><b>Реестр блогеров</b> — обязателен при аудитории больше 10 000 подписчиков. См. «<a href="#m-registry">Реестр блогеров</a>».</li>
-<li><b>Ограничения по площадкам</b>: размещение рекламы на ресурсах организаций, признанных в России экстремистскими, и у иностранных агентов запрещено — см. «<a href="#m-instagram">Instagram*</a>».</li>
-<li><b>Особые категории товаров</b> — финансы, медицина, БАДы и другие. См. «<a href="#m-special">Особые категории</a>».</li>
-</ul>
-<div class="note warn">Нарушения в рекламе грозят штрафами, причём и блогеру как распространителю рекламы. Перед первыми интеграциями разберитесь с маркировкой и договором.</div>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Брать любую рекламу — аудитория уходит.</li>
-<li>Не вести учёт доходов и не платить налоги.</li>
-<li>Работать без договора и предоплаты.</li>
-<li>Ждать рекламодателей, вместо того чтобы сделать свой продукт.</li>
-<li>Покупать накрутку, чтобы выглядеть крупнее, — рекламодатели проверяют блоги, см. «<a href="#m-fake-check">Проверка на накрутки</a>».</li>
-</ul>`},
+`,lock:["Способы заработка", "Что выбрать на старте", "Рекламные интеграции", "Свои продукты", "Налоги", "Закон", "Частые ошибки"]},
 
 'ugc-creator':{sec:'start',t:'UGC-креатор: портфолио, расценки и поиск заказов',lvl:'b',time:'14 мин',upd:'16 декабря 2026',
 lead:'Как начать зарабатывать на съёмке роликов для брендов: что такое UGC-креатор, как собрать портфолио без заказов, из чего складывается цена, где искать клиентов и как не потерять права на свои ролики.',
@@ -831,92 +769,7 @@ body:`
 <div><dt>Права на использование</dt><dd>Что бренд может делать с роликом: где публиковать, как долго, можно ли запускать в рекламу. От этого сильно зависит цена.</dd></div>
 <div><dt>Исходники</dt><dd>Отснятый материал без монтажа. Бренды часто просят их, чтобы монтировать свои версии.</dd></div>
 </dl>
-
-<h2>Чем UGC-креатор отличается от блогера</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th></th><th>Блогер</th><th>UGC-креатор</th></tr></thead>
-<tbody>
-<tr><td>Платят за</td><td>Доступ к аудитории</td><td>Сам контент</td></tr>
-<tr><td>Нужна аудитория</td><td>Да</td><td>Нет</td></tr>
-<tr><td>Где публикуется</td><td>У блогера</td><td>У бренда, в рекламе, в карточках товара</td></tr>
-<tr><td>Главный навык</td><td>Удерживать аудиторию</td><td>Снимать ролики, которые продают</td></tr>
-</tbody></table></div>
-
-<h2>Кто покупает UGC</h2>
-<ul class="tight">
-<li><b>Продавцы на маркетплейсах</b> — видео и фото для карточек товаров, отзывы, распаковки.</li>
-<li><b>Бренды и интернет-магазины</b> — ролики для соцсетей и рекламы.</li>
-<li><b>Приложения и онлайн-сервисы</b> — «как я пользуюсь», сравнения, отзывы.</li>
-<li><b>Агентства и таргетологи</b> — им нужны креативы для тестов в рекламе, часто много разных вариантов.</li>
-<li><b>Локальный бизнес</b> — кафе, салоны, студии.</li>
-</ul>
-
-<h2>Шаг 1. Портфолио без заказов</h2>
-<p><b>Что это.</b> 5–8 роликов, показывающих, что вы умеете. <b>Зачем.</b> Бренд покупает по примерам. <b>Как сделать.</b> Снимите ролики с вещами, которые у вас уже есть: косметика, техника, еда, одежда.</p>
-<ul class="tight check">
-<li>Разные форматы: отзыв, распаковка, «до/после», сравнение, мини-инструкция, «3 причины»</li>
-<li>Разные ниши, если не выбрали свою</li>
-<li>Сильные первые 2 секунды — см. «<a href="#m-hooks-gallery">Галерея хуков</a>»</li>
-<li>Хороший свет и звук — см. «<a href="#m-video-basics">Основы видео</a>»</li>
-<li>Вертикальный формат, субтитры</li>
-<li>Портфолио в одном месте: папка с превью, Telegram-канал или страница</li>
-</ul>
-<div class="note warn">В портфолио показывайте бренды без указания, что они ваши заказчики, если вы не работали с ними. Не используйте логотипы как рекламу и не обещайте брендам того, чего не было. Публикуя ролики с чужими товарами у себя, помните о правилах рекламы — см. «<a href="#m-is-ad">Что считается рекламой</a>».</div>
-
-<h2>Шаг 2. Из чего складывается цена</h2>
-<p>Единой рыночной цены нет: она зависит от ниши, опыта и задачи. Считайте цену из составляющих.</p>
-<div class="tpl">${[
-['Базовая работа','Сценарий, съёмка, монтаж одного ролика: ваше время × ставка в час'],
-['Сложность','Локация, несколько образов, участие других людей, реквизит'],
-['Права','Только органика или реклама, срок, площадки. Реклама и долгий срок — дороже'],
-['Исходники','Отдельная доплата'],
-['Варианты','Разные хуки и концовки для тестов в рекламе — дополнительная работа'],
-['Правки','Сколько кругов включено, остальное — за доплату'],
-['Срочность','Надбавка за срочный заказ'],
-['Товар','Кто покупает товар, остаётся ли он у вас'],
-].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-<p>Сделайте прайс из 2–3 пакетов: «1 ролик», «3 ролика с вариантами хуков», «ролики + исходники и права на рекламу». Как считать ставку — в «<a href="#m-pricing">Как считать цену услуг</a>».</p>
-
-<h2>Шаг 3. Где искать заказы</h2>
-<ul class="tight">
-<li><b>Платформы и биржи UGC и фриланса</b> — бренды публикуют задачи, креаторы откликаются.</li>
-<li><b>Telegram-чаты и каналы</b> о UGC, маркетплейсах, таргете — там публикуют вакансии.</li>
-<li><b>Прямые предложения</b>: напишите продавцам на маркетплейсах, у которых в карточках нет видео или слабое видео.</li>
-<li><b>Агентства и таргетологи</b>: предложите им пакет креативов для тестов.</li>
-<li><b>Ваш контент</b>: показывайте процесс и результаты в своих соцсетях.</li>
-</ul>
-<p>Подробнее — «<a href="#m-jobs">Где искать вакансии и заказы</a>».</p>
-<div class="ex"><b>Шаблон первого сообщения.</b> «Здравствуйте! Я снимаю UGC-ролики для карточек товаров. Посмотрела вашу карточку [товар] — в ней нет видео, а покупатели в отзывах спрашивают про [размер/цвет/как работает]. Могу снять ролик на 20–30 секунд, где это видно. Примеры: [ссылка]. Если интересно — пришлю варианты сценария».</div>
-
-<h2>Шаг 4. Работа с заказом</h2>
-<ol class="steps">
-<li><div><b>Бриф</b>Продукт, аудитория, главное сообщение, площадка, формат, сроки, права. Шаблон — «<a href="#m-brief-blogger">ТЗ блогеру</a>».</div></li>
-<li><div><b>Сценарий на согласование</b>До съёмки — чтобы не переснимать. См. «<a href="#m-video-script">Сценарий короткого видео</a>».</div></li>
-<li><div><b>Съёмка и монтаж</b>Сделайте больше дублей и запасные кадры.</div></li>
-<li><div><b>Сдача</b>Ролик, при необходимости — версии и исходники. Оговорённое число правок.</div></li>
-<li><div><b>Отзыв и разрешение</b>Попросите отзыв и разрешение показывать ролик в портфолио.</div></li>
-</ol>
-
-<h2>Шаг 5. Договор и права</h2>
-<ul class="tight check">
-<li>Работайте по договору или хотя бы по подробному письменному согласованию</li>
-<li>Пропишите, какие права передаёте: лицензия (на срок и площадки) или полное отчуждение — второе дороже</li>
-<li>Пропишите, можно ли показывать ролик в портфолио</li>
-<li>Объём, сроки, количество правок, порядок оплаты, предоплата</li>
-<li>Оформитесь как самозанятый или ИП, чтобы выдавать чеки и закрывающие документы</li>
-<li>Если вы в кадре — пропишите, как можно использовать ваше изображение и голос</li>
-</ul>
-<p>Подробнее — «<a href="#m-copyright">Авторские права</a>» и «<a href="#m-contract-blogger">Договор с блогером</a>».</p>
-<div class="note warn">Если ролик используется в рекламе, маркировку обычно обеспечивает рекламодатель, но если вы публикуете его у себя — это ваша ответственность. Обсуждайте это заранее. Юридические вопросы уточните у юриста.</div>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Отдавать права на рекламу и исходники «в подарок».</li>
-<li>Снимать без согласованного сценария.</li>
-<li>Портфолио из одинаковых роликов.</li>
-<li>Слабый хук: бренду важно, чтобы ролик досматривали.</li>
-<li>Работать без предоплаты с новыми клиентами.</li>
-</ul>`},
+`,lock:["Чем UGC-креатор отличается от блогера", "Кто покупает UGC", "Шаг 1. Портфолио без заказов", "Шаг 2. Из чего складывается цена", "Шаг 3. Где искать заказы", "Шаг 4. Работа с заказом", "Шаг 5. Договор и права", "Частые ошибки"]},
 
 
 'hooks-gallery':{sec:'content',t:'Галерея хуков: было → стало',lvl:'b',time:'10 мин',upd:'16 декабря 2026',
@@ -951,17 +804,7 @@ body:`
 <div class="note">Все «было» и «стало» сделаны из одних и тех же фотографий — меняются только кадрирование, текст и обработка. Фото сгенерированы нейросетью для иллюстрации, бренды вымышлены.</div>
 <h2>Как смотреть эту галерею</h2>
 <p>Слева — типичная ошибка, справа — исправленный вариант. Под каждой парой — принцип, который можно применить к любой нише. Больше правил — в материалах «<a href="#m-covers">Обложки и карусели</a>» и «<a href="#m-visual-guide">Визуальные гайдлайны</a>».</p>
-<h3>1. Обложка клипа</h3><div class="g-ba"><div><span class="g-lbl">Было</span><div class="g-fr v"><img src="img/ex/cake.jpg" alt="" loading="lazy" style="object-position:70% 50%"><div class="o" style="left:6px;right:6px;bottom:8px;font-size:5.2cqw;line-height:1.25;text-align:left;font-family:Georgia,serif">Наши торты на заказ! Звоните! Доставка по городу, скидки на второй торт, бенто, капкейки, свадебные торты, детские…</div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Мелкий текст внизу перекрывается подписью и кнопками, главное в кадре обрезано.</p></div><div><span class="g-lbl ok">Стало</span><div class="g-fr v"><img src="img/ex/cake.jpg" alt="" loading="lazy" style="object-position:22% 50%"><div class="o" style="left:8%;right:8%;top:16%;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:8.6cqw;line-height:1.55"><span style="background:#d7ff3a;color:#15151c;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone">Торт за 48&nbsp;часов</span></div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">3–5 слов крупно в верхней трети, в кадре таймер и коржи — суть ясна за секунду.</p></div></div><p class="g-why"><b>Принцип:</b> обложка — это заголовок ролика. Одна мысль, крупный шрифт, контраст, главный объект в центре кадра.</p><h3>2. Безопасные зоны клипа</h3><div class="g-ba"><div><span class="g-lbl">Было</span><div class="g-fr v"><img src="img/ex/nail.jpg" alt="" loading="lazy" style="object-position:40% 50%"><div class="o" style="right:4px;bottom:28%;width:56%;text-align:right;font-family:Unbounded,sans-serif;font-weight:800;font-size:6.5cqw">Почему покрытие слезает</div><div class="g-zone" style="right:0;top:40%;bottom:18%;width:16%">кнопки</div><div class="g-zone" style="left:0;right:0;bottom:0;height:18%">подпись</div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Текст попал под кнопки площадки и подпись к ролику — его не прочитают.</p></div><div><span class="g-lbl ok">Стало</span><div class="g-fr v"><img src="img/ex/nail.jpg" alt="" loading="lazy" style="object-position:40% 50%"><div class="o" style="left:8%;right:20%;top:14%;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:7.6cqw;line-height:1.55"><span style="background:#d7ff3a;color:#15151c;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone">Почему покрытие слезает</span></div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Текст в свободной зоне: сверху по центре, с отступом от правого края.</p></div></div><p class="g-why"><b>Принцип:</b> интерфейс площадки закрывает низ и правый край кадра. Держите текст и главное в кадре в центральной и верхней части.</p><h3>3. Первый слайд карусели</h3><div class="g-ba"><div><span class="g-lbl">Было</span><div class="g-fr p"><img src="img/ex/bread.jpg" alt="" loading="lazy" style="object-position:70% 50%"><div class="o" style="inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;background:rgba(255,255,255,.35)"><div style="font-family:Georgia,serif;font-style:italic;font-size:5cqw;color:#8a2a2a">Хлеб</div><div style="font-size:3.6cqw;color:#333">домашний на закваске: рецепт, советы и наш опыт за много лет</div><div style="font-family:Unbounded,sans-serif;font-weight:800;font-size:4cqw;color:#2f2be8">ЧИТАЙТЕ!!!</div></div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Три шрифта, белая пелена на фото, нет обещания — непонятно, зачем листать.</p></div><div><span class="g-lbl ok">Стало</span><div class="g-fr p"><img src="img/ex/bread.jpg" alt="" loading="lazy" style="object-position:72% 50%"><div class="o" style="left:0;right:0;top:0;padding:14px;background:linear-gradient(180deg,rgba(21,21,28,.85),rgba(21,21,28,0));font-family:Unbounded,sans-serif;font-weight:800;font-size:5.6cqw;line-height:1.25">3 ошибки домашнего хлеба</div><div class="o" style="right:10px;bottom:24px;background:#d7ff3a;color:#15151c;border-radius:99px;padding:4px 10px;font-size:4cqw;font-weight:800">листайте →</div><div class="g-dots"><i></i><i></i><i></i><i></i><i></i></div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Обещание с цифрой, один шрифт, фото без пелены и подсказка «листайте».</p></div></div><p class="g-why"><b>Принцип:</b> первый слайд продаёт всю карусель: конкретное обещание, одна иерархия текста, понятно, что дальше есть продолжение.</p><h3>4. Картинка к посту</h3><div class="g-ba"><div><span class="g-lbl">Было</span><div class="g-fr h"><img src="img/ex/room.jpg" alt="" loading="lazy" style="filter:saturate(1.9) contrast(1.3) hue-rotate(-12deg)"><div class="o" style="left:8px;top:8px;font-size:3cqw;opacity:.7">© Студия Линия © Студия Линия © Студия Линия</div><div class="o" style="left:8px;right:8px;bottom:8px;font-family:Unbounded,sans-serif;font-weight:800;font-size:3.6cqw;line-height:1.2;text-shadow:0 1px 2px #000">РЕМОНТ ПОД КЛЮЧ ДИЗАЙН-ПРОЕКТ 3D-ВИЗУАЛИЗАЦИЯ АВТОРСКИЙ НАДЗОР</div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Перекрученные цвета, водяные знаки и список услуг капсом поверх фото.</p></div><div><span class="g-lbl ok">Стало</span><div class="g-fr h"><img src="img/ex/room.jpg" alt="" loading="lazy"><div class="o" style="left:10px;bottom:10px;background:#fff;color:#15151c;border-radius:10px;padding:6px 10px;font-size:4cqw;font-weight:800">Гостиная 18 м² · до / после →</div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Естественные цвета, фото говорит само, одна плашка с поводом смотреть.</p></div></div><p class="g-why"><b>Принцип:</b> фото продаёт лучше текста на фото. Не перегружайте кадр: цвет ближе к реальности, текст — минимально.</p><h3>5. Сторис</h3><div class="g-ba"><div><span class="g-lbl">Было</span><div class="g-fr v"><img src="img/ex/cups.jpg" alt="" loading="lazy" style="object-position:50% 50%"><div class="o" style="left:0;right:0;top:40%;text-align:center;font-family:Georgia,serif;font-size:11cqw;color:#fff;text-shadow:0 2px 4px #000">Новинка!</div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Просто фото и слово — нет причины задержаться или ответить.</p></div><div><span class="g-lbl ok">Стало</span><div class="g-fr v"><img src="img/ex/cups.jpg" alt="" loading="lazy" style="object-position:50% 50%"><div class="o" style="left:8%;right:8%;top:12%;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:7.4cqw;line-height:1.55"><span style="background:#d7ff3a;color:#15151c;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone">Где бариста, а где автомат?</span></div><div class="g-poll">Ваш ответ<div><span>Левая</span><span>Правая</span></div></div></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Вопрос и стикер-опрос: в один тап человек участвует, ответ — в следующей сторис.</p></div></div><p class="g-why"><b>Принцип:</b> сторис живут за счёт интерактива: опросы, викторины, вопросы. Каждая сторис — повод нажать. См. «<a href="#m-stories">Stories</a>».</p><h3>6. Свет и цвет</h3><div class="g-ba"><div><span class="g-lbl">Было</span><div class="g-fr h"><img src="img/ex/gym.jpg" alt="" loading="lazy" style="filter:brightness(.55) saturate(1.6) sepia(.35)"></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Тёмный кадр с тяжёлым фильтром — главное не видно, выглядит дёшево.</p></div><div><span class="g-lbl ok">Стало</span><div class="g-fr h"><img src="img/ex/gym.jpg" alt="" loading="lazy"></div><p style="font-size:14px;color:var(--mute);margin:6px 0 0">Дневной свет, естественные цвета, календарь читается сразу.</p></div></div><p class="g-why"><b>Принцип:</b> снимайте у окна или при ровном свете и не прячьте плохой кадр за фильтром — см. «<a href="#m-photo-basics">Принципы работы с фото</a>».</p>
-<h2>Чек-лист визуала</h2>
-<ul class="tight check">
-<li>Одна мысль на кадр или слайд</li>
-<li>Текст читается с телефона за 1–2 секунды</li>
-<li>Текст и главное — вне зон интерфейса площадки</li>
-<li>Не больше двух шрифтов, фирменные цвета</li>
-<li>Естественный свет и цвет, без тяжёлых фильтров</li>
-<li>Есть понятное действие: листать, ответить, перейти</li>
-<li>Сгенерированные картинки не выдаются за реальные фото товара или работ</li>
-</ul>`},
+`,lock:["Чек-лист визуала"]},
 
 
 'tj':{sec:'cases',t:'Т-Банк и медиа «Т—Ж»',lvl:'m',time:'10 мин',upd:'16 декабря 2026',
@@ -1293,24 +1136,7 @@ body:`
 <ul class="tight"><li><a href="#m-brief">Бриф</a></li><li><a href="#m-audience">Анализ ЦА</a></li><li><a href="#m-competitors">Анализ конкурентов</a></li><li><a href="#m-positioning">Позиционирование</a></li><li><a href="#m-content-strategy">Контент-стратегия</a></li><li><a href="#m-kpi">KPI</a></li></ul>
 <h2>Исходные данные</h2>
 <p>Свой проект, бизнес знакомых или местный бизнес, который согласится ответить на вопросы. Если реального проекта нет — придумайте, но опишите его подробно.</p>
-<h2>Что сделать</h2>
-<ol class="steps">
-<li><div><b>Бриф</b>Заполните бриф по <a href="#m-templates">шаблону</a> вместе с владельцем.</div></li>
-<li><div><b>Аудитория</b>Опишите 2–3 сегмента, проведите 3–5 интервью с клиентами.</div></li>
-<li><div><b>Конкуренты</b>Разберите 3–5 конкурентов по схеме из гайда.</div></li>
-<li><div><b>Позиционирование</b>Сформулируйте, чем бренд отличается и почему ему верить.</div></li>
-<li><div><b>Стратегия</b>Цели, площадки, рубрики, тон, рекламные каналы, KPI, ресурсы.</div></li>
-<li><div><b>Презентация</b>Упакуйте всё в 10–15 слайдов для клиента.</div></li>
-</ol>
-<h2>Самопроверка</h2>
-<ul class="tight check">
-<li>Стратегия опирается на данные: интервью, анализ, цифры</li>
-<li>Цели связаны с бизнесом, KPI измеримы</li>
-<li>Выбор площадок обоснован аудиторией</li>
-<li>Есть отличие от конкурентов</li>
-<li>Стратегия реалистична по бюджету и ресурсам</li>
-<li>Клиент понимает её без ваших объяснений</li>
-</ul>`},
+`,lock:["Что сделать", "Самопроверка"]},
 
 'task-audit':{sec:'cases',t:'Задание: аудит контент-стратегии на реальном кейсе',lvl:'p',time:'5–6 часов',upd:'16 декабря 2026',
 lead:'Проанализируйте соцсети реального бренда и предложите, как улучшить его контент-стратегию.',
@@ -1392,118 +1218,7 @@ body:`
 lead:'Обзор программ для видео, фото и дизайна: что умеет каждая, для каких задач SMM подходит, как с ней обстоят дела в России и какие короткие уроки на YouTube посмотреть, чтобы начать.',
 body:`
 <div class="note">Условия работы иностранных сервисов в России меняются. Ниже указано то, что известно на декабрь 2026 года: перед покупкой проверьте на сайте разработчика. Видео — от сторонних авторов на YouTube, не реклама. Интерфейс программ обновляется, поэтому в старых уроках кнопки могут быть в другом месте, но принципы те же.</div>
-
-<h2>Что выбрать под задачу</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Задача</th><th>Быстро и просто</th><th>Больше возможностей</th></tr></thead>
-<tbody>
-<tr><td>Рилс, клип, шортс</td><td>CapCut, InShot</td><td>VN, DaVinci Resolve, Premiere Pro</td></tr>
-<tr><td>Субтитры к ролику</td><td>CapCut</td><td>Premiere Pro, DaVinci Resolve</td></tr>
-<tr><td>Длинное видео, интервью, подкаст</td><td>CapCut на компьютере</td><td>DaVinci Resolve, Premiere Pro</td></tr>
-<tr><td>Анимированный текст, заставка</td><td>CapCut, Supa</td><td>After Effects</td></tr>
-<tr><td>Обработка фото в одном стиле</td><td>Lightroom mobile</td><td>Lightroom, Photoshop</td></tr>
-<tr><td>Ретушь, коллаж, замена фона</td><td>Удаление фона в CapCut или Canva</td><td>Photoshop</td></tr>
-<tr><td>Пост, сторис, карусель</td><td>Supa, Canva</td><td>Figma, Pixso</td></tr>
-<tr><td>Карточки для маркетплейса</td><td>Supa, Canva</td><td>Figma, Pixso, Photoshop</td></tr>
-<tr><td>Превью для видео, обложка сообщества</td><td>Supa, Canva</td><td>Photoshop, Figma</td></tr>
-</tbody></table></div>
-
-<h2>Наборы под ситуацию</h2>
-<ul class="tight">
-<li><b>Только телефон, бесплатно:</b> CapCut или VN + Lightroom mobile + Supa или Canva.</li>
-<li><b>Новичок с компьютером:</b> CapCut + Figma или Pixso. Этого хватит на большинство задач небольшого проекта.</li>
-<li><b>Видеоблог, YouTube, подкасты:</b> DaVinci Resolve + Photoshop или Figma для превью.</li>
-<li><b>Работа в агентстве или продакшене:</b> чаще всего Premiere Pro, After Effects, Photoshop и Figma — смотрите требования в вакансиях.</li>
-</ul>
-<div class="ex">Начинайте с одной программы для видео и одной для графики. Базу в каждой обычно можно освоить за несколько вечеров по урокам ниже. Новую программу добавляйте, когда упираетесь в ограничения старой.</div>
-
-<h2>Видео на телефоне</h2>
-<div class="sw"><div class="sw-h"><b>CapCut</b><span>Телефон · компьютер · браузер</span><span>Бесплатно + Pro</span><span>Легко</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Монтаж на нескольких дорожках, обрезка, скорость, переходы</li><li>Автосубтитры и озвучка текста</li><li>Шаблоны трендовых роликов: вставил свои кадры — готово</li><li>Удаление фона, ключевые кадры, эффекты, фильтры</li></ul>
-<p><b>Для SMM:</b> Рилсы, клипы и шортсы за 10–30 минут, субтитры, быстрые ролики из шаблонов.</p>
-<p class="sw-ru"><b>В России:</b> Приложение работает. Оплатить Pro российской картой сложно, базовых функций для SMM обычно хватает.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=tpkREYdoXPM" target="_blank" rel="noopener"><i>▶</i><span><b>Монтаж рилс за 10 минут: пошагово на телефоне</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=_MXSk9rXASU" target="_blank" rel="noopener"><i>▶</i><span><b>Трендовый ролик в CapCut за 20 минут</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=BYJteg-jqxA" target="_blank" rel="noopener"><i>▶</i><span><b>Бесплатный курс по монтажу коротких роликов</b><small>Курс · YouTube</small></span></a></div></div>
-<div class="sw"><div class="sw-h"><b>VN</b><span>Телефон · Mac</span><span>Бесплатно</span><span>Легко</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Монтаж на нескольких дорожках с точной обрезкой</li><li>Ключевые кадры и плавное изменение скорости</li><li>Текст, музыка, фильтры, наложение видео на видео</li><li>Экспорт без водяного знака</li></ul>
-<p><b>Для SMM:</b> Ролики, где нужно больше контроля, чем в шаблонах: динамичный монтаж, наложения, точная синхронизация с музыкой.</p>
-<p class="sw-ru"><b>В России:</b> Скачивается в магазинах приложений.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=SJPcBHX8xxo" target="_blank" rel="noopener"><i>▶</i><span><b>Самый подробный гайд по VN</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=fvzZjy-c770" target="_blank" rel="noopener"><i>▶</i><span><b>Обзор VN: интерфейс и основные инструменты</b><small>Обзор · YouTube</small></span></a></div></div>
-<div class="sw"><div class="sw-h"><b>InShot</b><span>Телефон</span><span>Бесплатно + Pro</span><span>Очень легко</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Обрезка, склейка, музыка, текст, стикеры</li><li>Смена формата: вертикаль, квадрат, горизонталь</li><li>Видео из фото под музыку</li></ul>
-<p><b>Для SMM:</b> Самые простые ролики и слайд-шоу, когда нет времени разбираться. В бесплатной версии есть водяной знак.</p>
-<p class="sw-ru"><b>В России:</b> Скачивается в магазинах приложений.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=8QPOnVLdtcY" target="_blank" rel="noopener"><i>▶</i><span><b>InShot: как монтировать видео на телефоне, урок 1</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=NG9eFynqqTY" target="_blank" rel="noopener"><i>▶</i><span><b>Монтаж на смартфоне за 9 минут</b><small>Урок · YouTube</small></span></a></div></div>
-
-<h2>Видео на компьютере</h2>
-<div class="sw"><div class="sw-h"><b>DaVinci Resolve</b><span>Windows · Mac · Linux</span><span>Бесплатно + Studio</span><span>Средне</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Профессиональный монтаж длинных и коротких видео</li><li>Цветокоррекция — одна из сильнейших среди монтажных программ</li><li>Работа со звуком: шумы, громкость, сведение</li><li>Титры и эффекты</li></ul>
-<p><b>Для SMM:</b> YouTube-ролики, интервью, подкасты, рекламные видео, единый цвет для всей серии роликов. Бесплатной версии хватает почти для любых задач SMM.</p>
-<p class="sw-ru"><b>В России:</b> Бесплатную версию дают на сайте разработчика. Нужен довольно мощный компьютер.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=khooQXXpyv4" target="_blank" rel="noopener"><i>▶</i><span><b>Научись монтировать за 5 минут в DaVinci Resolve</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=foBKJqUv05A" target="_blank" rel="noopener"><i>▶</i><span><b>Как монтировать видео в DaVinci Resolve с нуля</b><small>Урок · YouTube</small></span></a></div></div>
-<div class="sw"><div class="sw-h"><b>Premiere Pro</b><span>Windows · Mac</span><span>Подписка Adobe</span><span>Средне</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Монтаж любой сложности, много дорожек</li><li>Автоматическая расшифровка речи и субтитры</li><li>Связка с After Effects и Photoshop</li><li>Готовые шаблоны титров и графики</li></ul>
-<p><b>Для SMM:</b> Стандарт в продакшенах и агентствах. Если пойдёте работать монтажёром в команду, вероятно, встретите его.</p>
-<p class="sw-ru"><b>В России:</b> С марта 2022 года Adobe не продаёт новые подписки в России. Легально купить напрямую нельзя.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=Nj3b8Es5vow" target="_blank" rel="noopener"><i>▶</i><span><b>Premiere Pro за 1 час: монтаж для начинающих</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=tepvRjDl6wE" target="_blank" rel="noopener"><i>▶</i><span><b>Как монтировать видео в Premiere Pro с нуля</b><small>Урок · YouTube</small></span></a></div></div>
-
-<h2>Анимация и моушн</h2>
-<div class="sw"><div class="sw-h"><b>After Effects</b><span>Windows · Mac</span><span>Подписка Adobe</span><span>Сложно</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Анимация текста, логотипов, инфографики</li><li>Моушн-дизайн: движущиеся фигуры, переходы, интро</li><li>Совмещение видео и графики, трекинг движения</li><li>Анимированные шаблоны для Premiere Pro</li></ul>
-<p><b>Для SMM:</b> Анимированные обложки, заставки, анимированный текст в роликах, рекламные креативы с движением. Простую анимацию текста можно сделать и в CapCut — After Effects нужен, когда хочется своё, а не шаблон.</p>
-<p class="sw-ru"><b>В России:</b> Ограничения те же, что у Premiere Pro.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=b2UZll5WtoQ" target="_blank" rel="noopener"><i>▶</i><span><b>5 простых анимаций текста в After Effects</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=xVtWAS4ODMo" target="_blank" rel="noopener"><i>▶</i><span><b>Урок 1. Анимация текста, мини-курс</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/playlist?list=PLX9plZEau9JxEM-Pi46P-xc2QzwWqOIip" target="_blank" rel="noopener"><i>▶</i><span><b>After Effects для новичков: пошаговое обучение</b><small>Плейлист · YouTube</small></span></a></div></div>
-
-<h2>Фото</h2>
-<div class="sw"><div class="sw-h"><b>Lightroom</b><span>Телефон · компьютер</span><span>Бесплатно + подписка</span><span>Легко</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Цветокоррекция: свет, тени, цвет, резкость</li><li>Пресеты — одна обработка на все фото</li><li>Пакетная обработка серии снимков</li></ul>
-<p><b>Для SMM:</b> Единый стиль ленты: обработали одно фото, сохранили пресет, применили к остальным. Мобильная версия бесплатна для базовой обработки.</p>
-<p class="sw-ru"><b>В России:</b> Продукт Adobe: платные функции купить из России напрямую нельзя.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=lcOxY-EY-VM" target="_blank" rel="noopener"><i>▶</i><span><b>Обработка фото на телефоне за 10 минут</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=ioFQZo4faEI" target="_blank" rel="noopener"><i>▶</i><span><b>Цветокоррекция в Lightroom mobile</b><small>Урок · YouTube</small></span></a></div></div>
-<div class="sw"><div class="sw-h"><b>Photoshop</b><span>Windows · Mac</span><span>Подписка Adobe</span><span>Средне</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Ретушь: кожа, пятна, лишние предметы</li><li>Коллажи и фотомонтаж, замена фона</li><li>Обложки, превью, баннеры</li><li>В новых версиях — генеративные функции на основе ИИ</li></ul>
-<p><b>Для SMM:</b> Превью для видео, обложки сообществ, рекламные баннеры, чистка фото товаров. Для постов по шаблону удобнее Figma или онлайн-редакторы.</p>
-<p class="sw-ru"><b>В России:</b> Ограничения те же, что у Premiere Pro.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=rSy1R4yhYsM" target="_blank" rel="noopener"><i>▶</i><span><b>Фотошоп с нуля за полчаса</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=G72QJ5zH0Mw" target="_blank" rel="noopener"><i>▶</i><span><b>Как сделать яркое превью для видео</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=C4qZTEIrR2k" target="_blank" rel="noopener"><i>▶</i><span><b>Дизайн обложки для сообщества ВКонтакте</b><small>Урок · YouTube</small></span></a></div></div>
-
-<h2>Дизайн постов и карточек</h2>
-<div class="sw"><div class="sw-h"><b>Figma</b><span>Браузер · Windows · Mac</span><span>Бесплатно + подписка</span><span>Средне</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Макеты любого формата: пост, карусель, сторис, баннер</li><li>Компоненты и стили: поменяли шрифт в одном месте — поменялся везде</li><li>Автолейаут: блоки сами подстраиваются под текст</li><li>Совместная работа и комментарии клиента в одном файле</li><li>Плагины и бесплатные шаблоны сообщества</li></ul>
-<p><b>Для SMM:</b> Шаблоны рубрик и каруселей, карточки товаров для маркетплейсов, обложки, сторис. Сделали шаблон один раз — дальше меняете только текст и фото.</p>
-<p class="sw-ru"><b>В России:</b> В марте 2022 года Figma отменила платные подписки для России. Бесплатная версия, по сообщениям, работает, но условия менялись — проверьте перед началом. Похожий бесплатный аналог — Pixso.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=wTUKG1gp_no" target="_blank" rel="noopener"><i>▶</i><span><b>Как сделать красивую карусель: урок по Figma</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=o9vnF-_9PhI" target="_blank" rel="noopener"><i>▶</i><span><b>Пошагово: карточка товара для маркетплейса</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=W3Mndbnur-k" target="_blank" rel="noopener"><i>▶</i><span><b>Полный курс по Figma для начинающих</b><small>Курс · YouTube</small></span></a></div></div>
-<div class="sw"><div class="sw-h"><b>Pixso</b><span>Браузер · Windows · Mac</span><span>Бесплатно</span><span>Средне</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Почти тот же набор, что у Figma: фреймы, компоненты, автолейаут</li><li>Русский интерфейс</li><li>Совместная работа в одном файле</li></ul>
-<p><b>Для SMM:</b> Всё то же, что в Figma: шаблоны постов, карусели, карточки. Уроки по Figma в целом подходят и для Pixso.</p>
-<p class="sw-ru"><b>В России:</b> Доступен без ограничений, есть русский язык.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=nl6hQtELKAY" target="_blank" rel="noopener"><i>▶</i><span><b>Pixso: регистрация и обзор интерфейса</b><small>Обзор · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=tc8n2Pjd_TM" target="_blank" rel="noopener"><i>▶</i><span><b>Полный курс по Pixso для начинающих</b><small>Курс · YouTube</small></span></a></div></div>
-<div class="sw"><div class="sw-h"><b>Canva</b><span>Браузер · телефон</span><span>Бесплатно + Pro</span><span>Очень легко</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Тысячи готовых шаблонов постов, сторис, презентаций</li><li>Простая анимация и короткие видео</li><li>Фирменные цвета и шрифты в одном месте (в Pro)</li></ul>
-<p><b>Для SMM:</b> Быстрые посты по шаблону без навыков дизайна. Минус: шаблоны узнаваемы, поэтому их стоит переделывать под свой стиль.</p>
-<p class="sw-ru"><b>В России:</b> С 2022 года работает в России с ограничениями, оплатить Pro российской картой нельзя. Российский аналог — Supa.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=eR8SQGMisGQ" target="_blank" rel="noopener"><i>▶</i><span><b>Canva: как сделать пост-карусель (для новичков SMM)</b><small>Урок · YouTube</small></span></a></div></div>
-<div class="sw"><div class="sw-h"><b>Supa</b><span>Браузер</span><span>Бесплатно + тарифы</span><span>Очень легко</span></div>
-<p class="sw-l">Что умеет</p><ul class="tight"><li>Шаблоны постов, сторис, баннеров</li><li>Анимированные баннеры и короткие видео</li><li>Работает с российскими картами</li></ul>
-<p><b>Для SMM:</b> Посты и сторис по шаблону, анимированные баннеры для рекламы и сообществ.</p>
-<p class="sw-ru"><b>В России:</b> Российский сервис, оплата российскими картами.</p>
-<div class="sw-v"><a href="https://www.youtube.com/watch?v=XG0i4lSCcJY" target="_blank" rel="noopener"><i>▶</i><span><b>Как сделать пост для соцсетей на примере сторис</b><small>Урок · YouTube</small></span></a><a href="https://www.youtube.com/watch?v=8XdrwyKmxvo" target="_blank" rel="noopener"><i>▶</i><span><b>Обзор редактора SUPA</b><small>Обзор · YouTube</small></span></a></div></div>
-
-<h2>Как учиться по видео, чтобы был результат</h2>
-<ol class="steps">
-<li><div><b>Выберите задачу из своего проекта</b>Не «изучить Figma», а «сделать шаблон карусели для рубрики советов».</div></li>
-<li><div><b>Посмотрите один короткий урок</b>Целиком и пока не повторяя. Цель — понять, какие инструменты понадобятся.</div></li>
-<li><div><b>Повторите урок шаг за шагом</b>На своих материалах: свои фото, свой текст, свои цвета.</div></li>
-<li><div><b>Сделайте ещё 2–3 таких же без видео</b>Если застряли, ищите конкретный вопрос: «как сделать субтитры в CapCut».</div></li>
-<li><div><b>Сохраните результат как шаблон</b>И используйте его в работе.</div></li>
-</ol>
-
-<h2>Почитать обзоры</h2>
-<ul class="tight">
-<li><a href="https://ppc.world/articles/top-10-programm-dlya-montazha-video-dlya-smm-specialistov/" target="_blank" rel="noopener">Топ-10 программ для монтажа видео для SMM-специалистов</a> — ppc.world</li>
-<li><a href="https://kontur.ru/articles/90510-programmy_dlya_montazha_video" target="_blank" rel="noopener">Программы для монтажа видео: обзор и сравнение</a> — Контур</li>
-<li><a href="https://skillbox.ru/media/design/adobe-alternatives" target="_blank" rel="noopener">Чем заменить программы Adobe</a> — Skillbox Медиа</li>
-</ul>
-<p>Как монтировать ролики, чтобы их досматривали, — в материале «<a href="#m-video-editing">Монтаж роликов</a>». Как сделать цепляющую обложку — в «<a href="#m-covers">Обложках</a>».</p>
-`},
+`,lock:["Что выбрать под задачу", "Наборы под ситуацию", "Видео на телефоне", "Видео на компьютере", "Анимация и моушн", "Фото", "Дизайн постов и карточек", "Как учиться по видео, чтобы был результат", "Почитать обзоры"]},
 'ai-basics':{sec:'tools',t:'Основы работы с нейросетями',lvl:'b',time:'15 мин',upd:'16 декабря 2026',
 lead:'Как использовать нейросети в SMM с пользой и без рисков: что они умеют и чего не умеют, как ставить задачу, как проверять результат и что нельзя отправлять в чужие сервисы.',
 body:`
@@ -1999,67 +1714,7 @@ lead:'Какие цифры смотреть на каждом этапе пут
 body:`
 <h2>Зачем смотреть на метрики по воронке</h2>
 <p>Каждая метрика по отдельности почти ничего не говорит. «Охват 50 000» — это хорошо или плохо? «CTR 1%» — много или мало? Смысл появляется, когда метрики выстроены по этапам пути клиента: от того, как человек впервые увидел бренд, до покупки и повторной покупки. Тогда видно, где теряются люди и что чинить.</p>
-
-<h2>Этапы и метрики</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Этап</th><th>Метрики</th><th>Вопрос</th></tr></thead>
-<tbody>
-<tr><td>Охват</td><td>Охват, показы, просмотры, частота</td><td>Сколько людей нас увидели?</td></tr>
-<tr><td>Вовлечение</td><td>Реакции, комментарии, репосты, сохранения, ER, досмотры</td><td>Интересно ли им?</td></tr>
-<tr><td>Переход</td><td>Клики, CTR, переходы на сайт, сообщения, подписки</td><td>Сделали ли следующий шаг?</td></tr>
-<tr><td>Заявка</td><td>Заявки, конверсия, CPL</td><td>Захотели ли купить?</td></tr>
-<tr><td>Продажа</td><td>Продажи, конверсия заявки в продажу, средний чек, CAC</td><td>Купили ли?</td></tr>
-<tr><td>Повтор</td><td>Повторные покупки, LTV, отзывы, рекомендации</td><td>Вернулись ли?</td></tr>
-</tbody></table></div>
-
-<h2>Формулы</h2>
-<dl class="terms">
-<div><dt>ER по подписчикам</dt><dd>Реакции ÷ подписчики × 100%. Показывает активность аудитории сообщества.</dd></div>
-<div><dt>ERR, ER по охвату</dt><dd>Реакции ÷ охват × 100%. Точнее показывает интерес к конкретной публикации.</dd></div>
-<div><dt>CTR</dt><dd>Клики ÷ показы × 100%.</dd></div>
-<div><dt>CR, конверсия</dt><dd>Целевые действия ÷ посетители × 100%.</dd></div>
-<div><dt>CPM</dt><dd>Расходы ÷ показы × 1000.</dd></div>
-<div><dt>CPC</dt><dd>Расходы ÷ клики.</dd></div>
-<div><dt>CPL</dt><dd>Расходы ÷ заявки.</dd></div>
-<div><dt>CAC</dt><dd>Стоимость привлечения клиента: все расходы на привлечение ÷ новые клиенты.</dd></div>
-<div><dt>LTV</dt><dd>Сколько денег приносит клиент за всё время, пока покупает.</dd></div>
-<div><dt>ROMI</dt><dd>(Доход от маркетинга − расходы на маркетинг) ÷ расходы × 100%. Доход здесь лучше считать как валовую прибыль, а не выручку.</dd></div>
-</dl>
-<div class="note"><b>Важно:</b> ER и похожие показатели разные сервисы считают по-разному — по подписчикам, по охвату, с учётом разных реакций. Всегда указывайте, по какой формуле считали, и сравнивайте только цифры, посчитанные одинаково.</div>
-
-<h2>Пример: воронка пекарни за месяц</h2>
-<div class="scroll"><table>
-<thead><tr><th>Этап</th><th>Цифра</th><th>Конверсия этапа</th></tr></thead>
-<tbody>
-<tr><td>Охват рекламы и клипов</td><td>80 000</td><td>—</td></tr>
-<tr><td>Перешли в сообщество</td><td>1 600</td><td>2%</td></tr>
-<tr><td>Написали в сообщения</td><td>160</td><td>10%</td></tr>
-<tr><td>Заказали торт</td><td>48</td><td>30%</td></tr>
-<tr><td>Заказали повторно за 3 месяца</td><td>12</td><td>25%</td></tr>
-</tbody></table></div>
-<p><small>Цифры условные.</small></p>
-<p>Расходы на рекламу — 30 000 ₽. Цена заявки: 30 000 ÷ 160 = 187,5 ₽. Цена клиента: 30 000 ÷ 48 = 625 ₽. Если средний чек 3 000 ₽, а валовая прибыль с заказа — 1 200 ₽, ROMI первого заказа: (48 × 1 200 − 30 000) ÷ 30 000 × 100% = 92%.</p>
-
-<h2>Как найти проблему</h2>
-<p>Сравните конверсии этапов между собой и с прошлыми периодами. Самая низкая или сильнее всего упавшая — там проблема.</p>
-<div class="ex"><b>У пекарни.</b> Из написавших заказывают только 30%. Владелица послушала, как администратор отвечает: на вопрос «сколько стоит?» он отвечает «от 2 400 ₽ за кг» и больше ничего. После того как начали присылать фото похожих тортов и спрашивать дату праздника, конверсия выросла. Проблема была не в рекламе, а в общении.</div>
-
-<h2>Метрики-ловушки</h2>
-<ul class="tight">
-<li><b>Подписчики.</b> Их легко накрутить, и они не всегда активны.</li>
-<li><b>Лайки.</b> Приятно, но не всегда связано с продажами.</li>
-<li><b>Охват без контекста.</b> Важно, кого вы охватили, а не сколько.</li>
-</ul>
-<p>Эти метрики полезны как вспомогательные, но не как цель. Цели — в материале «<a href="#m-kpi">Цели и KPI в SMM</a>».</p>
-
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Для каждого этапа выбрана метрика</li>
-<li>Понятно, откуда берётся каждая цифра</li>
-<li>Формулы записаны и не меняются от отчёта к отчёту</li>
-<li>Считаются конверсии между этапами</li>
-<li>Есть связь с реальными продажами</li>
-</ul>`},
+`,lock:["Этапы и метрики", "Формулы", "Пример: воронка пекарни за месяц", "Как найти проблему", "Метрики-ловушки", "Чек-лист"]},
 
 'kpi':{sec:'analytics',t:'Цели и KPI в SMM',lvl:'m',time:'13 мин',upd:'16 декабря 2026',
 lead:'Как выбрать показатели, по которым оценивают работу SMM: связать их с бизнесом, разделить на главные и вспомогательные, поставить реалистичные значения и не попасть в ловушку «KPI на подписчиков».',
@@ -2260,65 +1915,7 @@ body:`
 <h2>Зачем нужен отчёт</h2>
 <p>Отчёт отвечает клиенту на три вопроса: что сделано, какой результат и что дальше. Плохой отчёт — 30 страниц скриншотов статистики, в которых невозможно разобраться. Хороший — 2–5 страниц с выводами.</p>
 <div class="note"><b>Главное правило.</b> Клиент не обязан разбираться в метриках. Ваша задача — перевести цифры на язык бизнеса: что это значит и что делать.</div>
-
-<h2>Структура отчёта</h2>
-<ol class="steps">
-<li><div><b>Главное на одном экране</b>3–5 строк: достигли ли цели, ключевые цифры, главный вывод. Многие клиенты читают только это.</div></li>
-<li><div><b>KPI: план и факт</b>Таблица главных показателей с целевыми значениями и прошлым месяцем.</div></li>
-<li><div><b>Что сделано</b>Коротко: публикации, кампании, посевы, мероприятия.</div></li>
-<li><div><b>Что сработало</b>Лучшие публикации и кампании с цифрами и объяснением почему.</div></li>
-<li><div><b>Что не сработало</b>Честно, с объяснением причины.</div></li>
-<li><div><b>Вспомогательные метрики</b>Охват, вовлечение, аудитория — для тех, кто хочет подробнее.</div></li>
-<li><div><b>План на следующий месяц</b>Что меняем по итогам и что нужно от клиента.</div></li>
-</ol>
-
-<h2>Пример первого экрана</h2>
-<div class="ex"><b>Ноябрь: 52 заказа тортов из 60 запланированных.</b><br>Цена заказа — 580 ₽ при плане до 700 ₽. Лучше всего сработали клипы «48 часов» и реклама на район. Не сработали посты с акциями: охват ниже среднего на 40%, заказов нет. В декабре увеличиваем бюджет на рекламу перед Новым годом и заменяем акционные посты на подборки идей. <small>Пример условный.</small></div>
-
-<h2>Таблица KPI</h2>
-<div class="scroll"><table>
-<thead><tr><th>Показатель</th><th>План</th><th>Факт</th><th>Прошлый месяц</th><th>Выполнение</th></tr></thead>
-<tbody>
-<tr><td>Заказы из соцсетей</td><td>60</td><td>52</td><td>41</td><td>87%</td></tr>
-<tr><td>Цена заказа</td><td>до 700 ₽</td><td>580 ₽</td><td>690 ₽</td><td>Выполнено</td></tr>
-<tr><td>Заявки в сообщения</td><td>150</td><td>170</td><td>130</td><td>113%</td></tr>
-</tbody></table></div>
-
-<h2>Как объяснять плохие результаты</h2>
-<ul class="tight">
-<li><b>Не скрывайте.</b> Клиент всё равно заметит, и доверие упадёт.</li>
-<li><b>Объясните причину</b> на фактах: что изменилось — сезон, конкуренты, креатив, бюджет.</li>
-<li><b>Покажите, что уже делаете</b> и какой результат ожидаете.</li>
-<li><b>Отделите зону ответственности:</b> заявок стало больше, а заказов меньше — значит, нужно посмотреть, как обрабатываются заявки.</li>
-</ul>
-
-<h2>Визуализация</h2>
-<ul class="tight">
-<li>Графики — для динамики по месяцам.</li>
-<li>Таблицы — для сравнения план/факт и источников.</li>
-<li>Скриншоты лучших публикаций — чтобы было понятно, о чём речь.</li>
-<li>Не больше одного графика на одну мысль.</li>
-</ul>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Только цифры без выводов.</li>
-<li>Скриншоты статистики вместо таблиц.</li>
-<li>Охват и лайки вместо KPI.</li>
-<li>Нет плана на следующий месяц.</li>
-<li>Каждый месяц разные метрики и формулы — невозможно сравнить.</li>
-</ul>
-
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Главное — на первом экране</li>
-<li>Таблица KPI: план, факт, прошлый месяц</li>
-<li>Лучшее и худшее с объяснениями</li>
-<li>Честно о проблемах и что делаем</li>
-<li>План на следующий месяц и что нужно от клиента</li>
-<li>Те же метрики и формулы, что в прошлом месяце</li>
-<li>Объём — 2–5 страниц</li>
-</ul>`},
+`,lock:["Структура отчёта", "Пример первого экрана", "Таблица KPI", "Как объяснять плохие результаты", "Визуализация", "Частые ошибки", "Чек-лист"]},
 
 'optimize':{sec:'analytics',t:'Анализ и оптимизация контент-стратегии',lvl:'p',time:'14 мин',upd:'16 декабря 2026',
 lead:'Как раз в квартал разбирать, что работает в контенте, а что нет: анализ рубрик и форматов, гипотезы, тесты и обновление стратегии.',
@@ -2326,67 +1923,7 @@ body:`
 <h2>Зачем оптимизировать</h2>
 <p>Стратегия, составленная в начале, — это предположение. Через несколько месяцев появляются данные, которые показывают, что из предположений верно. Регулярный разбор помогает убрать то, что не работает, и усилить то, что работает.</p>
 <p>Удобный ритм: ежемесячно — небольшие корректировки по отчёту, раз в квартал — полный разбор стратегии.</p>
-
-<h2>Шаг 1. Соберите данные</h2>
-<p>Выгрузите все публикации за период в таблицу. Для каждой отметьте:</p>
-<ul class="tight">
-<li>Дату, площадку, рубрику, формат, задачу, сегмент.</li>
-<li>Охват, вовлечение (ER по охвату), сохранения и репосты.</li>
-<li>Переходы, сообщения, заявки, если их можно связать с публикацией.</li>
-</ul>
-
-<h2>Шаг 2. Проанализируйте по срезам</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Срез</th><th>Вопрос</th></tr></thead>
-<tbody>
-<tr><td>Рубрики</td><td>Какие рубрики дают больше охвата, вовлечения, заявок?</td></tr>
-<tr><td>Форматы</td><td>Клипы, карусели, посты — что работает лучше для каждой задачи?</td></tr>
-<tr><td>Площадки</td><td>Где лучше результат на единицу усилий?</td></tr>
-<tr><td>Темы</td><td>Какие конкретные темы выстреливают?</td></tr>
-<tr><td>Время и дни</td><td>Есть ли заметная разница?</td></tr>
-<tr><td>Задачи</td><td>Соблюдается ли баланс? Выполняет ли контент свою задачу?</td></tr>
-</tbody></table></div>
-<div class="ex"><b>Пример пекарни за квартал.</b> Рубрика «48 часов» — самый высокий охват и больше всего сообщений. «Эскиз и результат» — средний охват, но много сохранений и вопросов о заказе. «Из чего печём» — низкий охват, но в опросе клиенты называют состав главной причиной выбора. «Акции» — низкий охват и почти нет заказов. <small>Пример условный.</small></div>
-
-<h2>Шаг 3. Сделайте выводы</h2>
-<p>Для каждой рубрики и формата решите: усилить, изменить, оставить или убрать.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Ситуация</th><th>Решение</th></tr></thead>
-<tbody>
-<tr><td>Высокий охват и заявки</td><td>Усилить: чаще, больше бюджета на продвижение</td></tr>
-<tr><td>Низкий охват, но важна для продаж</td><td>Изменить подачу: другой формат, хук, обложка</td></tr>
-<tr><td>Высокий охват, нет заявок</td><td>Добавить связь с продуктом и призыв</td></tr>
-<tr><td>Низкий охват и нет заявок</td><td>Убрать или полностью переделать</td></tr>
-</tbody></table></div>
-<div class="ex"><b>Решения пекарни.</b> «48 часов» — выпускать дважды в неделю. «Из чего печём» — переделать из карусели в клип с кондитером. «Акции» — убрать, свободные даты публиковать в историях.</div>
-
-<h2>Шаг 4. Сформулируйте гипотезы</h2>
-<p><b>Гипотеза</b> — предположение, которое можно проверить: «Если мы сделаем X, то произойдёт Y, потому что Z».</p>
-<ul class="tight">
-<li>«Если "Из чего печём" будет клипом с кондитером, охват вырастет, потому что лица и процесс смотрят лучше, чем карусели».</li>
-<li>«Если добавить в клипы "48 часов" призыв написать дату, сообщений станет больше».</li>
-</ul>
-
-<h2>Шаг 5. Проверьте гипотезы</h2>
-<ul class="tight">
-<li>Проверяйте одну гипотезу за раз.</li>
-<li>Определите заранее, по какой метрике и за какой срок оцениваете.</li>
-<li>Дайте тесту достаточно публикаций — по одной сложно судить.</li>
-<li>Записывайте результаты: подтвердилась или нет.</li>
-</ul>
-
-<h2>Шаг 6. Обновите стратегию</h2>
-<p>По итогам квартала обновите <a href="#m-content-strategy">контент-стратегию</a> и <a href="#m-rubric">рубрикатор</a>. Согласуйте изменения с клиентом и объясните, на каких данных они основаны.</p>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Менять стратегию по одному неудачному посту.</li>
-<li>Не менять ничего месяцами, хотя данные показывают проблемы.</li>
-<li>Оценивать всё только по охвату.</li>
-<li>Тестировать несколько гипотез одновременно.</li>
-<li>Не записывать, что уже проверяли.</li>
-</ul>
-<p>Потренироваться — в задании «Аудит контент-стратегии на реальном кейсе» в разделе «<a href="#s-cases">Кейсы и практика</a>».</p>`},
+`,lock:["Шаг 1. Соберите данные", "Шаг 2. Проанализируйте по срезам", "Шаг 3. Сделайте выводы", "Шаг 4. Сформулируйте гипотезы", "Шаг 5. Проверьте гипотезы", "Шаг 6. Обновите стратегию", "Частые ошибки"]},
 
 
 'community-basics':{sec:'audience',t:'Основы комьюнити-менеджмента',lvl:'b',time:'14 мин',upd:'16 декабря 2026',
@@ -2395,89 +1932,7 @@ body:`
 <h2>Аудитория и сообщество — не одно и то же</h2>
 <p><b>Аудитория</b> — люди, которые читают бренд. Связь идёт в одну сторону: бренд публикует, люди смотрят. <b>Сообщество</b> — люди, которые общаются не только с брендом, но и друг с другом. У них есть общий интерес, и бренд помогает им собраться вокруг него.</p>
 <p>Сообщество даёт бизнесу лояльность, повторные покупки, рекомендации, идеи для продукта и контент от участников. Но его нельзя «запустить» за неделю: это долгая работа.</p>
-<div class="note"><b>Комьюнити-менеджмент</b> — работа по созданию и развитию сообщества: общение с участниками, модерация, организация активностей, поддержание атмосферы.</div>
-
-<h2>Где строить сообщество</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Где</th><th>Подходит для</th></tr></thead>
-<tbody>
-<tr><td>Чат в Telegram или MAX</td><td>Живое общение, клубы клиентов, ученики курса</td></tr>
-<tr><td>Комментарии к каналу</td><td>Обсуждение публикаций</td></tr>
-<tr><td>Сообщество ВКонтакте с обсуждениями и чатом</td><td>Широкая аудитория, сочетание контента и общения</td></tr>
-<tr><td>Офлайн-встречи</td><td>Укрепление связей: мастер-классы, клубы, праздники</td></tr>
-</tbody></table></div>
-
-<h2>Шаг 1. Найдите общий интерес</h2>
-<p>Люди объединяются не вокруг бренда, а вокруг интереса, ценности или задачи. Бренд — повод и организатор.</p>
-<div class="ex"><b>Пример пекарни.</b> Сообщество не «фанатов пекарни», а «домашней выпечки»: чат, где кондитер отвечает на вопросы, участники делятся своими тортами, а раз в месяц проходит мастер-класс в пекарне. <small>Пример условный.</small></div>
-
-<h2>Шаг 2. Определите правила</h2>
-<p>Правила защищают атмосферу. Коротко и понятно:</p>
-<ul class="tight">
-<li>О чём здесь говорим и о чём нет.</li>
-<li>Как общаемся: уважительно, без оскорблений.</li>
-<li>Что нельзя: спам, реклама без согласования, политика — если решили так.</li>
-<li>Что будет за нарушение: предупреждение, удаление сообщения, блокировка.</li>
-</ul>
-<p>Закрепите правила и напоминайте о них новым участникам в приветствии.</p>
-
-<h2>Шаг 3. Распределите роли</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Роль</th><th>Что делает</th></tr></thead>
-<tbody>
-<tr><td>Комьюнити-менеджер</td><td>Ведёт сообщество, запускает обсуждения, отвечает, следит за атмосферой</td></tr>
-<tr><td>Модератор</td><td>Следит за соблюдением правил</td></tr>
-<tr><td>Эксперт</td><td>Отвечает на профессиональные вопросы: кондитер, врач, преподаватель</td></tr>
-<tr><td>Активные участники</td><td>Задают тон, помогают новичкам. Их стоит замечать и благодарить</td></tr>
-</tbody></table></div>
-
-<h2>Шаг 4. Создайте ритуалы</h2>
-<p><b>Ритуалы</b> — регулярные активности, которых участники ждут. Они делают сообщество живым.</p>
-<ul class="tight">
-<li>Еженедельная тема: «Пятница — покажите, что испекли».</li>
-<li>Регулярный эфир с экспертом и ответами на вопросы.</li>
-<li>Знакомство новых участников.</li>
-<li>Итоги месяца: лучшие работы, активные участники.</li>
-<li>Офлайн-встреча раз в месяц или квартал.</li>
-</ul>
-
-<h2>Шаг 5. Вовлекайте</h2>
-<ul class="tight">
-<li><b>Задавайте вопросы</b>, на которые легко ответить.</li>
-<li><b>Отвечайте всем</b>, особенно в начале.</li>
-<li><b>Давайте участникам голос:</b> спрашивайте мнение о новинках, публикуйте их работы.</li>
-<li><b>Отмечайте активных:</b> благодарность, роль, небольшие привилегии.</li>
-<li>Механики — в шпаргалке «<a href="#m-gamification">Геймификация</a>».</li>
-</ul>
-
-<h2>Шаг 6. Измеряйте</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Метрика</th><th>Что показывает</th></tr></thead>
-<tbody>
-<tr><td>Число активных участников</td><td>Сколько людей пишут хотя бы раз в неделю или месяц</td></tr>
-<tr><td>Доля активных</td><td>Активные ÷ все участники</td></tr>
-<tr><td>Сообщения от участников</td><td>Сколько пишут сами, а не в ответ на бренд</td></tr>
-<tr><td>Удержание</td><td>Сколько новых участников остаются через месяц</td></tr>
-<tr><td>Влияние на бизнес</td><td>Повторные покупки участников, рекомендации</td></tr>
-</tbody></table></div>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Сообщество превращается в канал рекламы бренда.</li>
-<li>Нет правил — и чат захватывают спамеры и споры.</li>
-<li>Комьюнити-менеджер пропадает — сообщество умирает.</li>
-<li>Ждать, что люди сами начнут общаться, без поводов и ритуалов.</li>
-</ul>
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Есть общий интерес, вокруг которого собираемся</li>
-<li>Правила написаны и закреплены</li>
-<li>Есть ответственный за сообщество</li>
-<li>Есть ритуалы и регулярные активности</li>
-<li>Новых участников приветствуют</li>
-<li>Активных замечают и благодарят</li>
-<li>Метрики отслеживаются</li>
-</ul>`},
+`,lock:["Где строить сообщество", "Шаг 1. Найдите общий интерес", "Шаг 2. Определите правила", "Шаг 3. Распределите роли", "Шаг 4. Создайте ритуалы", "Шаг 5. Вовлекайте", "Шаг 6. Измеряйте", "Частые ошибки", "Чек-лист"]},
 
 'gamification':{sec:'audience',t:'Геймификация: механики вовлечения',lvl:'m',time:'7 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: игровые механики, которые повышают активность аудитории, примеры и ограничения.',
@@ -2645,65 +2100,7 @@ body:`
 <h2>Почему это важно</h2>
 <p>Перед покупкой люди часто проверяют отзывы: на Яндекс Картах и в 2ГИС — для мест и услуг, на маркетплейсах — для товаров. Рейтинг и свежие отзывы влияют на то, выберут ли вас, и на то, как высоко вас покажут в поиске.</p>
 <p>Работа с отзывами часто ложится на SMM-специалиста, потому что это тоже общение с аудиторией.</p>
-
-<h2>Шаг 1. Наведите порядок в карточках</h2>
-<ul class="tight check">
-<li>Вы подтвердили права на карточку организации на картах</li>
-<li>Указаны правильные адрес, часы, телефон, сайт, соцсети</li>
-<li>Добавлены свежие фото: вход, интерьер, продукты, команда</li>
-<li>Заполнены услуги и цены</li>
-<li>Карточки на всех картах совпадают</li>
-</ul>
-
-<h2>Шаг 2. Просите отзывы</h2>
-<p>Довольные клиенты редко пишут отзывы сами, а недовольные — часто. Поэтому, если не просить, рейтинг будет ниже реального.</p>
-<ul class="tight">
-<li><b>Попросите в момент радости:</b> когда клиент забрал торт и доволен.</li>
-<li><b>Упростите:</b> QR-код на кассе, в коробке, на чеке, ссылка в сообщении после заказа.</li>
-<li><b>Напомните</b> через сутки-два после покупки.</li>
-</ul>
-<div class="ex"><b>Пример пекарни.</b> На коробке с тортом — наклейка с QR-кодом: «Понравился торт? Расскажите о нас на картах — это очень помогает маленькой пекарне». <small>Пример условный.</small></div>
-
-<h2>Чего делать нельзя</h2>
-<div class="note warn">
-<ul class="tight" style="margin:0">
-<li>Покупать отзывы и писать их от имени несуществующих клиентов. Это вводит потребителей в заблуждение и нарушает правила площадок — карточку могут понизить или заблокировать.</li>
-<li>Давать вознаграждение только за положительный отзыв или за высокую оценку.</li>
-<li>Просить сотрудников и знакомых писать отзывы под видом клиентов.</li>
-<li>Писать негативные отзывы конкурентам.</li>
-</ul>
-</div>
-<p>Можно: просить всех клиентов поделиться честным мнением, благодарить за любой отзыв.</p>
-
-<h2>Шаг 3. Отвечайте на все отзывы</h2>
-<p>Ответы читают будущие клиенты. Они показывают, как компания относится к людям.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Тип отзыва</th><th>Как ответить</th></tr></thead>
-<tbody>
-<tr><td>Положительный</td><td>Поблагодарить по имени, упомянуть деталь из отзыва, пригласить снова. Не шаблоном</td></tr>
-<tr><td>Отрицательный обоснованный</td><td>Извиниться, объяснить, предложить решение, пригласить в личный канал. См. «<a href="#m-negative">Как отвечать на негатив</a>»</td></tr>
-<tr><td>Смешанный</td><td>Поблагодарить за хорошее, ответить на критику по существу</td></tr>
-<tr><td>Подозрительный, без признаков реального клиента</td><td>Вежливо попросить детали заказа. Если нарушает правила — пожаловаться площадке</td></tr>
-</tbody></table></div>
-<div class="ex"><b>Положительный отзыв:</b> «Заказывали торт на 5 лет сыну, с машинками. Всё как на эскизе, очень вкусно!»<br><b>Ответ:</b> «Анна, спасибо! Рады, что машинки понравились имениннику. Передадим кондитеру Марине — она очень старалась с колёсами из шоколада. Ждём вас на следующий праздник!»</div>
-
-<h2>Шаг 4. Используйте отзывы</h2>
-<ul class="tight">
-<li>Публикуйте лучшие в соцсетях — с разрешения авторов.</li>
-<li>Используйте как доказательства на посадочной и в рекламе.</li>
-<li>Анализируйте: о чём чаще пишут хорошее и плохое. Это ценные данные для продукта и <a href="#m-audience">анализа аудитории</a>.</li>
-</ul>
-
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Карточки заполнены и совпадают на всех площадках</li>
-<li>Есть простой способ оставить отзыв: QR-код, ссылка</li>
-<li>Клиентов просят о честном отзыве</li>
-<li>На все отзывы отвечают в течение 1–2 дней</li>
-<li>Ответы не шаблонные</li>
-<li>Нет купленных и фейковых отзывов</li>
-<li>Отзывы регулярно анализируются</li>
-</ul>`},
+`,lock:["Шаг 1. Наведите порядок в карточках", "Шаг 2. Просите отзывы", "Чего делать нельзя", "Шаг 3. Отвечайте на все отзывы", "Шаг 4. Используйте отзывы", "Чек-лист"]},
 
 'bots-why':{sec:'audience',t:'Зачем SMM чат-боты',lvl:'b',time:'6 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: какие задачи решают чат-боты в соцсетях и мессенджерах, когда бот нужен, а когда достаточно человека.',
@@ -3380,27 +2777,7 @@ body:`
 <div class="note warn">Это перечень вопросов, которые стоит закрыть в договоре, а не готовый договор. Текст договора подготовьте с юристом.</div>
 <h2>С кем заключать</h2>
 <p>Блогер может работать как самозанятый, ИП, юрлицо или физлицо. От формы зависят налоги, документы и то, кто выступает налоговым агентом. Уточните статус до заключения договора.</p>
-<h2>Что прописать</h2>
-<div class="tpl">${[
-['Предмет','Какую рекламу, на какой площадке, в каком формате и количестве размещает блогер.'],
-['Сроки','Дата публикации, срок, в течение которого публикация не удаляется.'],
-['Содержание и согласование','ТЗ как приложение, порядок согласования черновика, количество правок.'],
-['Требования закона','Блогер не нарушает закон о рекламе, размещает пометку «Реклама», указание на рекламодателя и erid.'],
-['Маркировка','Кто регистрирует креатив в ОРД, кто передаёт данные о договоре, акты и статистику, в какие сроки.'],
-['Статистика','Какие данные блогер передаёт после публикации и в каком виде.'],
-['Оплата','Сумма, порядок, предоплата. Если бартер — стоимость продукта.'],
-['Права на контент','Может ли бренд использовать созданный блогером контент у себя и в рекламе, на какой срок.'],
-['Гарантии блогера','Нет накруток, страница зарегистрирована, если требуется, блогер не является иностранным агентом.'],
-['Ответственность','Что если публикация не вышла, вышла с нарушениями или была удалена раньше срока.'],
-['Акт','Подписание акта об оказанных услугах — он нужен в том числе для отчётности в ОРД.']
-].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Договорённость только в переписке, без договора — нет данных для ОРД.</li>
-<li>Не определено, кто маркирует.</li>
-<li>Бартер без договора — его тоже нужно отражать в маркировке.</li>
-<li>Нет условий о правах на контент — потом нельзя использовать видео блогера в своей рекламе.</li>
-</ul>`},
+`,lock:["Что прописать", "Частые ошибки"]},
 
 'contract-client':{sec:'law',t:'Договор с клиентом на SMM',lvl:'m',time:'7 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: какие пункты включить в договор на SMM-услуги, чтобы избежать споров об объёме работ, результате, правах и ответственности за рекламу.',
@@ -3958,44 +3335,7 @@ lead:'Шпаргалка по Telegram для бизнеса: каналы, ча
 body:`
 <div class="note warn"><b>С 1 января 2027 года за рекламу в Telegram штрафуют.</b> Вести канал и писать полезные посты можно, покупать и размещать рекламу — нельзя. Подробнее — <a href="#m-ad-ban">что запрещено и чем заменить</a>.</div>
 <div class="note">Функции Telegram и правила для владельцев каналов в России меняются. Проверяйте актуальные возможности в официальном блоге Telegram и требования закона в разделе «<a href="#s-law">Закон и маркировка</a>».</div>
-<h2>Инструменты</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Инструмент</th><th>Для чего</th></tr></thead>
-<tbody>
-<tr><td>Канал</td><td>Публикации для подписчиков: новости, полезное, продажи</td></tr>
-<tr><td>Комментарии к каналу</td><td>Обсуждение постов через привязанную группу</td></tr>
-<tr><td>Чат или группа</td><td>Общение участников между собой: сообщество клиентов, учеников</td></tr>
-<tr><td>Боты</td><td>Автоматизация: ответы, запись, выдача материалов, воронки</td></tr>
-<tr><td>Мини-приложения</td><td>Каталог, запись, оплата прямо внутри Telegram</td></tr>
-<tr><td>Истории</td><td>Дополнительные касания с подписчиками</td></tr>
-</tbody></table></div>
-<h2>Особенности</h2>
-<ul class="tight">
-<li><b>Нет рекомендательной ленты, как в соцсетях.</b> Подписчиков приходится приводить самим: через другие соцсети, сайт, офлайн.</li>
-<li><b>Высокая лояльность.</b> Подписчики читают канал как личную ленту, поэтому хорошо работают личный тон и мнение автора.</li>
-<li><b>Текст важен</b> — форматирование, структура, сильная первая строка.</li>
-</ul>
-<h2>Как растить канал</h2>
-<ul class="tight">
-<li>Ссылки на канал из других соцсетей, на сайте, в чеках и на упаковке.</li>
-<li>Клипы и посты на других площадках, которые ведут в канал.</li>
-<li>Совместные материалы с авторами близкой темы: интервью, общий эфир, разбор. Без взаимной рекламы.</li>
-<li>Полезный бесплатный материал в обмен на подписку — через бота.</li>
-</ul>
-<h2>Что учитывать по закону</h2>
-<ul class="tight">
-<li>С 1 января 2027 года реклама в каналах под запретом, маркировка его не снимает.</li>
-<li>Для владельцев каналов с большой аудиторией в России действуют дополнительные требования — см. материал «Реестр блогеров» в разделе «<a href="#s-law">Закон и маркировка</a>».</li>
-</ul>
-<h2>Чек-лист канала</h2>
-<ul class="tight check">
-<li>Понятное название и аватар</li>
-<li>Описание: о чём канал, для кого, как связаться</li>
-<li>Закреплён пост-знакомство</li>
-<li>Подключены комментарии, если нужно обсуждение</li>
-<li>Есть регулярный график публикаций</li>
-<li>Есть план привлечения подписчиков</li>
-</ul>`},
+`,lock:["Инструменты", "Особенности", "Как растить канал", "Что учитывать по закону", "Чек-лист канала"]},
 
 'max':{sec:'platforms',t:'MAX',lvl:'b',time:'6 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка по мессенджеру MAX: что это за площадка, какие инструменты есть для бизнеса и как к ней подходить.',
@@ -4408,93 +3748,7 @@ lead:'Как сделать фото и картинки для соцсетей
 body:`
 <h2>Зачем SMM-специалисту разбираться в визуале</h2>
 <p>В ленте человек сначала видит картинку и только потом — текст. Если картинка не остановила, текст не прочитают. При этом не нужно быть фотографом или дизайнером: большинство хороших фото для соцсетей снимают на телефон, а графику собирают в простых онлайн-редакторах. Важно знать несколько принципов.</p>
-
-<h2>Шаг 1. Свет</h2>
-<p>Свет — главное, что отличает приятное фото от неприятного. Хорошая камера не спасёт плохой свет.</p>
-<ul class="tight">
-<li><b>Дневной свет из окна</b> — лучший бесплатный вариант. Поставьте предмет у окна, сбоку от света.</li>
-<li><b>Без прямого солнца</b> — оно даёт резкие тени. Подойдёт облачный день или окно не на солнечной стороне.</li>
-<li><b>Не смешивайте свет.</b> Дневной свет и тёплая лампа одновременно дают странные оттенки.</li>
-<li><b>Вспышку телефона не используйте</b> — она делает фото плоским.</li>
-<li><b>Белый лист бумаги или картон</b> с другой стороны от окна смягчит тени.</li>
-</ul>
-
-<h2>Шаг 2. Фон</h2>
-<ul class="tight">
-<li>Простой фон без лишних предметов: стол, стена, ткань.</li>
-<li>Фон не должен спорить с продуктом по цвету.</li>
-<li>Уберите из кадра всё лишнее: провода, пакеты, чашки.</li>
-<li>Используйте одни и те же фоны и поверхности — так лента выглядит цельно.</li>
-</ul>
-
-<h2>Шаг 3. Композиция</h2>
-<ul class="tight">
-<li><b>Один главный объект</b> в кадре.</li>
-<li><b>Правило третей.</b> Включите сетку в камере телефона и ставьте главный объект на пересечение линий, а не строго в центр. Хотя для продуктовых фото центр тоже часто работает.</li>
-<li><b>Ракурсы.</b> Снимайте с разных точек: сверху, на уровне предмета, под углом 45°. Выберите тот, где продукт выглядит лучше.</li>
-<li><b>Крупный план.</b> Детали и текстура часто цепляют сильнее общего вида.</li>
-<li><b>Люди и руки</b> в кадре делают фото живым.</li>
-</ul>
-<div class="ex"><b>Как это выглядит у пекарни.</b> Торт снимают у большого окна на светлом деревянном столе. Три кадра: общий вид на уровне торта, сверху, и крупный план разреза с кремом. На одном из кадров — руки кондитера, которые ставят торт на стол.</div>
-
-<h2>Шаг 4. Обработка</h2>
-<ul class="tight">
-<li>Выровняйте горизонт и обрежьте лишнее.</li>
-<li>Поправьте яркость и баланс белого, чтобы белое было белым, а не жёлтым или синим.</li>
-<li>Не перебарщивайте с фильтрами и насыщенностью: продукт должен выглядеть так же, как в жизни. Иначе клиенты будут разочарованы.</li>
-<li>Используйте одни и те же настройки обработки для всех фото — это создаёт единый стиль.</li>
-</ul>
-
-<h2>Шаг 5. Графика и текст на картинке</h2>
-<p>Для обложек, каруселей и рекламных картинок нужен текст на изображении. Правила:</p>
-<ul class="tight">
-<li><b>Мало текста.</b> Одна мысль, несколько слов, крупно.</li>
-<li><b>Контраст.</b> Тёмный текст на светлом фоне или наоборот. Если фон пёстрый — подложите плашку.</li>
-<li><b>1–2 шрифта</b> на всю ленту, не больше.</li>
-<li><b>Отступы от краёв</b> — при обрезке в ленте текст у края может пропасть.</li>
-<li><b>Проверьте на телефоне</b>: читается ли текст на маленьком экране.</li>
-</ul>
-
-<h2>Шаг 6. Форматы</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Формат</th><th>Пропорции</th><th>Где</th></tr></thead>
-<tbody>
-<tr><td>Вертикальный во весь экран</td><td>9:16</td><td>Истории, клипы</td></tr>
-<tr><td>Вертикальный для ленты</td><td>4:5 или 3:4</td><td>Посты в ленте — занимают больше места на экране</td></tr>
-<tr><td>Квадрат</td><td>1:1</td><td>Универсальный вариант для ленты</td></tr>
-<tr><td>Горизонтальный</td><td>16:9</td><td>Длинные видео, обложки статей</td></tr>
-</tbody></table></div>
-<p>Точные размеры для каждой площадки проверяйте в её справке: они меняются.</p>
-
-<h2>Права на изображения</h2>
-<div class="note warn">
-<ul class="tight" style="margin:0">
-<li><b>Нельзя брать картинки из поиска.</b> Почти все изображения в интернете защищены авторским правом.</li>
-<li><b>Фотобанки</b> — используйте изображения по лицензии, которая разрешает коммерческое использование.</li>
-<li><b>Люди в кадре</b> — для публикации фото человека, особенно в рекламе, нужно его согласие.</li>
-<li><b>Шрифты</b> тоже бывают платными — проверяйте лицензию.</li>
-<li><b>Нейросети</b> — проверяйте условия сервиса и не выдавайте сгенерированное изображение за реальное фото продукта.</li>
-</ul>
-</div>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Тёмные или жёлтые фото при вечернем освещении.</li>
-<li>Захламлённый фон.</li>
-<li>Много текста мелким шрифтом на картинке.</li>
-<li>Каждое фото в своём стиле: разные фильтры, шрифты, цвета.</li>
-<li>Картинки из поиска без прав.</li>
-</ul>
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Снято при дневном рассеянном свете</li>
-<li>Фон простой, лишнее убрано</li>
-<li>Один главный объект</li>
-<li>Цвета естественные</li>
-<li>Текст на картинке крупный, контрастный, с отступами</li>
-<li>Формат подходит месту публикации</li>
-<li>Есть права на все изображения и согласие людей в кадре</li>
-</ul>`},
+`,lock:["Шаг 1. Свет", "Шаг 2. Фон", "Шаг 3. Композиция", "Шаг 4. Обработка", "Шаг 5. Графика и текст на картинке", "Шаг 6. Форматы", "Права на изображения", "Частые ошибки", "Чек-лист"]},
 
 'visual-guide':{sec:'visual',t:'Визуальные гайдлайны бренда',lvl:'m',time:'7 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: что записать в визуальные правила бренда, чтобы все — SMM-специалист, дизайнер, фотограф, блогер — делали контент в одном стиле.',
@@ -4600,77 +3854,7 @@ body:`
 <h2>Почему видео важно</h2>
 <p>Короткие вертикальные видео — один из главных способов получить охват без рекламы: площадки активно показывают их в рекомендациях людям, которые на вас не подписаны. Видео также лучше передаёт атмосферу, процесс и людей, чем фото.</p>
 <p>Хорошая новость: для большинства задач SMM достаточно телефона.</p>
-
-<h2>Какие бывают форматы</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Формат</th><th>Длина</th><th>Задача</th></tr></thead>
-<tbody>
-<tr><td>Клипы и короткие вертикальные видео</td><td>Обычно до минуты</td><td>Охват, привлечение новых людей</td></tr>
-<tr><td>Истории</td><td>Короткие фрагменты</td><td>Общение с подписчиками, закулисье, анонсы</td></tr>
-<tr><td>Видео в ленте</td><td>1–5 минут</td><td>Объяснить, показать подробнее</td></tr>
-<tr><td>Длинные видео</td><td>От 5 минут</td><td>Обучение, интервью, обзоры — например, на Rutube и в VK Видео</td></tr>
-<tr><td>Прямые эфиры</td><td>Любая</td><td>Живое общение, ответы на вопросы, презентации</td></tr>
-</tbody></table></div>
-<p>Начните с коротких вертикальных видео: они проще в производстве и дают больше охвата.</p>
-
-<h2>Техника: минимум</h2>
-<ul class="tight">
-<li><b>Телефон</b> с хорошей камерой. Снимайте на основную камеру, она качественнее фронтальной.</li>
-<li><b>Штатив</b> или подставка — чтобы картинка не дрожала.</li>
-<li><b>Петличный микрофон</b> — если в кадре говорят. Плохой звук раздражает сильнее, чем плохая картинка.</li>
-<li><b>Свет</b> — окно днём или недорогая кольцевая или светодиодная лампа.</li>
-</ul>
-
-<h2>Настройки</h2>
-<ul class="tight">
-<li>Вертикальное положение телефона для клипов и историй.</li>
-<li>Протрите объектив — частая причина мутного изображения.</li>
-<li>Зафиксируйте фокус и экспозицию долгим нажатием на экран.</li>
-<li>Включите сетку для ровного горизонта.</li>
-<li>Включите авиарежим, чтобы звонок не прервал съёмку.</li>
-</ul>
-
-<h2>Свет и звук</h2>
-<ul class="tight">
-<li>Лицом к окну или лампе, а не спиной к ним.</li>
-<li>Снимайте в тихом месте: без кондиционера, музыки, улицы.</li>
-<li>Если говорите в кадре — микрофон близко ко рту.</li>
-<li>Сделайте пробу и послушайте в наушниках.</li>
-</ul>
-
-<h2>Как спланировать съёмку</h2>
-<ol class="steps">
-<li><div><b>Сценарий</b>Что происходит в кадре и что говорится. Даже для 15-секундного ролика. Как написать — в материале «<a href="#m-video-script">Сценарий короткого видео</a>».</div></li>
-<li><div><b>Список кадров</b>Какие планы нужны: общий, средний, крупный, детали.</div></li>
-<li><div><b>Съёмочный день</b>Снимайте сразу несколько роликов за один раз — так экономнее.</div></li>
-<li><div><b>Запас</b>Снимайте каждый кадр 2–3 раза и чуть дольше, чем нужно.</div></li>
-</ol>
-<div class="ex"><b>Как это выглядит у пекарни.</b> Раз в две недели — съёмочный день. SMM-специалист заранее присылает кондитерам список кадров: «замешивание теста — крупно сверху», «нанесение крема — сбоку», «финальный торт — общий план при дневном свете». За два часа снимают материал на 6–8 клипов.</div>
-
-<h2>Кто будет в кадре</h2>
-<p>Люди в кадре вызывают больше доверия, чем обезличенные видео. Это может быть владелец, сотрудники, клиенты (с их согласия). Не обязательно говорить на камеру: можно показывать руки, процесс, а текст дать субтитрами или голосом за кадром.</p>
-
-<h2>Музыка и права</h2>
-<div class="note warn">Популярные треки защищены авторским правом. Используйте музыку из встроенных библиотек площадок, если их условия разрешают использование в публикациях бизнеса, или лицензированную музыку со стоков. Чужая музыка в рекламном ролике — риск блокировки и претензий правообладателя.</div>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Горизонтальное видео в клипах и историях.</li>
-<li>Плохой звук.</li>
-<li>Долгое вступление вместо главного в первые секунды.</li>
-<li>Снимать без сценария и потом не знать, как смонтировать.</li>
-<li>Ждать идеальной техники вместо того, чтобы начать.</li>
-</ul>
-<h2>Чек-лист перед съёмкой</h2>
-<ul class="tight check">
-<li>Есть сценарий и список кадров</li>
-<li>Объектив чистый, телефон заряжен, есть место в памяти</li>
-<li>Телефон вертикально, на штативе</li>
-<li>Свет спереди, место тихое</li>
-<li>Микрофон проверен</li>
-<li>Есть согласие людей в кадре</li>
-<li>Музыка с правами</li>
-</ul>`},
+`,lock:["Какие бывают форматы", "Техника: минимум", "Настройки", "Свет и звук", "Как спланировать съёмку", "Кто будет в кадре", "Музыка и права", "Частые ошибки", "Чек-лист перед съёмкой"]},
 
 'video-script':{sec:'visual',t:'Сценарий короткого видео: хук, удержание, призыв',lvl:'b',time:'14 мин',upd:'16 декабря 2026',
 lead:'Как написать сценарий ролика на 15–60 секунд, который досматривают: сильное начало, удержание внимания и понятный призыв. С шаблоном и разбором примера.',
@@ -4678,84 +3862,7 @@ body:`
 <h2>Почему нужен сценарий даже для короткого ролика</h2>
 <p>Без сценария видео получается затянутым и размытым: долгое вступление, лишние кадры, непонятно, чем закончить. Сценарий на полстраницы экономит часы на съёмке и монтаже.</p>
 <p>Площадки показывают ролик большему числу людей, если его досматривают и пересматривают. Поэтому главное в коротком видео — удержать внимание.</p>
-
-<h2>Структура короткого ролика</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Часть</th><th>Время</th><th>Задача</th></tr></thead>
-<tbody>
-<tr><td>Хук</td><td>Первые 1–3 секунды</td><td>Остановить человека, чтобы он не пролистал</td></tr>
-<tr><td>Основная часть</td><td>Середина</td><td>Выполнить обещание хука, удержать до конца</td></tr>
-<tr><td>Развязка</td><td>Ближе к концу</td><td>Результат, вывод, ответ</td></tr>
-<tr><td>Призыв</td><td>Последние секунды</td><td>Что сделать дальше</td></tr>
-</tbody></table></div>
-
-<h2>Шаг 1. Хук</h2>
-<p><b>Хук</b> (от английского «крючок») — первые секунды ролика, которые решают, будет ли человек смотреть. В хуке не должно быть заставок, логотипов и приветствий.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Тип хука</th><th>Пример</th></tr></thead>
-<tbody>
-<tr><td>Результат в начале</td><td>Первый кадр — готовый торт-замок, потом «как мы его сделали»</td></tr>
-<tr><td>Вопрос</td><td>«Можно ли сделать торт за 48 часов?»</td></tr>
-<tr><td>Необычное действие</td><td>Кондитер разрезает торт, а внутри — радуга</td></tr>
-<tr><td>Ошибка</td><td>«Не заказывайте торт, пока не узнаете это»</td></tr>
-<tr><td>Обращение к зрителю</td><td>«Если у ребёнка скоро день рождения — смотрите»</td></tr>
-<tr><td>Интрига</td><td>«Этот заказ пришёл в 23:40…»</td></tr>
-</tbody></table></div>
-<p>Хук работает и в картинке, и в тексте на экране, и в голосе одновременно. Многие смотрят без звука, поэтому продублируйте его текстом.</p>
-
-<h2>Шаг 2. Удержание</h2>
-<ul class="tight">
-<li><b>Динамика.</b> Меняйте план каждые 2–3 секунды: общий, крупный, деталь.</li>
-<li><b>Обещание в начале — ответ в конце.</b> Если в хуке вопрос, ответ в последних секундах заставит досмотреть.</li>
-<li><b>Никакой воды.</b> Каждый кадр должен двигать историю.</li>
-<li><b>Субтитры</b> — чтобы было понятно без звука.</li>
-<li><b>Счётчик или прогресс:</b> «3 шага…», «день 1, день 2».</li>
-</ul>
-
-<h2>Шаг 3. Развязка и призыв</h2>
-<p>Покажите результат и скажите, что делать дальше. Призыв — один и простой: подписаться, написать, сохранить, перейти по ссылке.</p>
-
-<h2>Шаблон сценария</h2>
-<div class="scroll"><table>
-<thead><tr><th>Время</th><th>Кадр</th><th>Текст на экране</th><th>Голос / звук</th></tr></thead>
-<tbody>
-<tr><td>0–2 с</td><td></td><td></td><td></td></tr>
-<tr><td>2–10 с</td><td></td><td></td><td></td></tr>
-<tr><td>10–20 с</td><td></td><td></td><td></td></tr>
-<tr><td>20–25 с</td><td></td><td></td><td></td></tr>
-</tbody></table></div>
-
-<h2>Пример: «Торт за 48 часов», 25 секунд</h2>
-<div class="scroll"><table>
-<thead><tr><th>Время</th><th>Кадр</th><th>Текст на экране</th></tr></thead>
-<tbody>
-<tr><td>0–2 с</td><td>Готовый торт-замок крупно, камера медленно отъезжает</td><td>«Заказали в четверг. Забрали в субботу»</td></tr>
-<tr><td>2–6 с</td><td>Экран телефона: сообщение «Сможете к субботе?»</td><td>«Четверг, 10:00»</td></tr>
-<tr><td>6–12 с</td><td>Быстрая нарезка: эскиз, тесто, коржи из духовки</td><td>«Эскиз → коржи → пропитка»</td></tr>
-<tr><td>12–19 с</td><td>Крем, сборка, фигурки из шоколада — крупно</td><td>«Пятница: крем и фигурки»</td></tr>
-<tr><td>19–23 с</td><td>Торт на столе, ребёнок задувает свечи (с согласия родителей)</td><td>«Суббота, 15:00»</td></tr>
-<tr><td>23–25 с</td><td>Логотип и кнопка</td><td>«Напишите дату праздника — успеем»</td></tr>
-</tbody></table></div>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Начинать с логотипа, приветствия или «Всем привет, сегодня расскажу…».</li>
-<li>Затянутые кадры.</li>
-<li>Хук обещает одно, а видео — о другом.</li>
-<li>Нет субтитров.</li>
-<li>Несколько призывов в конце.</li>
-</ul>
-<h2>Чек-лист сценария</h2>
-<ul class="tight check">
-<li>Хук в первые 1–3 секунды, без заставок</li>
-<li>Хук продублирован текстом на экране</li>
-<li>План меняется каждые 2–3 секунды</li>
-<li>Видео выполняет обещание хука</li>
-<li>Есть субтитры</li>
-<li>Один призыв в конце</li>
-<li>Длина не больше, чем нужно</li>
-</ul>
-<div class="note"><b>Живые примеры хуков:</b> «<a href="#m-hooks-gallery">Галерея хуков: было → стало</a>».</div>`},
+`,lock:["Структура короткого ролика", "Шаг 1. Хук", "Шаг 2. Удержание", "Шаг 3. Развязка и призыв", "Шаблон сценария", "Пример: «Торт за 48 часов», 25 секунд", "Частые ошибки", "Чек-лист сценария"]},
 
 'clips':{sec:'visual',t:'Клипы и Reels-форматы',lvl:'m',time:'8 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: где публиковать короткие вертикальные видео в России, какие форматы роликов работают для бизнеса и на какие метрики смотреть.',
@@ -4770,40 +3877,7 @@ body:`
 <tr><td>Одноклассники</td><td>Короткие видео</td></tr>
 <tr><td>Telegram и MAX</td><td>Вертикальные видео в каналах и историях — охват в основном среди подписчиков</td></tr>
 </tbody></table></div>
-<p>Названия и механики форматов меняются. Проверяйте актуальные возможности и требования в справке площадки.</p>
-<p>Instagram* в России — отдельная тема с рисками, см. раздел «<a href="#s-platforms">Площадки</a>».</p>
-<p><small>* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</small></p>
-<h2>Форматы роликов для бизнеса</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Формат</th><th>Пример</th></tr></thead>
-<tbody>
-<tr><td>Процесс</td><td>Как делается продукт от начала до конца</td></tr>
-<tr><td>До и после</td><td>Эскиз и готовый торт, комната до и после ремонта</td></tr>
-<tr><td>Совет</td><td>«Как сохранить торт свежим до праздника»</td></tr>
-<tr><td>Ошибки</td><td>«3 ошибки при заказе торта»</td></tr>
-<tr><td>Закулисье</td><td>Утро в пекарне в 5:30</td></tr>
-<tr><td>Ответ на вопрос</td><td>Ответ на комментарий подписчика</td></tr>
-<tr><td>Тренд</td><td>Популярный звук или формат, адаптированный под бренд</td></tr>
-<tr><td>Отзыв</td><td>Реакция клиента на продукт — с его согласия</td></tr>
-</tbody></table></div>
-<h2>На какие метрики смотреть</h2>
-<ul class="tight">
-<li><b>Досмотры и среднее время просмотра</b> — главное для рекомендаций.</li>
-<li><b>Просмотры</b> — охват.</li>
-<li><b>Репосты и сохранения</b> — ролик полезен или цепляет.</li>
-<li><b>Подписки после просмотра</b> — ролик приводит аудиторию.</li>
-<li><b>Переходы и сообщения</b> — ролик приводит к действию.</li>
-</ul>
-<h2>Правила</h2>
-<ul class="tight">
-<li>Регулярность важнее идеальности: несколько роликов в неделю.</li>
-<li>Тестируйте разные хуки на одну тему.</li>
-<li>Повторяйте форматы, которые сработали.</li>
-<li>Музыка — только с правами на использование.</li>
-<li>Если ролик рекламный и размещается за плату — нужна маркировка.</li>
-</ul>
-<p>Как написать сценарий — в материале «<a href="#m-video-script">Сценарий короткого видео</a>».</p>
-<div class="note"><b>Живые примеры:</b> 6 хуков для клипов с кадром, текстом на экране и первой фразой — «<a href="#m-hooks-gallery">Галерея хуков</a>», безопасные зоны — «<a href="#m-visual-gallery">Галерея визуала</a>».</div>`},
+`,lock:["Форматы роликов для бизнеса", "На какие метрики смотреть", "Правила"]},
 
 'stories':{sec:'visual',t:'Stories: механики вовлечения',lvl:'b',time:'7 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: для чего нужны истории, какие интерактивные механики использовать и как выстроить серию историй на день.',
@@ -4916,78 +3990,7 @@ lead:'Как монтировать короткие ролики на теле�
 body:`
 <h2>Что влияет на рекомендации</h2>
 <p>Площадки не раскрывают точные алгоритмы, но общий принцип известен: ролик показывают всё большему числу людей, если первые зрители его досматривают, пересматривают, ставят реакции, комментируют, делятся и подписываются. Поэтому задача монтажа — удержать внимание от первой до последней секунды.</p>
-<div class="note">Алгоритмы меняются. Ориентируйтесь на свою статистику: какие ролики досматривают лучше и почему.</div>
-
-<h2>Где монтировать</h2>
-<p>Для коротких роликов достаточно мобильного видеоредактора или встроенного редактора площадки. Для сложного монтажа — программы на компьютере. Выбирайте тот, где удобно делать субтитры и есть лицензионная музыка. Обзор программ с уроками — в материале «<a href="#m-software">Программы для SMM</a>».</p>
-
-<h2>Шаг 1. Начало</h2>
-<ul class="tight">
-<li>Самый сильный кадр — первым. Без логотипа и заставки.</li>
-<li>Текст хука на экране с первой секунды.</li>
-<li>Обрежьте всё «до действия»: вдох перед словами, паузу, «так, начинаем».</li>
-</ul>
-
-<h2>Шаг 2. Ритм</h2>
-<ul class="tight">
-<li><b>Короткие склейки.</b> Смена плана каждые 1–3 секунды держит внимание.</li>
-<li><b>Убирайте паузы</b> и слова-паразиты в речи.</li>
-<li><b>Монтаж под ритм музыки</b> — склейки на сильные доли.</li>
-<li><b>Ускорение</b> для длинных процессов: 2 часа приготовления — за 5 секунд.</li>
-<li><b>Разные планы:</b> общий, средний, крупный, деталь.</li>
-</ul>
-
-<h2>Шаг 3. Субтитры и текст</h2>
-<ul class="tight">
-<li>Субтитры на всём ролике, если в нём говорят.</li>
-<li>Крупный шрифт, контраст, не больше двух строк одновременно.</li>
-<li>Не у самого низа и не у верха экрана — там интерфейс площадки.</li>
-<li>Проверьте орфографию: автоматические субтитры часто ошибаются.</li>
-</ul>
-
-<h2>Шаг 4. Звук</h2>
-<ul class="tight">
-<li>Голос громче музыки.</li>
-<li>Уберите шумы, если редактор это позволяет.</li>
-<li>Музыка — только лицензионная или из библиотеки площадки с разрешённым использованием.</li>
-<li>Звуковые эффекты на ключевых моментах усиливают динамику, но не перебарщивайте.</li>
-</ul>
-
-<h2>Шаг 5. Концовка</h2>
-<ul class="tight">
-<li>Результат или ответ на вопрос из хука.</li>
-<li>Короткий призыв: текст на экране и голосом.</li>
-<li>Плавный конец, который хочется пересмотреть, или «петля» — финал переходит в начало.</li>
-</ul>
-
-<h2>Шаг 6. Обложка и подпись</h2>
-<ul class="tight">
-<li><b>Обложка</b> — кадр или картинка с понятным заголовком. Важна в сетке профиля и в поиске.</li>
-<li><b>Подпись</b> — коротко, о чём ролик, и призыв. Можно добавить вопрос для комментариев.</li>
-<li><b>Хештеги</b> — несколько по теме, если площадка их использует для поиска.</li>
-</ul>
-
-<h2>Шаг 7. Анализ</h2>
-<p>После публикации посмотрите статистику через сутки-двое:</p>
-<ul class="tight">
-<li>На какой секунде больше всего людей уходит? Там проблема.</li>
-<li>Сколько досмотрело до конца?</li>
-<li>Какие ролики набрали больше всего — что у них общего?</li>
-</ul>
-<div class="ex"><b>Как это выглядит у пекарни.</b> Статистика показала, что в роликах, где первые 3 секунды — процесс замешивания, половина зрителей уходит сразу. А в роликах, которые начинаются с готового торта, досматривают заметно больше. Теперь все ролики начинаются с результата. <small>Пример условный.</small></div>
-
-<h2>Чек-лист перед публикацией</h2>
-<ul class="tight check">
-<li>Самый сильный кадр — первый</li>
-<li>Хук текстом с первой секунды</li>
-<li>Нет пауз и лишних кадров</li>
-<li>Субтитры без ошибок, не перекрыты интерфейсом</li>
-<li>Голос громче музыки, музыка с правами</li>
-<li>Понятная концовка и один призыв</li>
-<li>Обложка с заголовком</li>
-<li>Подпись и хештеги</li>
-<li>Если ролик рекламный — промаркирован</li>
-</ul>`},
+`,lock:["Где монтировать", "Шаг 1. Начало", "Шаг 2. Ритм", "Шаг 3. Субтитры и текст", "Шаг 4. Звук", "Шаг 5. Концовка", "Шаг 6. Обложка и подпись", "Шаг 7. Анализ", "Чек-лист перед публикацией"]},
 
 
 'content-strategy':{sec:'content',t:'Что такое контент-стратегия',lvl:'m',time:'15 мин',upd:'16 декабря 2026',
@@ -4995,102 +3998,7 @@ lead:'Контент-стратегия — это решение, что, дл�
 body:`
 <h2>Контент-стратегия простыми словами</h2>
 <p>Представьте, что вы собираетесь в путешествие. Контент-план — это расписание: в понедельник музей, во вторник море. А контент-стратегия — это ответ на вопросы, куда и зачем вы едете, с кем и на какие деньги. Без стратегии расписание можно составить, но непонятно, приведёт ли оно туда, куда нужно.</p>
-<p><b>Контент-стратегия</b> — документ, который связывает задачу бизнеса с тем, что вы публикуете. Она отвечает на вопросы:</p>
-<ul class="tight">
-<li><b>Зачем</b> мы публикуем — какую задачу бизнеса решаем.</li>
-<li><b>Для кого</b> — какие сегменты аудитории.</li>
-<li><b>Что</b> говорим — главные темы и сообщения.</li>
-<li><b>Как</b> говорим — тон, стиль, форматы.</li>
-<li><b>Где</b> — на каких площадках и чем они отличаются.</li>
-<li><b>Как часто</b> и какими силами.</li>
-<li><b>Как поймём</b>, что работает, — метрики.</li>
-</ul>
-
-<h2>Чем стратегия отличается от плана</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th></th><th>Контент-стратегия</th><th>Контент-план</th></tr></thead>
-<tbody>
-<tr><td>Отвечает на вопрос</td><td>Зачем и что публикуем</td><td>Когда и что конкретно публикуем</td></tr>
-<tr><td>Срок</td><td>Полгода-год, пересматривается раз в квартал</td><td>Неделя-месяц</td></tr>
-<tr><td>Пример</td><td>«Снимаем страх не успеть: показываем сроки и процесс»</td><td>«Вторник, 18:00, клип "Торт за 48 часов", ВКонтакте»</td></tr>
-</tbody></table></div>
-
-<h2>Из чего состоит контент-стратегия</h2>
-<p>Ниже — блоки стратегии по порядку. Пример — семейная пекарня, которая хочет продавать больше тортов на заказ (условный пример, тот же, что в разделе «<a href="#s-strategy">Стратегия и бренд</a>»).</p>
-
-<h2>Блок 1. Цель</h2>
-<p>Из бизнес-задачи вытекает цель контента. Как её сформулировать — в материале «<a href="#m-task">Постановка бизнес-задачи</a>».</p>
-<div class="ex"><b>У пекарни.</b> 60 заказов тортов в месяц через ВКонтакте и Telegram к концу третьего месяца.</div>
-
-<h2>Блок 2. Аудитория</h2>
-<p>Для кого контент. Возьмите сегменты и портреты из <a href="#m-audience">анализа ЦА</a> и <a href="#m-segments">сегментации</a>. Для каждого сегмента запишите, что ему важно и чего он боится.</p>
-<div class="ex"><b>У пекарни.</b> Главный сегмент — мамы, заказывающие торт на детский праздник: важны состав и дизайн, боятся не успеть. Второй — офисы: важны скорость и доставка.</div>
-
-<h2>Блок 3. Ключевое сообщение и темы</h2>
-<p>Главная мысль, которую должен запомнить человек, и 3–6 больших тем, через которые вы её доказываете. Темы вырастают из того, что важно аудитории и чем вы отличаетесь.</p>
-<div class="ex"><b>У пекарни.</b> Сообщение: «Торт из настоящих продуктов за два дня». Темы: продукты и состав; процесс и сроки; истории праздников; дизайн и идеи; отзывы и результат.</div>
-
-<h2>Блок 4. Задачи контента</h2>
-<p>Каждая публикация должна делать что-то конкретное. Обычно контент решает пять задач:</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Задача</th><th>Что делает</th><th>Пример</th></tr></thead>
-<tbody>
-<tr><td>Привлечь</td><td>Приводит новых людей, получает охват</td><td>Клип с необычным тортом, который хочется переслать</td></tr>
-<tr><td>Познакомить</td><td>Рассказывает о бренде и людях</td><td>История семьи, которая основала пекарню</td></tr>
-<tr><td>Убедить</td><td>Снимает страхи и возражения</td><td>Пост «эскиз — готовый торт», отзывы</td></tr>
-<tr><td>Продать</td><td>Подталкивает к покупке</td><td>«Осталось 3 места на эту субботу»</td></tr>
-<tr><td>Удержать</td><td>Возвращает тех, кто уже купил</td><td>Канал с выпечкой дня для постоянных клиентов</td></tr>
-</tbody></table></div>
-<p>Баланс задач зависит от цели и этапа проекта. Новому бренду нужно больше привлекающего и знакомящего контента, известному — больше удерживающего.</p>
-
-<h2>Блок 5. Площадки и их роли</h2>
-<p>У каждой площадки своя роль. Не нужно публиковать одно и то же везде.</p>
-<div class="ex"><b>У пекарни.</b> ВКонтакте — витрина и место заказа: клипы, фото тортов, отзывы, сообщения. Telegram — канал для постоянных клиентов: выпечка дня, закрытые предложения. Яндекс Карты — отзывы и фото.</div>
-<p>Какие площадки для чего подходят — в разделе «<a href="#s-platforms">Площадки</a>».</p>
-
-<h2>Блок 6. Форматы и рубрики</h2>
-<p>Какими форматами вы говорите: посты, карусели, клипы, истории, прямые эфиры, статьи. И какие постоянные рубрики ведёте. Как составить рубрики — в материале «<a href="#m-rubric">Рубрикатор</a>».</p>
-
-<h2>Блок 7. Тон и стиль</h2>
-<p>Как бренд говорит и выглядит. Подробно — в материале «<a href="#m-tov">Tone of voice</a>».</p>
-
-<h2>Блок 8. Частота и ресурсы</h2>
-<p>Сколько публикаций в неделю на каждой площадке — и кто будет их делать. Частота должна соответствовать ресурсам: лучше три хороших поста в неделю, чем семь проходных.</p>
-<div class="ex"><b>У пекарни.</b> ВКонтакте: 3 поста и 3 клипа в неделю, истории ежедневно. Telegram: 1 сообщение в день. Снимают кондитеры на телефон по чек-листу, монтирует и публикует SMM-специалист.</div>
-
-<h2>Блок 9. Метрики</h2>
-<p>По каким цифрам вы поймёте, что стратегия работает. Разделите их на основные (связаны с целью) и вспомогательные (помогают понять, почему).</p>
-<div class="ex"><b>У пекарни.</b> Основные: число заказов тортов из соцсетей, цена заявки. Вспомогательные: охват клипов, число сообщений в сообщество, сохранения и репосты.</div>
-
-<h2>Как собрать стратегию: порядок работы</h2>
-<ol class="steps">
-<li><div><b>Соберите вводные</b>Бриф, анализ ЦА, рынка и конкурентов, позиционирование.</div></li>
-<li><div><b>Заполните блоки 1–9</b>Коротко, по 3–5 строк на блок.</div></li>
-<li><div><b>Согласуйте с клиентом</b>Особенно цель, метрики и ресурсы.</div></li>
-<li><div><b>Сделайте рубрикатор и контент-план</b>Стратегия превращается в конкретные публикации.</div></li>
-<li><div><b>Пересматривайте раз в квартал</b>По итогам аналитики: что сработало, что нет.</div></li>
-</ol>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li><b>Начинать с контент-плана без стратегии.</b> Публикации есть, а результата нет.</li>
-<li><b>Стратегия на 40 страниц.</b> Её никто не прочитает. Достаточно 2–5 страниц.</li>
-<li><b>Одинаковый контент на всех площадках.</b></li>
-<li><b>Частота больше, чем позволяют ресурсы.</b> Через месяц качество падает.</li>
-<li><b>Нет метрик.</b> Невозможно понять, работает ли стратегия.</li>
-</ul>
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Цель связана с задачей бизнеса и измерима</li>
-<li>Описаны сегменты аудитории</li>
-<li>Есть ключевое сообщение и 3–6 тем</li>
-<li>Распределены задачи контента</li>
-<li>У каждой площадки своя роль</li>
-<li>Выбраны форматы и рубрики</li>
-<li>Описан тон</li>
-<li>Частота соответствует ресурсам</li>
-<li>Есть основные и вспомогательные метрики</li>
-</ul>`},
+`,lock:["Чем стратегия отличается от плана", "Из чего состоит контент-стратегия", "Блок 1. Цель", "Блок 2. Аудитория", "Блок 3. Ключевое сообщение и темы", "Блок 4. Задачи контента", "Блок 5. Площадки и их роли", "Блок 6. Форматы и рубрики", "Блок 7. Тон и стиль", "Блок 8. Частота и ресурсы", "Блок 9. Метрики", "Как собрать стратегию: порядок работы", "Частые ошибки", "Чек-лист"]},
 
 'tov':{sec:'content',t:'Tone of voice: характер и стиль бренда',lvl:'m',time:'14 мин',upd:'16 декабря 2026',
 lead:'Tone of voice — это то, как бренд разговаривает. Разбираем, из чего он складывается, как его описать, чтобы все писали одинаково, и как не скатиться в безликий или кринжовый тон.',
@@ -5104,128 +4012,14 @@ body:`
 <tr><td>Тёплый</td><td>«Чтобы успеть к вашему празднику, напишите нам хотя бы за два дня — мы всё приготовим».</td></tr>
 <tr><td>Дерзкий</td><td>«Вспомнили про торт в пятницу вечером? Бывает. Пишите — успеем к воскресенью».</td></tr>
 </tbody></table></div>
-<p>Все три варианта правильные. Вопрос в том, какой подходит вашему бренду и вашей аудитории.</p>
-
-<h2>Зачем нужен описанный тон</h2>
-<ul class="tight">
-<li><b>Узнаваемость.</b> Бренд звучит одинаково везде, и его запоминают.</li>
-<li><b>Доверие.</b> Когда тон скачет от официального к панибратскому, бренд кажется несерьёзным.</li>
-<li><b>Командная работа.</b> Посты пишут SMM-специалист, копирайтер, администратор отвечает на комментарии, блогеры делают интеграции. Описанный тон помогает всем звучать как один бренд.</li>
-</ul>
-
-<h2>Из чего складывается тон</h2>
-<p>Удобно описывать тон по нескольким шкалам. Для каждой выберите, ближе к какому краю ваш бренд:</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Шкала</th><th>Один край</th><th>Другой край</th></tr></thead>
-<tbody>
-<tr><td>Обращение</td><td>На «вы»</td><td>На «ты»</td></tr>
-<tr><td>Формальность</td><td>Официально</td><td>Разговорно</td></tr>
-<tr><td>Эмоции</td><td>Сдержанно</td><td>Эмоционально</td></tr>
-<tr><td>Юмор</td><td>Серьёзно</td><td>С юмором</td></tr>
-<tr><td>Позиция</td><td>Эксперт сверху</td><td>Друг рядом</td></tr>
-<tr><td>Подача</td><td>Подробно</td><td>Коротко</td></tr>
-</tbody></table></div>
-
-<h2>Как определить тон: пошагово</h2>
-<ol class="steps">
-<li><div><b>Начните с аудитории</b>Как говорит ваша аудитория? Перечитайте их отзывы и комментарии. Тон должен быть понятен и приятен им, а не нравиться владельцу.</div></li>
-<li><div><b>Опишите характер бренда</b>Если бы бренд был человеком: сколько ему лет, кем он работает, как он себя ведёт? Это помогает почувствовать тон.</div></li>
-<li><div><b>Выберите 3 качества</b>Например: тёплый, заботливый, без суеты. И для каждого — чем он <i>не</i> является: тёплый, но не слащавый.</div></li>
-<li><div><b>Расставьте положение на шкалах</b>По таблице выше.</div></li>
-<li><div><b>Запишите правила и примеры</b>Что можно, что нельзя, примеры «так говорим — так не говорим».</div></li>
-<li><div><b>Проверьте на реальных текстах</b>Перепишите 5 последних постов и 5 ответов на комментарии в новом тоне. Покажите клиенту и нескольким клиентам бренда.</div></li>
-</ol>
-
-<h2>Пример: тон пекарни</h2>
-<div class="ex">
-<b>Характер:</b> как опытная хозяйка, которая всегда рада гостям и всё успевает.<br>
-<b>Три качества:</b> тёплый, но не слащавый; заботливый, но не навязчивый; спокойный, без суеты и капслока.<br>
-<b>Обращение:</b> на «вы».<br>
-<b>Юмор:</b> лёгкий, добрый, без сарказма.<br>
-<b>Используем:</b> «приготовим», «успеем», «к вашему празднику», конкретные детали: «сливки 33%», «48 часов».<br>
-<b>Не используем:</b> «уникальный», «эксклюзивный», «лучший в городе», уменьшительные в каждом слове («тортики-вкусняшки»), много восклицательных знаков.
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Так не говорим</th><th>Так говорим</th></tr></thead>
-<tbody>
-<tr><td>«Эксклюзивные торты премиум-класса!!!»</td><td>«Печём из сливок 33% и настоящего масла»</td></tr>
-<tr><td>«Ваш заказ принят в обработку»</td><td>«Спасибо! Начнём готовить ваш торт в четверг утром»</td></tr>
-<tr><td>«Нам очень жаль, что у вас сложилось такое впечатление»</td><td>«Простите, что так вышло. Давайте разберёмся: напишите номер заказа»</td></tr>
-</tbody></table></div>
-
-<h2>Тон в разных ситуациях</h2>
-<p>Характер бренда постоянный, но тон немного меняется в зависимости от ситуации — как человек по-разному говорит на празднике и на работе.</p>
-<ul class="tight">
-<li><b>Развлекательный пост</b> — больше юмора и лёгкости.</li>
-<li><b>Ответ на жалобу</b> — меньше шуток, больше конкретики и извинений.</li>
-<li><b>Важная информация</b> (изменения работы, сроки) — максимально ясно и коротко.</li>
-<li><b>Трудные новости в мире</b> — без шуток и рекламы, или вообще пауза в публикациях.</li>
-</ul>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li><b>Безликий тон.</b> «Качественные услуги по доступным ценам» — так может сказать кто угодно.</li>
-<li><b>Тон, который не подходит аудитории.</b> Молодёжный сленг для юристов или официальный язык для подростков.</li>
-<li><b>Неуместный юмор.</b> Шутки в ответ на жалобу или на тему трагедий.</li>
-<li><b>Разный тон на разных площадках</b>, как будто это разные компании.</li>
-<li><b>Тон описан, но никто им не пользуется.</b> Документ должен быть у всех, кто пишет.</li>
-</ul>
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Тон основан на том, как говорит аудитория</li>
-<li>Описан характер бренда</li>
-<li>Выбраны три качества и их границы</li>
-<li>Расставлено положение на шкалах</li>
-<li>Есть списки «используем» и «не используем»</li>
-<li>Есть примеры «так говорим — так не говорим»</li>
-<li>Описано, как тон меняется в разных ситуациях</li>
-<li>Документ есть у всех, кто пишет от имени бренда</li>
-</ul>`},
+`,lock:["Зачем нужен описанный тон", "Из чего складывается тон", "Как определить тон: пошагово", "Пример: тон пекарни", "Тон в разных ситуациях", "Частые ошибки", "Чек-лист"]},
 
 'rubric':{sec:'content',t:'Рубрикатор: темы и баланс контента',lvl:'b',time:'7 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: что такое рубрикатор, как его составить и как держать баланс между полезным, развлекательным и продающим контентом. С шаблоном и примером.',
 body:`
 <h2>Что это</h2>
 <p><b>Рубрикатор</b> — список постоянных рубрик, то есть повторяющихся тем и форматов. Из рубрик собирается контент-план. Рубрики экономят время: не нужно каждый раз придумывать с нуля, о чём писать. А аудитории проще ориентироваться: «по пятницам у них разбор, по средам — отзыв».</p>
-<h2>Шаблон рубрики</h2>
-<div class="tpl">${[
-['Название','Короткое и понятное, можно с хештегом.'],
-['Задача','Привлечь, познакомить, убедить, продать или удержать.'],
-['Сегмент','Для кого рубрика.'],
-['Формат','Пост, карусель, клип, история, опрос.'],
-['Площадка','Где выходит.'],
-['Частота','Как часто: раз в неделю, раз в две недели.'],
-['Пример','Одна-две темы для понимания.']
-].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-<h2>Пример: рубрикатор пекарни</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Рубрика</th><th>Задача</th><th>Формат</th><th>Частота</th><th>Пример</th></tr></thead>
-<tbody>
-<tr><td>48 часов</td><td>Убедить</td><td>Клип</td><td>Раз в неделю</td><td>Путь торта от заказа до готовности</td></tr>
-<tr><td>Из чего печём</td><td>Убедить</td><td>Карусель</td><td>Раз в две недели</td><td>Откуда сливки и почему без маргарина</td></tr>
-<tr><td>Эскиз и результат</td><td>Убедить</td><td>Пост с двумя фото</td><td>Раз в неделю</td><td>Рисунок клиента и готовый торт</td></tr>
-<tr><td>Успели!</td><td>Познакомить</td><td>История клиента</td><td>Раз в неделю</td><td>Торт на выпускной, заказанный за два дня</td></tr>
-<tr><td>Идеи для праздника</td><td>Привлечь</td><td>Клип, карусель</td><td>Раз в неделю</td><td>5 идей торта для мальчика 5 лет</td></tr>
-<tr><td>За кулисами</td><td>Познакомить</td><td>Истории, клип</td><td>2–3 раза в неделю</td><td>Утро в пекарне в 5:30</td></tr>
-<tr><td>Свободные даты</td><td>Продать</td><td>Пост, история</td><td>Раз в неделю</td><td>Есть места на эту субботу</td></tr>
-</tbody></table></div>
-<h2>Баланс контента</h2>
-<p>Если публиковать только продающие посты, аудитория устаёт и отписывается. Если только развлекательные — нет продаж. Распределите рубрики по задачам и следите за пропорцией.</p>
-<p>Универсальной пропорции нет. Ориентир для старта: большая часть контента — полезный и убеждающий, заметная доля — знакомство и развлечение, меньшая — прямые продажи. Дальше корректируйте по аналитике: смотрите, какие рубрики приводят заявки, а какие — охват.</p>
-<h2>Как составить рубрикатор</h2>
-<ol class="steps">
-<li><div><b>Возьмите темы из стратегии</b>Ключевое сообщение и 3–6 больших тем.</div></li>
-<li><div><b>Для каждой темы придумайте 1–3 рубрики</b>С разными форматами.</div></li>
-<li><div><b>Проверьте задачи</b>Есть ли рубрики на все пять задач?</div></li>
-<li><div><b>Проверьте сегменты</b>Главный сегмент получает больше всего?</div></li>
-<li><div><b>Проверьте ресурсы</b>Хватит ли сил делать всё с нужной частотой?</div></li>
-</ol>
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Рубрики ради рубрик: «Понедельник — мотивация», не связанные с брендом.</li>
-<li>Слишком много рубрик — 15 штук невозможно вести регулярно. Достаточно 5–8.</li>
-<li>Рубрики не меняются годами, хотя аналитика показывает, что часть не работает.</li>
-</ul>`},
+`,lock:["Шаблон рубрики", "Пример: рубрикатор пекарни", "Баланс контента", "Как составить рубрикатор", "Частые ошибки"]},
 
 'content-plan':{sec:'content',t:'Контент-план: темы, форматы, сроки, площадки',lvl:'b',time:'15 мин',upd:'16 декабря 2026',
 lead:'Как составить контент-план на месяц: какие столбцы нужны, откуда брать темы, как планировать производство, чтобы не писать посты в последний момент, и как согласовывать с клиентом.',
@@ -5233,89 +4027,7 @@ body:`
 <h2>Что такое контент-план</h2>
 <p><b>Контент-план</b> — расписание публикаций: что, когда, где и в каком формате выходит. Это рабочий инструмент, который превращает <a href="#m-content-strategy">стратегию</a> и <a href="#m-rubric">рубрикатор</a> в конкретные публикации.</p>
 <p>Без плана контент делается в последний момент: вечером накануне ищете, что бы опубликовать. Это заметно по качеству и регулярности.</p>
-
-<h2>Где вести</h2>
-<p>Чаще всего — в таблице (Google Таблицы, Яндекс Таблицы, Excel). Подходят и сервисы для задач с календарём. Главное — чтобы план был доступен всем участникам: специалисту, дизайнеру, клиенту.</p>
-
-<h2>Какие столбцы нужны</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Столбец</th><th>Что писать</th></tr></thead>
-<tbody>
-<tr><td>Дата и время</td><td>Когда публикуем</td></tr>
-<tr><td>Площадка</td><td>ВКонтакте, Telegram, MAX, Дзен</td></tr>
-<tr><td>Рубрика</td><td>Из рубрикатора</td></tr>
-<tr><td>Тема</td><td>О чём конкретно</td></tr>
-<tr><td>Задача</td><td>Привлечь, убедить, продать…</td></tr>
-<tr><td>Формат</td><td>Пост, карусель, клип, история</td></tr>
-<tr><td>Ответственный</td><td>Кто готовит</td></tr>
-<tr><td>Статус</td><td>Идея → в работе → на согласовании → готово → опубликовано</td></tr>
-<tr><td>Ссылка на материалы</td><td>Текст, фото, видео</td></tr>
-<tr><td>Реклама?</td><td>Есть ли в публикации реклама и нужна ли маркировка</td></tr>
-<tr><td>Ссылка на публикацию и результат</td><td>Заполняется после выхода: охват, реакции</td></tr>
-</tbody></table></div>
-
-<h2>Шаг 1. Отметьте ключевые даты</h2>
-<p>Перед планированием отметьте в календаре месяца:</p>
-<ul class="tight">
-<li>Праздники и важные даты для аудитории.</li>
-<li>Акции, запуски, события бизнеса.</li>
-<li>Сезонные пики спроса (см. «<a href="#m-market">Анализ рынка</a>»).</li>
-<li>Рекламные кампании.</li>
-</ul>
-
-<h2>Шаг 2. Расставьте рубрики</h2>
-<p>Распределите рубрики по дням недели с нужной частотой. Получится каркас: например, вторник — «48 часов», четверг — «Эскиз и результат», пятница — «Свободные даты».</p>
-
-<h2>Шаг 3. Наполните темами</h2>
-<p>Для каждой ячейки придумайте конкретную тему. Где брать идеи:</p>
-<ul class="tight">
-<li><b>Вопросы клиентов</b> в сообщениях и комментариях — каждый вопрос может стать постом.</li>
-<li><b>Отзывы</b> — истории клиентов.</li>
-<li><b>Поисковые запросы</b> — что люди ищут по теме.</li>
-<li><b>Жизнь бизнеса</b> — новинки, сотрудники, процесс.</li>
-<li><b>Ваша аналитика</b> — темы, которые уже хорошо сработали, можно развить.</li>
-<li><b>Нейросети</b> — для генерации списка идей, которые вы потом отбираете и дорабатываете.</li>
-</ul>
-
-<h2>Шаг 4. Спланируйте производство</h2>
-<p>План публикаций — это ещё не всё. Нужно понимать, когда каждая публикация должна быть готова, особенно если нужны съёмки.</p>
-<ul class="tight">
-<li>Сгруппируйте съёмки: за один съёмочный день можно снять материал на 2–3 недели.</li>
-<li>Готовьте контент заранее, хотя бы за неделю до публикации.</li>
-<li>Оставляйте 1–2 свободных слота в неделю для ситуативного контента и срочных новостей.</li>
-</ul>
-<div class="ex"><b>Как это выглядит у пекарни.</b> План на месяц составляется до 25-го числа предыдущего месяца. Раз в две недели — съёмочный день: кондитеры снимают процесс по списку кадров. SMM-специалист монтирует клипы и готовит посты на неделю вперёд. Пятница остаётся гибкой: свободные даты и новости.</div>
-
-<h2>Шаг 5. Согласуйте</h2>
-<ul class="tight">
-<li>Сначала согласуйте с клиентом темы на месяц, потом — готовые публикации пачкой на неделю.</li>
-<li>Договоритесь о сроках: например, три рабочих дня на согласование.</li>
-<li>Правки собирайте в одном месте — прямо в таблице, в столбце «Комментарии».</li>
-</ul>
-
-<h2>Шаг 6. Подведите итоги</h2>
-<p>В конце месяца отметьте в плане результаты каждой публикации. Посмотрите, какие рубрики и форматы сработали лучше, и учтите это в следующем плане. Подробно — в разделе «<a href="#s-analytics">Аналитика и отчёты</a>».</p>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>План без стратегии: темы случайные, не связаны с целью.</li>
-<li>Слишком плотный план, на который не хватает ресурсов.</li>
-<li>Нет запаса: одна болезнь — и публикации срываются.</li>
-<li>План составлен и забыт: никто не отмечает статусы и результаты.</li>
-<li>Не отмечено, где реклама, — и публикация выходит без маркировки.</li>
-</ul>
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Отмечены ключевые даты месяца</li>
-<li>Рубрики распределены с нужной частотой</li>
-<li>У каждой публикации есть тема, задача, формат и ответственный</li>
-<li>Спланированы съёмки и сроки готовности</li>
-<li>Есть свободные слоты под ситуативный контент</li>
-<li>Отмечены рекламные публикации</li>
-<li>План согласован с клиентом</li>
-<li>Есть столбец для результатов</li>
-</ul>
-<p>Потренироваться можно в задании «Контент-план на месяц» в разделе «<a href="#s-cases">Кейсы и практика</a>».</p>`},
+`,lock:["Где вести", "Какие столбцы нужны", "Шаг 1. Отметьте ключевые даты", "Шаг 2. Расставьте рубрики", "Шаг 3. Наполните темами", "Шаг 4. Спланируйте производство", "Шаг 5. Согласуйте", "Шаг 6. Подведите итоги", "Частые ошибки", "Чек-лист"]},
 
 'sell-content':{sec:'content',t:'Как продавать через контент',lvl:'m',time:'14 мин',upd:'16 декабря 2026',
 lead:'Как сделать так, чтобы контент приводил к продажам, а не только к лайкам: прогрев, работа с возражениями, доказательства и правильные призывы к действию.',
@@ -5327,68 +4039,7 @@ body:`
 <li>Не снимает сомнения: человек заинтересовался, но не уверен.</li>
 <li>Непонятно, как купить: нет призыва, цены, простого способа заказать.</li>
 </ul>
-<p>Продающий контент — это не посты «Купи!». Это система публикаций, которая ведёт человека от интереса к покупке.</p>
-
-<h2>Прогрев: как это работает</h2>
-<p><b>Прогрев</b> — последовательность публикаций, которая постепенно готовит человека к покупке. Он повторяет <a href="#m-cjm">путь клиента</a>: интерес → доверие → снятие сомнений → решение.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Этап</th><th>Что делает контент</th><th>Пример у пекарни</th></tr></thead>
-<tbody>
-<tr><td>Внимание</td><td>Цепляет и показывает проблему или желание</td><td>Клип «Торт в виде замка из мультфильма за 48 часов»</td></tr>
-<tr><td>Интерес</td><td>Показывает решение и его ценность</td><td>Карусель «Как мы делаем фигурки без вредных красителей»</td></tr>
-<tr><td>Доверие</td><td>Доказывает, что вам можно верить</td><td>Отзывы мам, «эскиз — результат»</td></tr>
-<tr><td>Снятие сомнений</td><td>Отвечает на возражения</td><td>Пост «Что если торт не понравится?»</td></tr>
-<tr><td>Действие</td><td>Подталкивает к покупке</td><td>«Есть 3 свободных места на субботу — напишите»</td></tr>
-</tbody></table></div>
-
-<h2>Работа с возражениями</h2>
-<p><b>Возражения</b> — причины, по которым человек не покупает. Их нужно знать заранее и отвечать на них в контенте, не дожидаясь вопроса.</p>
-<ol class="steps">
-<li><div><b>Соберите возражения</b>Из сообщений, комментариев, разговоров с продавцами, отзывов. Что люди спрашивают перед покупкой? Почему отказываются?</div></li>
-<li><div><b>Сгруппируйте</b>Обычно возражения — про цену, доверие, сроки, качество, «мне это не нужно».</div></li>
-<li><div><b>На каждое сделайте публикацию</b>Ответ с доказательствами, а не просто «у нас всё хорошо».</div></li>
-</ol>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Возражение</th><th>Ответ в контенте</th></tr></thead>
-<tbody>
-<tr><td>«Дорого»</td><td>Из чего складывается цена: продукты, ручная работа. Сравнение с покупкой в магазине по составу</td></tr>
-<tr><td>«А вдруг не успеете»</td><td>Рубрика «48 часов», статистика «за год ни одного опоздания» — если это правда</td></tr>
-<tr><td>«Не будет похоже на картинку»</td><td>Посты «эскиз — результат», согласование эскиза перед работой</td></tr>
-<tr><td>«А вдруг у ребёнка аллергия»</td><td>Полный состав каждого торта, возможность убрать аллергены</td></tr>
-</tbody></table></div>
-
-<h2>Доказательства</h2>
-<p>Люди верят не словам, а доказательствам. Чем больше конкретики, тем больше доверия.</p>
-<ul class="tight">
-<li><b>Отзывы</b> с именами и фото — с разрешения клиентов.</li>
-<li><b>Цифры:</b> «2 000 тортов за год», «работаем с 2015 года» — только правдивые.</li>
-<li><b>Процесс:</b> показать, как делается продукт.</li>
-<li><b>Люди:</b> кто стоит за брендом.</li>
-<li><b>Результаты клиентов:</b> «было — стало».</li>
-<li><b>Гарантии:</b> что будет, если что-то пойдёт не так.</li>
-</ul>
-
-<h2>Призыв к действию</h2>
-<p><b>Призыв к действию</b> (CTA) — фраза, которая говорит, что сделать дальше. Без него даже заинтересованный человек часто просто листает дальше.</p>
-<ul class="tight">
-<li><b>Конкретно:</b> «Напишите в сообщения дату праздника» вместо «Обращайтесь».</li>
-<li><b>Одно действие</b> в одной публикации.</li>
-<li><b>Легко:</b> минимум шагов. Кнопка, ссылка, «напишите слово ТОРТ».</li>
-<li><b>С причиной</b>, если она есть: «Пока есть места на субботу».</li>
-</ul>
-<div class="note warn"><b>Не обманывайте.</b> Искусственный дефицит («осталось 2 места», когда мест много) и выдуманные отзывы подрывают доверие, а в рекламе могут нарушать закон о недостоверной рекламе.</div>
-
-<h2>Когда продавать напрямую</h2>
-<p>Прямой продающий пост уместен, когда аудитория уже знает продукт и доверяет вам. Признаки: люди сами спрашивают цену, сохраняют посты, пишут в сообщения. Если продающие посты получают мало реакций и много отписок — значит, не хватает прогрева.</p>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Продавать в каждом посте.</li>
-<li>Никогда не продавать и ждать, что люди сами спросят.</li>
-<li>Отвечать на возражения общими словами без доказательств.</li>
-<li>Прятать цену.</li>
-<li>Не отвечать быстро тем, кто написал после поста.</li>
-</ul>`},
+`,lock:["Прогрев: как это работает", "Работа с возражениями", "Доказательства", "Призыв к действию", "Когда продавать напрямую", "Частые ошибки"]},
 
 'situational':{sec:'content',t:'Ситуативный маркетинг',lvl:'m',time:'10 мин',upd:'16 декабря 2026',
 lead:'Разбор: что такое ситуативный маркетинг, когда он помогает бренду, когда вредит, и какие юридические риски стоит проверить перед публикацией.',
@@ -5451,89 +4102,7 @@ body:`
 <h2>Что такое копирайтинг в SMM</h2>
 <p><b>Копирайтинг</b> — написание текстов, которые решают задачу: заинтересовать, объяснить, убедить, продать. В соцсетях это посты, подписи к фото, сценарии видео, рекламные объявления, ответы на комментарии, сообщения в рассылках.</p>
 <p>Хороший текст в соцсетях — не тот, что красиво написан, а тот, что прочитали и после которого сделали нужное действие.</p>
-
-<h2>Шаг 1. Ответьте на три вопроса до того, как писать</h2>
-<ol class="steps">
-<li><div><b>Для кого текст?</b>Конкретный сегмент: «мама, у ребёнка через неделю день рождения», а не «все наши подписчики».</div></li>
-<li><div><b>Какая задача?</b>Что человек должен сделать или почувствовать после чтения: узнать новое, поверить, написать в сообщения.</div></li>
-<li><div><b>Какая одна главная мысль?</b>Если её нельзя сказать одним предложением — текст получится размытым.</div></li>
-</ol>
-<div class="ex"><b>Пример.</b> Для кого: мамы, которые выбирают торт на детский праздник. Задача: снять страх «а вдруг не успеют» и получить сообщения. Главная мысль: «Торт к празднику успеем за 48 часов — вот как».</div>
-
-<h2>Шаг 2. Начните с зацепки</h2>
-<p>В ленте видно только начало поста — первые одну-две строки. По ним человек решает, читать ли дальше. Поэтому первая строка — самая важная.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Слабое начало</th><th>Сильнее</th></tr></thead>
-<tbody>
-<tr><td>«Всем привет! Сегодня хотим рассказать о нашем новом…»</td><td>«Торт к субботе ещё можно успеть — если написать до четверга»</td></tr>
-<tr><td>«Наша компания работает на рынке с 2015 года»</td><td>«За 10 лет мы испекли 20 000 тортов. Самый сложный — вот этот»</td></tr>
-<tr><td>«Друзья, у нас новость!»</td><td>«Теперь торт можно заказать без мастики — вот почему мы это сделали»</td></tr>
-</tbody></table></div>
-<p>Больше приёмов — в шпаргалке «<a href="#m-headlines">Заголовки и первые строки</a>».</p>
-
-<h2>Шаг 3. Выстройте структуру</h2>
-<p>Простая структура, подходящая большинству постов:</p>
-<ol class="steps">
-<li><div><b>Зацепка</b>Первая строка, которая останавливает.</div></li>
-<li><div><b>Суть</b>Главная мысль и её объяснение.</div></li>
-<li><div><b>Подробности и доказательства</b>Примеры, цифры, истории.</div></li>
-<li><div><b>Вывод или призыв</b>Что сделать дальше.</div></li>
-</ol>
-<p>Для продающих текстов есть готовые схемы — AIDA, PAS и другие. См. «<a href="#m-formulas">Формулы текстов</a>».</p>
-
-<h2>Шаг 4. Пишите на языке аудитории</h2>
-<ul class="tight">
-<li><b>Простые слова.</b> «Купить», а не «приобрести»; «помочь», а не «оказать содействие».</li>
-<li><b>Короткие предложения.</b> Одно предложение — одна мысль.</li>
-<li><b>Конкретика вместо общих слов.</b> «Сливки 33%» вместо «качественные ингредиенты». «Готов за 48 часов» вместо «быстро».</li>
-<li><b>Слова самих клиентов.</b> Возьмите их из отзывов и комментариев (см. «<a href="#m-audience">Анализ ЦА</a>»).</li>
-<li><b>Польза для читателя</b>, а не рассказ о себе: «вы успеете к празднику» вместо «мы быстро работаем».</li>
-</ul>
-
-<h2>Шаг 5. Оформите для чтения с телефона</h2>
-<ul class="tight">
-<li>Абзацы по 2–4 строки.</li>
-<li>Пустая строка между абзацами.</li>
-<li>Списки, если перечисляете три и больше пунктов.</li>
-<li>Эмодзи — умеренно и по делу, например как маркеры списка. Это зависит от тона бренда.</li>
-<li>Не больше 2–3 хештегов, если они нужны.</li>
-</ul>
-
-<h2>Шаг 6. Отредактируйте</h2>
-<p>Первая версия текста почти всегда длиннее и слабее, чем нужно. После написания:</p>
-<ul class="tight">
-<li>Уберите вступления и «воду»: «как известно», «стоит отметить», «в современном мире».</li>
-<li>Прочитайте вслух: где споткнулись — там переписать.</li>
-<li>Проверьте факты, цифры, цены, даты.</li>
-<li>Проверьте орфографию и пунктуацию.</li>
-</ul>
-<p>Подробно — в материале «<a href="#m-editing">Редактура: инфостиль и чистка текста</a>».</p>
-
-<h2>Пример: до и после</h2>
-<div class="ex"><b>До.</b><br>«Дорогие друзья! Наша пекарня рада сообщить, что мы изготавливаем торты на заказ высочайшего качества из натуральных ингредиентов по доступным ценам. Индивидуальный подход к каждому клиенту! Обращайтесь!»</div>
-<div class="ex"><b>После.</b><br>«Торт к субботе ещё можно успеть — если написать до четверга.<br><br>Нам нужно 48 часов: сутки на коржи и крем, ещё сутки на украшение. Эскиз согласуем с вами заранее, чтобы торт был таким, как вы представляете.<br><br>Печём на сливках 33% и сливочном масле, без маргарина. Полный состав пришлём по запросу.<br><br>Напишите в сообщения дату праздника — проверим, есть ли место».</div>
-<p>Что изменилось: появилась зацепка в первой строке, общие слова заменены фактами, текст говорит о пользе для читателя, в конце — конкретное действие.</p>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Начинать с приветствий и долгих вступлений.</li>
-<li>Писать обо всём сразу в одном посте.</li>
-<li>Общие слова: «качественно», «профессионально», «индивидуальный подход».</li>
-<li>Писать о себе вместо пользы для читателя.</li>
-<li>Нет призыва к действию.</li>
-<li>Сплошная стена текста без абзацев.</li>
-</ul>
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Понятно, для кого текст и какая у него задача</li>
-<li>Главную мысль можно сказать одним предложением</li>
-<li>Первая строка цепляет</li>
-<li>Общие слова заменены фактами</li>
-<li>Текст о пользе для читателя</li>
-<li>Короткие абзацы, удобно читать с телефона</li>
-<li>Есть понятный призыв</li>
-<li>Факты и цифры проверены, ошибок нет</li>
-</ul>`},
+`,lock:["Шаг 1. Ответьте на три вопроса до того, как писать", "Шаг 2. Начните с зацепки", "Шаг 3. Выстройте структуру", "Шаг 4. Пишите на языке аудитории", "Шаг 5. Оформите для чтения с телефона", "Шаг 6. Отредактируйте", "Пример: до и после", "Частые ошибки", "Чек-лист"]},
 
 'formulas':{sec:'content',t:'Формулы текстов: AIDA, PAS, 4U',lvl:'b',time:'8 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка по формулам, которые помогают быстро выстроить продающий или убеждающий текст. У каждой — схема и пример.',
@@ -5801,70 +4370,7 @@ body:`
 <h2>Почему всё начинается с задачи</h2>
 <p>Клиенты часто приходят с запросом «нам нужен SMM», «хотим больше подписчиков» или «сделайте красиво». Это не задачи, а пожелания. Если начать работу с ними, через три месяца окажется, что клиент ждал одного, а вы делали другое.</p>
 <p>Бизнес-задача отвечает на вопрос: <mark>что должно измениться в бизнесе благодаря соцсетям</mark>. Не в соцсетях — в бизнесе.</p>
-
-<h2>Три уровня задач</h2>
-<p>Удобно раскладывать задачу на три уровня, от бизнеса к соцсетям:</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Уровень</th><th>Вопрос</th><th>Пример у пекарни</th></tr></thead>
-<tbody>
-<tr><td>Бизнес-задача</td><td>Что нужно бизнесу?</td><td>Увеличить выручку от тортов на заказ на 30% за полгода</td></tr>
-<tr><td>Маркетинговая задача</td><td>Что должны сделать люди?</td><td>Больше жителей района должны узнать, что пекарня делает торты, и заказать</td></tr>
-<tr><td>Задача SMM</td><td>Что делаем в соцсетях?</td><td>Получать 60 заказов тортов в месяц через ВКонтакте и Telegram</td></tr>
-</tbody></table></div>
-<p>Каждый уровень вытекает из предыдущего. Если задача SMM не связана с бизнес-задачей, работа превращается в публикации ради публикаций.</p>
-
-<h2>Как сформулировать задачу: SMART</h2>
-<p>Проверьте задачу по пяти признакам. Их называют SMART по первым буквам английских слов:</p>
-<ol class="steps">
-<li><div><b>Конкретная</b>Понятно, что именно нужно. Не «больше продаж», а «больше заказов тортов».</div></li>
-<li><div><b>Измеримая</b>Есть цифра: 60 заказов в месяц.</div></li>
-<li><div><b>Достижимая</b>Реальна с учётом бюджета, ресурсов и рынка.</div></li>
-<li><div><b>Значимая</b>Действительно важна для бизнеса.</div></li>
-<li><div><b>Ограниченная во времени</b>Есть срок: к концу третьего месяца.</div></li>
-</ol>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Плохо</th><th>Хорошо</th></tr></thead>
-<tbody>
-<tr><td>Продвигать пекарню в соцсетях</td><td>Получать 60 заказов тортов в месяц через ВКонтакте и Telegram к концу третьего месяца работы</td></tr>
-<tr><td>Повысить узнаваемость</td><td>За 3 месяца охватить рекламой 50 000 жителей района и получить 2 000 подписчиков в сообществе</td></tr>
-<tr><td>Набрать подписчиков</td><td>Собрать в Telegram-канале 1 500 подписчиков из числа клиентов за полгода, чтобы получать повторные заказы</td></tr>
-</tbody></table></div>
-
-<h2>Как выяснить задачу у клиента</h2>
-<p>Клиент не всегда сам знает, какая у него задача. Помогите вопросами:</p>
-<ul class="tight">
-<li>Что сейчас приносит больше всего денег? А что хотелось бы продавать больше?</li>
-<li>Откуда сейчас приходят клиенты?</li>
-<li>Что будет считаться успехом через три месяца? Через год?</li>
-<li>Сколько стоит вам один клиент сейчас и сколько он приносит?</li>
-<li>Что уже пробовали в соцсетях и что получилось?</li>
-</ul>
-<div class="ex"><b>Как это было у пекарни.</b> Владелица сказала: «Хочу, чтобы о нас больше знали». На вопрос «что вы хотите продавать больше?» ответила: торты на заказ — у них самая высокая наценка. Так «узнаваемость» превратилась в «заказы тортов».</div>
-
-<h2>Если цифр нет</h2>
-<p>Часто у бизнеса нет статистики: непонятно, сколько клиентов сейчас приходит из соцсетей. Тогда:</p>
-<ul class="tight">
-<li>Первый месяц потратьте на то, чтобы настроить учёт и собрать исходные цифры.</li>
-<li>Поставьте задачу на этот месяц: «настроить учёт заявок и получить исходные данные».</li>
-<li>Через месяц поставьте задачу с цифрой на основе реальных данных.</li>
-</ul>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li><b>Цель — подписчики.</b> Подписчики — не цель, а средство. Спросите, зачем они нужны.</li>
-<li><b>Нет срока.</b> «Когда-нибудь» не наступает.</li>
-<li><b>Нереальные цифры.</b> «Тысяча заказов в первый месяц с бюджетом 10 000 ₽».</li>
-<li><b>Задача только в голове.</b> Запишите и согласуйте с клиентом.</li>
-</ul>
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Понятно, что должно измениться в бизнесе</li>
-<li>Задача SMM вытекает из бизнес-задачи</li>
-<li>Есть цифра и срок</li>
-<li>Задача реальна для бюджета и ресурсов</li>
-<li>Понятно, как будем считать результат</li>
-<li>Задача записана и согласована с клиентом</li>
-</ul>`},
+`,lock:["Три уровня задач", "Как сформулировать задачу: SMART", "Как выяснить задачу у клиента", "Если цифр нет", "Частые ошибки", "Чек-лист"]},
 
 'brief':{sec:'strategy',t:'Бриф: что спросить у клиента',lvl:'b',time:'6 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: список вопросов для первой встречи с клиентом. Скопируйте, уберите лишнее и отправьте клиенту или задайте на созвоне.',
@@ -6040,61 +4546,7 @@ body:`
 <h2>Зачем делить аудиторию</h2>
 <p>Аудитория почти никогда не однородна. Торт заказывают и мама на детский праздник, и офис-менеджер на день рождения коллеги, и пара на годовщину. Им важно разное: маме — безопасность и дизайн, офису — скорость и доставка, паре — необычный вкус.</p>
 <p>Если говорить со всеми одинаково, сообщение получится размытым и не зацепит никого. <b>Сегментация</b> — это разделение аудитории на группы, внутри которых люди похожи по тому, что им нужно и почему они покупают.</p>
-
-<h2>По каким признакам делить</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Признак</th><th>Что это</th><th>Пример</th><th>Насколько полезно</th></tr></thead>
-<tbody>
-<tr><td>Ситуация и задача</td><td>В какой ситуации и зачем покупают</td><td>Детский праздник, корпоратив, свадьба</td><td>Обычно самый полезный признак для контента</td></tr>
-<tr><td>Поведение</td><td>Как покупают: впервые или повторно, часто или редко</td><td>Новые клиенты и постоянные</td><td>Полезно для рекламы и удержания</td></tr>
-<tr><td>Ценность</td><td>Сколько приносят бизнесу</td><td>Крупные корпоративные заказы и разовые</td><td>Полезно, чтобы выбрать приоритет</td></tr>
-<tr><td>Мотивы и ценности</td><td>Что для человека важно в жизни</td><td>Здоровое питание, экономия, статус</td><td>Полезно для тона и подачи</td></tr>
-<tr><td>География</td><td>Где живут и работают</td><td>Ближайший район и весь город</td><td>Важно для локального бизнеса</td></tr>
-<tr><td>Пол, возраст, доход</td><td>Социально-демографические данные</td><td>Женщины 28–40 лет</td><td>Нужно для настройки рекламы, но мало говорит о мотивах</td></tr>
-</tbody></table></div>
-<p>Удобно начинать с ситуации и задачи, а потом описывать, кто эти люди по полу, возрасту и географии — это пригодится в рекламном кабинете.</p>
-
-<h2>Шаг 1. Найдите группы в данных</h2>
-<p>Возьмите выводы из <a href="#m-audience">анализа ЦА</a>: заказы, отзывы, интервью. Посмотрите, какие ситуации и задачи повторяются. Каждая повторяющаяся ситуация — кандидат в сегмент.</p>
-<div class="ex"><b>Как это выглядит у пекарни.</b> По таблице заказов за год: 45% — детские праздники, 25% — офисы, 15% — свадьбы и годовщины, 15% — разное. Получаем три сегмента и группу «прочее». <small>Цифры условные.</small></div>
-
-<h2>Шаг 2. Опишите каждый сегмент</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th></th><th>Детский праздник</th><th>Офис</th><th>Свадьба и годовщина</th></tr></thead>
-<tbody>
-<tr><td>Кто</td><td>Мамы 28–40 лет</td><td>Офис-менеджеры, руководители отделов</td><td>Пары 25–40 лет</td></tr>
-<tr><td>Что важно</td><td>Безопасный состав, дизайн по мультфильму</td><td>Скорость, доставка, документы для бухгалтерии</td><td>Необычный вкус и дизайн, дегустация</td></tr>
-<tr><td>Страхи</td><td>Не успеют, аллергия</td><td>Не доставят вовремя, сложно оплатить по счёту</td><td>Испортят важный день</td></tr>
-<tr><td>Средний чек</td><td>Средний</td><td>Средний, но заказы повторяются</td><td>Высокий</td></tr>
-<tr><td>Где искать</td><td>ВКонтакте, родительские чаты, карты</td><td>Поиск, карты, рекомендации коллег</td><td>ВКонтакте, свадебные каналы и подборки</td></tr>
-<tr><td>Главное сообщение</td><td>«Успеем к празднику, без химии»</td><td>«Привезём в офис завтра, оплата по счёту»</td><td>«Дегустация и эскиз до заказа»</td></tr>
-</tbody></table></div>
-
-<h2>Шаг 3. Выберите приоритет</h2>
-<p>Работать со всеми сегментами одинаково интенсивно обычно не хватает бюджета. Оцените каждый по четырём вопросам:</p>
-<ol class="steps">
-<li><div><b>Размер</b>Сколько таких людей и заказов?</div></li>
-<li><div><b>Ценность</b>Сколько приносит один клиент, с учётом повторных покупок?</div></li>
-<li><div><b>Доступность</b>Насколько легко до них достучаться через соцсети?</div></li>
-<li><div><b>Наше преимущество</b>Насколько мы для них лучше конкурентов?</div></li>
-</ol>
-<div class="ex"><b>Решение пекарни.</b> Главный сегмент — детские праздники: их больше всего, они активны во ВКонтакте, и здесь сильнее всего работает преимущество «без химии, за два дня». Второй — офисы: заказывают повторно. Свадьбы — пока без отдельной рекламы, только в общем контенте.</div>
-
-<h2>Шаг 4. Используйте сегменты в работе</h2>
-<ul class="tight">
-<li><b>Контент.</b> В контент-плане отметьте, для какого сегмента каждая публикация. Следите, чтобы главный сегмент получал больше всего внимания.</li>
-<li><b>Реклама.</b> Отдельная группа объявлений и отдельные креативы для каждого сегмента. Мамам — торт с героем мультфильма, офисам — «доставим завтра к 10:00».</li>
-<li><b>Посадочная.</b> Если возможно, отдельные страницы или разделы меню для разных сегментов.</li>
-<li><b>Аналитика.</b> Считайте заявки и продажи по сегментам — так видно, куда вкладывать больше.</li>
-</ul>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Делить только по полу и возрасту.</li>
-<li>Слишком много сегментов: 10 групп невозможно вести. Обычно хватает 2–4.</li>
-<li>Выделить сегменты и продолжать говорить со всеми одинаково.</li>
-<li>Не выбрать приоритет и распылить бюджет.</li>
-</ul>`},
+`,lock:["По каким признакам делить", "Шаг 1. Найдите группы в данных", "Шаг 2. Опишите каждый сегмент", "Шаг 3. Выберите приоритет", "Шаг 4. Используйте сегменты в работе", "Частые ошибки"]},
 
 'market':{sec:'strategy',t:'Анализ рынка',lvl:'m',time:'14 мин',upd:'16 декабря 2026',
 lead:'Как быстро оценить рынок, на котором работает клиент: спрос, сезонность, тенденции и ограничения. Без дорогих исследований, с бесплатными инструментами.',
@@ -6296,62 +4748,7 @@ body:`
 <h2>Что такое позиционирование</h2>
 <p><b>Позиционирование</b> — то, какое место бренд занимает в голове клиента по сравнению с конкурентами. Это ответ на вопрос клиента: «Почему я должен выбрать именно вас?»</p>
 <p>Позиционирование не придумывают в отрыве от реальности. Оно должно опираться на то, что важно аудитории, что компания действительно умеет и чего нет у конкурентов.</p>
-<div class="note"><b>Три круга.</b> Хорошее позиционирование лежит на пересечении трёх вопросов: что важно клиенту, в чём мы сильны и чем мы отличаемся от конкурентов. Если чего-то одного нет — позиционирование не сработает.</div>
-
-<h2>Способы отстроиться от конкурентов</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Основа</th><th>Пример</th></tr></thead>
-<tbody>
-<tr><td>Скорость</td><td>Торт за два дня, когда у конкурентов неделя</td></tr>
-<tr><td>Аудитория</td><td>Фитнес-клуб только для женщин после 40</td></tr>
-<tr><td>Цена</td><td>Самый доступный вариант с понятным качеством</td></tr>
-<tr><td>Экспертиза</td><td>Юристы только по спорам с застройщиками</td></tr>
-<tr><td>Подход</td><td>Онлайн-школа, где учат только через разговорную практику</td></tr>
-<tr><td>Ценности</td><td>Магазин одежды только из переработанных материалов</td></tr>
-<tr><td>Место</td><td>Кофейня, куда можно прийти с собакой</td></tr>
-</tbody></table></div>
-<p>Чем уже и конкретнее позиционирование, тем легче его запомнить. Страх «отпугнуть остальных» обычно преувеличен.</p>
-
-<h2>Коммуникационная платформа</h2>
-<p>Это документ, в котором записано, что и как бренд говорит. Им пользуются все, кто создаёт контент. Структура:</p>
-<div class="tpl">${[
-['Бизнес-задача','Что должно измениться в бизнесе.'],
-['Аудитория и сегменты','Кто они, что для них важно, что мешает.'],
-['Инсайт','Неочевидная правда о клиенте, на которой строится коммуникация. Например: «Мама боится, что не успеет к празднику, и стесняется заказывать в последний момент».'],
-['Позиционирование','Одно предложение: кому, что, чем отличаемся.'],
-['Ключевое сообщение','Главная мысль, которую должен запомнить человек.'],
-['Доказательства','Факты, которые подтверждают сообщение: цифры, процессы, отзывы.'],
-['Характер и tone of voice','Как бренд говорит, что можно и нельзя.'],
-['Визуальный стиль','Цвета, шрифты, стиль фото и видео.'],
-['Каналы','Где и в каком формате говорим с каждым сегментом.']
-].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-
-<h2>Пример: пекарня</h2>
-<div class="ex">
-<b>Инсайт:</b> люди вспоминают о торте за пару дней до праздника и боятся, что везде уже поздно.<br>
-<b>Позиционирование:</b> семейная пекарня, которая делает торт из настоящих продуктов за два дня.<br>
-<b>Ключевое сообщение:</b> «Ещё не поздно — успеем к вашему празднику».<br>
-<b>Доказательства:</b> 48 часов от заказа до готового торта, состав без заменителей, 2 000 тортов за прошлый год. <small>Цифры условные.</small><br>
-<b>Tone of voice:</b> тёплый, на «вы», без восклицательных знаков в каждом предложении, без слов «уникальный» и «эксклюзивный».<br>
-<b>Каналы:</b> ВКонтакте — витрина и заказы, Telegram — канал для постоянных клиентов со свежей выпечкой дня.
-</div>
-
-<h2>Как проверить позиционирование</h2>
-<ul class="tight check">
-<li>Понятно человеку, который ничего не знает о компании</li>
-<li>Важно для аудитории — подтверждено исследованием</li>
-<li>Правда — компания действительно это делает</li>
-<li>Отличается — конкурент не может сказать то же самое</li>
-<li>Можно показать в контенте каждую неделю</li>
-</ul>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Позиционирование, которое подходит всем: «качественно, быстро, недорого».</li>
-<li>Обещание, которое компания не выполняет. Соцсети быстро это покажут в комментариях.</li>
-<li>Документ, который лежит в папке и не используется.</li>
-</ul>
-<div class="note"><b>Позиционирование для себя, а не для компании:</b> «<a href="#m-personal-brand">Личный бренд эксперта</a>».</div>`},
+`,lock:["Способы отстроиться от конкурентов", "Коммуникационная платформа", "Пример: пекарня", "Как проверить позиционирование", "Частые ошибки"]},
 
 'cjm':{sec:'strategy',t:'Путь клиента и воронки продаж',lvl:'m',time:'15 мин',upd:'16 декабря 2026',
 lead:'Как человек проходит путь от «впервые услышал» до «купил и рекомендует», что ему нужно на каждом этапе и какой контент и реклама помогают двигаться дальше.',
@@ -6359,61 +4756,7 @@ body:`
 <h2>Что такое путь клиента</h2>
 <p>Человек редко покупает с первого касания. Сначала он узнаёт о проблеме или продукте, потом выбирает, сомневается, сравнивает, покупает, а потом либо возвращается и рекомендует, либо забывает.</p>
 <p><b>Путь клиента</b> (его ещё называют CJM — customer journey map, карта пути клиента) описывает эти этапы. <b>Воронка продаж</b> показывает, сколько людей переходит с одного этапа на следующий. Воронкой её называют потому, что на каждом этапе людей становится меньше.</p>
-
-<h2>Этапы пути</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Этап</th><th>Что в голове у человека</th><th>Что ему нужно</th><th>Пример у пекарни</th></tr></thead>
-<tbody>
-<tr><td>Осознание</td><td>«У дочки день рождения через неделю, нужен торт»</td><td>Узнать, что есть решение и вы</td><td>Видит в ленте ролик с тортом в виде замка из мультфильма</td></tr>
-<tr><td>Интерес</td><td>«Интересно, а что они ещё делают?»</td><td>Больше информации, примеры</td><td>Заходит в сообщество, смотрит фото тортов</td></tr>
-<tr><td>Выбор</td><td>«А не подведут? Сколько стоит? Успеют?»</td><td>Ответы на сомнения, отзывы, цены, сроки</td><td>Читает отзывы, смотрит закреп с ценами и сроками</td></tr>
-<tr><td>Покупка</td><td>«Как заказать?»</td><td>Простой способ купить</td><td>Пишет в сообщения, получает быстрый ответ</td></tr>
-<tr><td>Использование</td><td>«Понравилось ли?»</td><td>Хороший опыт, забота</td><td>Получает торт вовремя, видит, что он как на эскизе</td></tr>
-<tr><td>Возврат и рекомендация</td><td>«Закажу ещё и расскажу подруге»</td><td>Повод вернуться и поделиться</td><td>Подписывается на канал, получает напоминание через год, оставляет отзыв</td></tr>
-</tbody></table></div>
-
-<h2>Какой контент нужен на каждом этапе</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Этап</th><th>Контент и инструменты</th></tr></thead>
-<tbody>
-<tr><td>Осознание</td><td>Охватные клипы, таргет на широкую аудиторию, посевы, блогеры</td></tr>
-<tr><td>Интерес</td><td>Полезные посты, примеры работ, истории, оформленное сообщество</td></tr>
-<tr><td>Выбор</td><td>Отзывы, кейсы, ответы на частые вопросы, цены, сравнения, ретаргетинг</td></tr>
-<tr><td>Покупка</td><td>Понятная кнопка, быстрые ответы, чат-бот, лёгкая оплата</td></tr>
-<tr><td>Использование</td><td>Инструкции, забота, ответы на вопросы</td></tr>
-<tr><td>Возврат</td><td>Рассылки, закрытый канал, программа лояльности, просьба об отзыве</td></tr>
-</tbody></table></div>
-<div class="note"><b>Главная мысль.</b> Нельзя продавать всем одинаково. Человеку, который только узнал о вас, рано предлагать «купи сейчас». А тому, кто уже выбирает, бесполезно рассказывать общие вещи — ему нужны ответы на сомнения.</div>
-
-<h2>Как считать воронку</h2>
-<p>Для каждого этапа выберите цифру и посчитайте, сколько людей переходит дальше.</p>
-<div class="scroll"><table>
-<thead><tr><th>Этап</th><th>Метрика</th><th>Пример</th><th>Переход</th></tr></thead>
-<tbody>
-<tr><td>Увидели рекламу</td><td>Охват</td><td>40 000</td><td>—</td></tr>
-<tr><td>Перешли в сообщество</td><td>Клики</td><td>600</td><td>1,5%</td></tr>
-<tr><td>Написали в сообщения</td><td>Заявки</td><td>90</td><td>15%</td></tr>
-<tr><td>Заказали торт</td><td>Заказы</td><td>45</td><td>50%</td></tr>
-<tr><td>Заказали повторно за год</td><td>Повторные заказы</td><td>15</td><td>33%</td></tr>
-</tbody></table></div>
-<p><small>Цифры условные.</small></p>
-<p>Самое полезное в воронке — найти этап, где теряется больше всего людей, и чинить именно его. Если из 90 написавших заказали только 10, проблема не в рекламе, а в том, как отвечают на сообщения.</p>
-
-<h2>Как составить путь клиента для своего проекта</h2>
-<ol class="steps">
-<li><div><b>Возьмите один сегмент</b>Для разных сегментов путь разный.</div></li>
-<li><div><b>Опишите этапы</b>Что человек думает, делает и чувствует на каждом.</div></li>
-<li><div><b>Найдите точки контакта</b>Где человек встречается с брендом: реклама, сообщество, сообщения, отзывы.</div></li>
-<li><div><b>Найдите барьеры</b>Что может остановить человека на каждом этапе.</div></li>
-<li><div><b>Подберите решения</b>Какой контент или действие снимает каждый барьер.</div></li>
-</ol>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Весь контент только для одного этапа — например, только продающие посты.</li>
-<li>Забывать про этапы после покупки: повторные продажи часто дешевле новых.</li>
-<li>Не считать переходы и не знать, где теряются люди.</li>
-</ul>`},
+`,lock:["Этапы пути", "Какой контент нужен на каждом этапе", "Как считать воронку", "Как составить путь клиента для своего проекта", "Частые ошибки"]},
 
 'niches':{sec:'strategy',t:'SMM по нишам: магазин, услуги, онлайн-школа, локальный бизнес',lvl:'p',time:'14 мин',upd:'16 декабря 2026',
 lead:'Разбор: чем отличается SMM для разных типов бизнеса — какие задачи, площадки, контент и метрики обычно работают и где частые ловушки.',
@@ -6609,57 +4952,7 @@ body:`
 <li><div><b>Работа с аудиторией</b>Отвечаем на комментарии и сообщения.</div></li>
 <li><div><b>Аналитика и отчёт</b>Считаем результаты, делаем выводы и корректируем план.</div></li>
 </ol>
-<p>Ниже — что происходит на каждом этапе на примере. Пример условный.</p>
-<div class="ex"><b>Пример.</b> SMM-специалист Маша берёт новый проект — семейную пекарню с двумя точками в Нижнем Новгороде. Пекарня хочет, чтобы больше людей заказывали торты на праздники.</div>
-
-<h2>Этап 1. Бриф</h2>
-<p><b>Что это.</b> Бриф — анкета или встреча, где вы узнаёте у клиента всё нужное для работы.</p>
-<p><b>Что узнать.</b> Чем занимается бизнес, какой главный продукт, кто клиенты, кто конкуренты, какая цель, какой бюджет, что уже пробовали и что сработало, какие есть ограничения — например, о чём нельзя говорить.</p>
-<p><b>Результат.</b> Заполненный бриф и понятная цель. Список вопросов — в материале «<a href="#m-brief">Бриф: что спросить у клиента</a>».</p>
-<div class="ex"><b>У Маши.</b> На встрече выяснилось: торты на заказ дают больше всего прибыли, но о них мало кто знает — все думают, что пекарня продаёт только хлеб. Цель: 60 заказов тортов в месяц через соцсети. Бюджет на рекламу — 30 000 ₽ в месяц.</div>
-
-<h2>Этап 2. Анализ</h2>
-<p><b>Что делать.</b> Посмотреть соцсети клиента: что публикуется, какая реакция, откуда приходят клиенты. Изучить 5–10 конкурентов: что они делают, что у них работает. Поговорить с клиентами или почитать отзывы, чтобы понять, что для людей важно.</p>
-<p><b>Результат.</b> Короткий документ с выводами: кто аудитория, что у конкурентов, какие есть возможности.</p>
-<div class="ex"><b>У Маши.</b> В отзывах люди чаще всего хвалят натуральный состав и то, что торт можно заказать за два дня. Конкуренты публикуют только фото тортов, а процесс и людей никто не показывает.</div>
-
-<h2>Этап 3. Стратегия</h2>
-<p><b>Что решить.</b> На каких площадках работать, кому и что рассказывать, какие рубрики вести, как продвигаться, по каким цифрам оценивать результат.</p>
-<p><b>Результат.</b> Документ со стратегией, согласованный с клиентом.</p>
-<div class="ex"><b>У Маши.</b> Площадки — ВКонтакте и Telegram. Главная идея: «Торт из настоящих продуктов за два дня». Рубрики: процесс приготовления, истории заказов, отзывы, сезонные предложения. Реклама — таргет на жителей района в радиусе 3 км и ретаргетинг. Главная метрика — число заказов тортов.</div>
-
-<h2>Этап 4. Подготовка</h2>
-<p><b>Что делать.</b> Оформить сообщество и канал: обложку, описание, меню, закреплённый пост с ценами и способом заказа. Настроить аналитику: UTM-метки, учёт заказов из соцсетей. Подготовить маркировку рекламы.</p>
-<p><b>Результат.</b> Площадки готовы принимать людей из рекламы.</p>
-
-<h2>Этап 5. Контент-план и производство</h2>
-<p><b>Что делать.</b> Составить план публикаций на месяц: даты, темы, форматы. Подготовить тексты, фото и видео или поставить задачи исполнителям. Согласовать с клиентом.</p>
-<p><b>Результат.</b> Контент-план и готовые публикации на неделю-две вперёд.</p>
-<div class="note"><b>Совет.</b> Делайте контент заранее, хотя бы на неделю. Тогда неожиданные задачи не сорвут публикации.</div>
-
-<h2>Этап 6. Продвижение</h2>
-<p>Без продвижения публикации видят в основном нынешние подписчики. Чтобы приходили новые люди, запускают рекламу, закупают посевы, сотрудничают с блогерами. Подробно — в разделе «<a href="#s-ads">Реклама и посевы</a>».</p>
-
-<h2>Этап 7. Работа с аудиторией</h2>
-<p>Отвечать на комментарии и сообщения нужно быстро — особенно на вопросы о покупке. Негатив не удалять, а отвечать по делу. Подробно — в разделе «<a href="#s-audience">Работа с аудиторией</a>».</p>
-
-<h2>Этап 8. Аналитика и отчёт</h2>
-<p><b>Что делать.</b> Раз в месяц собрать цифры, сравнить с целью, понять, что сработало, а что нет, и предложить план на следующий месяц.</p>
-<p><b>Результат.</b> Отчёт для клиента и скорректированный план.</p>
-<div class="ex"><b>У Маши.</b> За первый месяц — 38 заказов тортов из 60 запланированных. Лучше всего сработали видео процесса и реклама на район. Хуже всего — посты с акциями. В следующем месяце Маша увеличивает долю видео и убирает акционные посты.</div>
-
-<h2>Какие документы получаются</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Документ</th><th>Когда</th><th>Зачем</th></tr></thead>
-<tbody>
-<tr><td>Бриф</td><td>В начале</td><td>Зафиксировать задачу и вводные</td></tr>
-<tr><td>Анализ</td><td>В начале</td><td>Понять аудиторию и конкурентов</td></tr>
-<tr><td>Стратегия</td><td>В начале, пересматривается раз в квартал</td><td>Договориться о целях и подходе</td></tr>
-<tr><td>Контент-план</td><td>Каждый месяц</td><td>Планировать публикации</td></tr>
-<tr><td>Медиаплан</td><td>Перед рекламой</td><td>Распределить рекламный бюджет</td></tr>
-<tr><td>Отчёт</td><td>Каждый месяц</td><td>Показать результат и следующие шаги</td></tr>
-</tbody></table></div>
-<p>Шаблоны этих документов — в разделе «<a href="#s-tools">Инструменты и ИИ</a>».</p>`},
+`,lock:["Этап 1. Бриф", "Этап 2. Анализ", "Этап 3. Стратегия", "Этап 4. Подготовка", "Этап 5. Контент-план и производство", "Этап 6. Продвижение", "Этап 7. Работа с аудиторией", "Этап 8. Аналитика и отчёт", "Какие документы получаются"]},
 
 'trends':{sec:'start',t:'Тренды SMM 2027',lvl:'m',time:'7 мин',upd:'16 декабря 2026',
 lead:'Направления, которые заметно влияют на SMM в России, и как отличить настоящий тренд от моды на неделю. Список обновляем по мере изменений.',
@@ -6739,57 +5032,7 @@ body:`
 <li><div><b>Обучение</b>Курсы и образование — кратко.</div></li>
 <li><div><b>Ссылка на портфолио</b>Обязательно и на видном месте.</div></li>
 </ol>
-
-<h2>Шаг 2. Опишите опыт через результаты</h2>
-<p>Самая частая ошибка — перечислять обязанности. Работодатель и так знает, что SMM-специалист пишет посты. Ему важно, к чему это привело.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Слабо</th><th>Сильнее</th></tr></thead>
-<tbody>
-<tr><td>Вела сообщество ВКонтакте</td><td>Вела сообщество пекарни во ВКонтакте: за 4 месяца число заказов тортов через соцсети выросло с 15 до 50 в месяц</td></tr>
-<tr><td>Настраивала таргет</td><td>Запустила таргет на район: цена заявки снизилась с 700 до 380 ₽ за 2 месяца тестов</td></tr>
-<tr><td>Писала тексты</td><td>Написала 120 постов и 30 сценариев клипов, три ролика набрали больше 100 тысяч просмотров</td></tr>
-</tbody></table></div>
-<p>Формула: <mark>что сделал + для кого + какой результат в цифрах</mark>. Цифры должны быть правдой: их часто проверяют на собеседовании. <small>Цифры в таблице — пример.</small></p>
-
-<h2>Шаг 3. Соберите портфолио</h2>
-<p>Портфолио — это подборка ваших работ с объяснением, что вы делали и что получилось. Удобные форматы: страница на сайте, документ, презентация или Telegram-канал.</p>
-<p>Для каждого проекта:</p>
-<ul class="tight">
-<li><b>Задача</b> — что нужно было сделать.</li>
-<li><b>Что сделали</b> — ваш вклад, а не всей команды.</li>
-<li><b>Примеры</b> — скриншоты постов, видео, рекламных объявлений.</li>
-<li><b>Результат</b> — цифры: было → стало.</li>
-</ul>
-<p>Удобно оформлять проекты по той же схеме, что и кейсы: см. «<a href="#m-case-template">Шаблон разбора кейса</a>».</p>
-
-<h2>Если нет коммерческого опыта</h2>
-<ul class="tight">
-<li><b>Учебные проекты.</b> Задания из курсов и раздела «<a href="#s-cases">Кейсы и практика</a>»: контент-план, медиаплан, аудит.</li>
-<li><b>Свой проект.</b> Заведите канал или сообщество на интересную вам тему и ведите его по всем правилам. Это лучший способ показать навыки.</li>
-<li><b>Знакомые.</b> Помогите знакомому бизнесу: мастеру, кафе, магазину. Договоритесь, что можно показать результаты.</li>
-<li><b>Разборы.</b> Сделайте аудит соцсетей известного бренда с предложениями, как их улучшить.</li>
-</ul>
-<div class="note warn"><b>Осторожно с чужими данными.</b> Если показываете работу для клиента, спросите разрешения. Внутренние цифры, бюджеты и данные клиентов без согласия не публикуйте.</div>
-
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Резюме на три страницы. Достаточно одной-двух.</li>
-<li>Список обязанностей без результатов.</li>
-<li>Портфолио без пояснений: картинки есть, а что сделано и зачем — непонятно.</li>
-<li>Ошибки и опечатки. Для человека, который пишет тексты, это особенно заметно.</li>
-<li>Одно резюме на все вакансии. Подстраивайте «о себе» и порядок навыков под вакансию.</li>
-</ul>
-
-<h2>Чек-лист</h2>
-<ul class="tight check">
-<li>Заголовок — одна понятная должность</li>
-<li>Есть короткий абзац о себе</li>
-<li>Опыт описан через результаты в цифрах</li>
-<li>Навыки конкретные</li>
-<li>Ссылка на портфолио на видном месте</li>
-<li>В портфолио у каждого проекта есть задача, вклад, примеры и результат</li>
-<li>Нет опечаток, объём — не больше двух страниц</li>
-</ul>`},
+`,lock:["Шаг 2. Опишите опыт через результаты", "Шаг 3. Соберите портфолио", "Если нет коммерческого опыта", "Частые ошибки", "Чек-лист"]},
 
 'jobs':{sec:'start',t:'Где искать вакансии и заказы',lvl:'b',time:'6 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка: где искать работу в штате и заказы на фрилансе, и как повысить шансы на отклик.',
@@ -6879,61 +5122,7 @@ lead:'Как посчитать стоимость ведения соцсете
 body:`
 <h2>Почему нельзя просто взять цену у конкурентов</h2>
 <p>Цены на рынке отличаются в разы, и за одинаковыми словами «ведение соцсетей» стоит разный объём работы. Если взять чужую цену, легко оказаться в ситуации, когда вы работаете по 60 часов в неделю, а денег хватает едва-едва. Поэтому сначала посчитайте свою цену, а потом сравните с рынком.</p>
-
-<h2>Способ 1. От времени</h2>
-<p>Самый понятный способ для начала.</p>
-<ol class="steps">
-<li><div><b>Решите, сколько хотите зарабатывать</b>Сумма в месяц «на руки» с учётом налогов и расходов на сервисы.</div></li>
-<li><div><b>Посчитайте рабочие часы</b>Сколько часов в месяц вы реально работаете на клиентов. Не все рабочие часы оплачиваемые: часть уходит на поиск клиентов, обучение, переписку.</div></li>
-<li><div><b>Получите стоимость часа</b>Желаемый доход ÷ оплачиваемые часы.</div></li>
-<li><div><b>Оцените проект в часах</b>Сколько часов в месяц займёт конкретный проект.</div></li>
-<li><div><b>Умножьте</b>Часы проекта × стоимость часа.</div></li>
-</ol>
-<div class="ex"><b>Пример.</b> Маша хочет получать 100 000 ₽ в месяц. Налог как самозанятой и сервисы — около 10 000 ₽, значит, нужно 110 000 ₽. Она работает 120 часов в месяц, но оплачиваемых из них около 90. Стоимость часа: 110 000 ÷ 90 ≈ 1 220 ₽. Проект пекарни занимает примерно 30 часов в месяц: 30 × 1 220 ≈ 36 600 ₽. <small>Все цифры условные.</small></div>
-
-<h2>Как оценить проект в часах</h2>
-<p>Распишите всё, что входит в работу за месяц:</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Задача</th><th>Как оценить</th></tr></thead>
-<tbody>
-<tr><td>Контент-план</td><td>Сколько часов уходит на план на месяц</td></tr>
-<tr><td>Посты</td><td>Время на один пост × количество</td></tr>
-<tr><td>Видео</td><td>Сценарий, съёмка, монтаж × количество</td></tr>
-<tr><td>Реклама</td><td>Настройка, тесты, ежедневная проверка</td></tr>
-<tr><td>Ответы аудитории</td><td>Сколько времени в день × рабочие дни</td></tr>
-<tr><td>Созвоны и переписка</td><td>Часто 10–20% всего времени — не забывайте их</td></tr>
-<tr><td>Отчёт</td><td>Сбор цифр, анализ, оформление</td></tr>
-</tbody></table></div>
-<p>Первые месяцы записывайте, сколько времени реально уходит на каждую задачу. Через пару месяцев оценки станут точными.</p>
-
-<h2>Способ 2. Пакеты</h2>
-<p>Удобно предлагать клиентам 2–3 готовых пакета с разным объёмом работ. Клиенту проще выбрать, а вам — продавать.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Пакет</th><th>Что входит</th></tr></thead>
-<tbody>
-<tr><td>Старт</td><td>Одна площадка, 8–10 постов в месяц, отчёт</td></tr>
-<tr><td>Стандарт</td><td>Две площадки, посты и клипы, ответы на сообщения, отчёт</td></tr>
-<tr><td>Рост</td><td>Всё из «Стандарта» плюс реклама и работа с блогерами</td></tr>
-</tbody></table></div>
-<p>Цену каждого пакета считайте способом 1. Пакет с рекламой не включает сам рекламный бюджет: его клиент оплачивает отдельно.</p>
-
-<h2>Способ 3. От ценности для клиента</h2>
-<p>Когда у вас есть кейсы и вы можете показать, сколько денег приносит ваша работа, цену можно привязывать к результату для клиента, а не к часам. Например, если реклама приносит клиенту 50 заказов в месяц, работа стоит дороже, чем просто «настройка таргета». Этот способ подходит опытным специалистам.</p>
-
-<h2>Что ещё учесть</h2>
-<ul class="tight">
-<li><b>Налоги.</b> Закладывайте налог в цену заранее.</li>
-<li><b>Сервисы.</b> Планировщики, графические редакторы, нейросети, музыка.</li>
-<li><b>Предоплата.</b> Работайте по предоплате хотя бы частично.</li>
-<li><b>Повышение цены.</b> Пересматривайте цену раз в полгода-год и при росте объёма задач.</li>
-</ul>
-<h2>Частые ошибки</h2>
-<ul class="tight">
-<li>Брать первую попавшуюся цену с рынка.</li>
-<li>Не учитывать созвоны, переписку и правки.</li>
-<li>Включать рекламный бюджет в свою оплату — потом сложно объяснить, сколько стоит работа, а сколько реклама.</li>
-<li>Не повышать цену годами.</li>
-</ul>`},
+`,lock:["Способ 1. От времени", "Как оценить проект в часах", "Способ 2. Пакеты", "Способ 3. От ценности для клиента", "Что ещё учесть", "Частые ошибки"]},
 
 'biz-eval':{sec:'start',t:'Для бизнеса: как оценить работу специалиста',lvl:'b',time:'7 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка для владельцев бизнеса: по каким признакам понять, хорошо ли работает SMM-специалист или агентство, и какие вопросы задавать.',
@@ -6950,26 +5139,7 @@ body:`
 <li>Специалист честно говорит, что не сработало, и предлагает, что изменить</li>
 <li>На вопросы аудитории отвечают быстро</li>
 </ul>
-<h2>Тревожные признаки</h2>
-<ul class="tight">
-<li>Отчёт состоит только из лайков и подписчиков, без связи с продажами.</li>
-<li>Резкий рост подписчиков без роста реакций — возможна накрутка.</li>
-<li>Специалист не может объяснить, зачем нужен тот или иной пост.</li>
-<li>Нет доступа к рекламному кабинету и статистике у самого бизнеса.</li>
-<li>Реклама без пометки «Реклама» и erid.</li>
-<li>Обещания гарантированного числа продаж в первый месяц.</li>
-</ul>
-<h2>Вопросы, которые стоит задать</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Вопрос</th><th>Хороший ответ</th></tr></thead>
-<tbody>
-<tr><td>Какая цель на этот месяц и как мы её измеряем?</td><td>Конкретная цифра и способ подсчёта</td></tr>
-<tr><td>Сколько стоит нам одна заявка из соцсетей?</td><td>Цифра или объяснение, как её посчитают</td></tr>
-<tr><td>Что сработало лучше всего и почему?</td><td>Конкретные публикации или объявления с цифрами</td></tr>
-<tr><td>Что не сработало и что меняем?</td><td>Честный разбор и план</td></tr>
-<tr><td>Кто маркирует рекламу?</td><td>Понятный ответ: через какой ОРД и кто передаёт отчёты</td></tr>
-</tbody></table></div>
-<div class="note"><b>Важно.</b> Рекламные кабинеты, сообщества и каналы должны принадлежать бизнесу, а специалист — получать доступ к ним. Тогда при смене подрядчика вы ничего не потеряете.</div>`},
+`,lock:["Тревожные признаки", "Вопросы, которые стоит задать"]},
 
 'biz-find':{sec:'start',t:'Для бизнеса: как найти подрядчика',lvl:'b',time:'7 мин',upd:'16 декабря 2026',
 lead:'Шпаргалка для владельцев бизнеса: фрилансер или агентство, где искать, как проверить и что прописать в договоре.',
@@ -6982,33 +5152,7 @@ body:`
 <tr><td>Агентство</td><td>Нужна команда: стратегия, контент, видео, реклама</td><td>Узнайте, кто конкретно будет вести ваш проект</td></tr>
 <tr><td>Сотрудник в штате</td><td>SMM нужен постоянно и в большом объёме</td><td>Нужно ставить задачи и контролировать результат самим</td></tr>
 </tbody></table></div>
-<h2>Где искать</h2>
-<ul class="tight">
-<li>Рекомендации знакомых предпринимателей.</li>
-<li>Рейтинги агентств и профильные каталоги.</li>
-<li>hh.ru и Telegram-каналы с вакансиями.</li>
-<li>Посмотрите, кто ведёт соцсети компаний, которые вам нравятся.</li>
-</ul>
-<h2>Как проверить</h2>
-<ol class="steps">
-<li><div><b>Кейсы</b>Попросите 2–3 кейса из похожей сферы: задача, что сделали, результат в цифрах.</div></li>
-<li><div><b>Отзывы</b>Свяжитесь с прошлыми клиентами, если это возможно.</div></li>
-<li><div><b>Вопросы о вашем бизнесе</b>Хороший подрядчик на первой встрече больше спрашивает, чем рассказывает о себе.</div></li>
-<li><div><b>Предложение</b>Попросите коротко описать, как он видит работу над вашим проектом.</div></li>
-<li><div><b>Пробный период</b>Начните с одного-двух месяцев, прежде чем заключать долгий договор.</div></li>
-</ol>
-<h2>Что прописать в договоре</h2>
-<ul class="tight check">
-<li>Цель и показатели, по которым оцениваем работу</li>
-<li>Объём работ и что в него не входит</li>
-<li>Сроки, порядок согласования и число правок</li>
-<li>Отчётность: как часто и в каком виде</li>
-<li>Права на созданный контент</li>
-<li>Аккаунты и рекламные кабинеты принадлежат бизнесу</li>
-<li>Кто отвечает за маркировку рекламы</li>
-<li>Порядок оплаты и расторжения</li>
-</ul>
-<p>Подробнее о договоре — в разделе «<a href="#s-law">Закон и маркировка</a>».</p>`},
+`,lock:["Где искать", "Как проверить", "Что прописать в договоре"]},
 
 
 'ad-ban':{sec:'law',t:'Запрет рекламы в Telegram и YouTube с 1 января 2027 года',lvl:'b',time:'8 мин',upd:'17 декабря 2026',
@@ -7584,24 +5728,7 @@ body:`
 <li><div><b>Показы</b>Показы = клики ÷ CTR.</div></li>
 <li><div><b>Бюджет</b>Бюджет = показы ÷ 1000 × CPM, где CPM — цена тысячи показов.</div></li>
 </ol>
-<h2>Калькулятор</h2>
-<div class="test" id="calc"></div>
-<h2>Откуда брать цифры</h2>
-<ul class="tight">
-<li><b>Свои прошлые кампании</b> — самый надёжный источник.</li>
-<li><b>Прогноз рекламного кабинета</b> — многие кабинеты показывают ожидаемый охват и цену при настройке аудитории.</li>
-<li><b>Тест</b> — если данных нет, запустите небольшую кампанию и посчитайте по факту.</li>
-</ul>
-<p>Цифры по умолчанию в калькуляторе — пример для иллюстрации, а не средние по рынку. Подставьте свои.</p>
-<h2>Проверьте окупаемость</h2>
-<p>Посчитайте предельную цену заявки: сколько вы можете заплатить, чтобы остаться в плюсе. Если средний чек 10 000 ₽, маржа 40% и в продажу превращается каждая четвёртая заявка, одна заявка приносит 10 000 × 0,4 ÷ 4 = 1 000 ₽ прибыли до рекламы. Значит, заявка дороже 1 000 ₽ работает в минус. <small>Пример условный.</small></p>
-<h2>Что заложить сверху</h2>
-<ul class="tight">
-<li>Запас на тесты, пока вы ищете рабочие связки.</li>
-<li>Производство креативов и посадочной.</li>
-<li>Оплата специалиста или агентства.</li>
-<li>Если вы распространяете рекламу — сбор 3% с доходов от интернет-рекламы. Кто его платит, разберём в отдельном материале.</li>
-</ul>`},
+`,lock:["Калькулятор", "Откуда брать цифры", "Проверьте окупаемость", "Что заложить сверху"]},
 
 'mediaplan':{sec:'ads',t:'Медиаплан рекламной кампании',lvl:'m',time:'10 мин',upd:'17 декабря 2026',
 lead:'Коротко: медиаплан — таблица, где для каждой площадки и формата записаны период, бюджет и ожидаемые показатели. Он нужен, чтобы согласовать план до запуска и сравнить с фактом после.',
@@ -7613,31 +5740,7 @@ body:`
 <li>Распределить деньги между площадками и этапами.</li>
 <li>После кампании сравнить план и факт и понять, где ошиблись в прогнозе.</li>
 </ul>
-<h2>Какие столбцы нужны</h2>
-<div class="tpl">${[
-['Площадка и формат','VK Реклама, посевы в сообществах, блогеры; лента, сторис, клипы.'],
-['Аудитория','Кому показываем: сегмент, гео, интересы, ретаргетинг.'],
-['Период','Даты запуска и окончания, этап: тест, масштабирование, поддержка.'],
-['Бюджет','Сумма на площадку и формат за период.'],
-['Модель оплаты и цена','CPM, CPC или фиксированная цена размещения.'],
-['Показы и охват','Сколько раз покажем и скольким людям.'],
-['Клики и CTR','Ожидаемый интерес к креативу.'],
-['Конверсии и CPL','Заявки или продажи и цена одной.'],
-['Маркировка','Кто регистрирует креатив в ОРД.']
-].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-<h2>Пример строки</h2>
-<div class="scroll"><table>
-<thead><tr><th>Площадка</th><th>Период</th><th>Бюджет</th><th>CPM</th><th>Показы</th><th>CTR</th><th>Клики</th><th>CR</th><th>Заявки</th></tr></thead>
-<tbody><tr><td>VK Реклама, лента</td><td>1–28 февраля</td><td>60 000 ₽</td><td>200 ₽</td><td>300 000</td><td>0,8%</td><td>2 400</td><td>4%</td><td>96</td></tr></tbody>
-</table></div>
-<p><small>Цифры условные, для примера расчёта.</small></p>
-<h2>Как планировать по этапам</h2>
-<ol class="steps">
-<li><div><b>Тест</b>Небольшой бюджет на несколько площадок и связок. Цель — найти, что работает.</div></li>
-<li><div><b>Масштабирование</b>Деньги переходят в лучшие связки, остальное отключаем.</div></li>
-<li><div><b>Поддержка</b>Стабильный бюджет, регулярное обновление креативов, ретаргетинг.</div></li>
-</ol>
-<p>Потренироваться можно в задании «Медиаплан рекламной кампании на 3 месяца» в разделе «<a href="#s-cases">Кейсы и практика</a>».</p>`}
+`,lock:["Какие столбцы нужны", "Пример строки", "Как планировать по этапам"]}
 };
 
 const CD={leads:100,cr:4,ctr:0.8,cpm:200};
@@ -7759,7 +5862,7 @@ function home(){
  </div></section>
  <section class="band routes" id="routes"><div class="wrap">
   <h2>Маршруты обучения</h2>
-  <p class="rlead">Выберите, кто вы, — и проходите материалы по порядку.</p><div class="rgrid">${R.map(r=>`<a class="route rcard" href="#r-${r.id}"><h3>${r.t}</h3><p class="rd">${r.d}</p><p class="rm">${rmeta(r)}</p><span class="rbtn">Смотреть маршрут →</span></a>`).join('')}</div>
+  <p class="rlead">Выберите, кто вы, — и проходите материалы по порядку.</p><div class="rgrid">${R.map(r=>`<a class="route rcard" href="#r-${r.id}"><h3>${r.t}</h3><p class="rd">${r.d}</p><p class="rm">${rmeta(r)}</p><p class="rprice"><b>${rub(r.p)}</b><span>${opn(rfree(r))}</span></p><span class="rbtn">Смотреть маршрут →</span></a>`).join('')}</div>
  </div></section>
  <section class="band"><div class="wrap">
   <div class="author"><img src="emil.jpg" alt="Эмиль Валиуллин" loading="lazy"><div><h3>Кто пишет в «Вслух»?</h3><p>Эмиль Валиуллин, SMM-специалист и контент-мейкер. Ролики «Йоги с Дашей» набрали больше 4,5 млн просмотров, а охват проекта с нуля вырос на 329,5% без рекламы.</p></div><a class="go" href="#about">Об авторе →</a></div>
@@ -7775,6 +5878,11 @@ function home(){
  </div></section>`;
 }
 
+const LK='<svg class="lk" viewBox="0 0 16 16" role="img" aria-label="Закрыто"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v7H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>';
+const isLock=id=>!!(A[id]&&A[id].lock);
+const rub=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
+const rfree=r=>r.m.filter(x=>!isLock(x)).length;
+const opn=n=>pm(n)+(n%10===1&&n%100!==11?' открыт':' открыто');
 const rmeta=r=>`${pm(r.m.length)} · около ${(Math.round(r.m.reduce((n,id)=>n+parseInt(A[id].time),0)/60*2)/2).toLocaleString('ru-RU')} ч`;
 function routePage(id){
  const r=R.find(x=>x.id===id); if(!r) return home();
@@ -7785,7 +5893,8 @@ function routePage(id){
   <div class="meta"><span class="tag" style="background:var(--lime);color:var(--graph)">${rmeta(r)}</span></div>
  </div></section>
  <section class="band"><div class="wrap">
-  <ol class="rsteps">${r.m.map((id,i)=>{const [m,s]=mm(id);const a=A[id];return `<li><a href="#m-${id}"><span class="rn">${i+1}</span><span class="rt"><b>${a.t}</b><small>${a.lead}</small></span><span class="rtags"><span class="tag kd">${m?KD[m[2]]:''}</span><span class="tag">${a.time}</span></span></a></li>`}).join('')}</ol>
+  <div class="buy"><div><b>${rub(r.p)}</b><p>Сейчас открыто ${pm(rfree(r))}, ещё ${r.m.length-rfree(r)} — после покупки. Доступ на 12 месяцев.</p></div><div class="buy-go"><a href="${tgLink(`Хочу маршрут «${r.t}» за ${rub(r.p)}.`)}" target="_blank" rel="noopener">Хочу этот маршрут</a><small>Оплату скоро подключим. Напишите, и мы сообщим, когда откроем доступ.</small></div></div>
+  <ol class="rsteps">${r.m.map((id,i)=>{const [m,s]=mm(id);const a=A[id];return `<li><a href="#m-${id}"><span class="rn">${i+1}</span><span class="rt"><b>${a.t}</b><small>${a.lead}</small></span><span class="rtags">${isLock(id)?`<span class="tag lkt">${LK}В маршруте</span>`:`<span class="tag ok">Открыто</span>`}<span class="tag kd">${m?KD[m[2]]:''}</span><span class="tag">${a.time}</span></span></a></li>`}).join('')}</ol>
   ${refs(r.id)}
   <h2 style="margin-top:40px">Другие маршруты</h2>
   <div class="rother">${R.filter(x=>x.id!==id).map(x=>`<a href="#r-${x.id}">${x.t} →</a>`).join('')}</div>
@@ -7800,7 +5909,7 @@ function section(id){
  <section class="band"><div class="wrap">
   <div class="kinds">${Object.entries(KD).filter(([k])=>s.m.some(m=>m[2]===k)).map(([k,v])=>`<span class="tag kd">${v} · ${s.m.filter(m=>m[2]===k).length}</span>`).join('')}</div>
   <div class="mlist">${s.m.map(m=>m[3]
-   ?`<a class="mrow" href="#m-${m[3]}"><b>${m[0]}</b><span class="tag kd">${KD[m[2]]}</span><span class="tag lvl">${LV[m[1]]}</span></a>`
+   ?`<a class="mrow" href="#m-${m[3]}"><b>${m[0]}</b>${isLock(m[3])?`<span class="tag lkt">${LK}В маршруте</span>`:''}<span class="tag kd">${KD[m[2]]}</span><span class="tag lvl">${LV[m[1]]}</span></a>`
    :`<div class="mrow"><b style="font-weight:600">${m[0]}</b><span class="tag kd">${KD[m[2]]}</span><span class="tag lvl">${LV[m[1]]}</span><span class="tag">В плане</span></div>`).join('')}</div>
  </div></section>`;
 }
@@ -7842,6 +5951,10 @@ function docPage(id){
    <aside><div class="box"><h3>Документы</h3>${Object.entries(DOCS).map(([k,x])=>k===id?`<p><b>${x.s}</b></p>`:`<p><a href="#${k}">${x.s}</a></p>`).join('')}</div></aside>
   </div></section>`;
 }
+function lockBox(id,a){
+ const rs=R.filter(r=>r.m.includes(id));
+ return `<div class="lockb"><p class="lock-t">${LK}Продолжение — в маршруте</p>${a.lock.length?`<p>Что ещё внутри:</p><ul>${a.lock.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="lock-r">${rs.map(r=>`<a href="#r-${r.id}"><span><b>${r.t}</b>${pm(r.m.length)} · ${rub(r.p)}</span><i>Смотреть маршрут →</i></a>`).join('')}</div></div>`;
+}
 function article(id){
  const a=A[id]; if(!a) return home();
  const s=sec(a.sec);
@@ -7853,7 +5966,7 @@ function article(id){
   <div class="meta">${me?`<span class="tag kd">${KD[me[2]]}</span>`:''}<span class="tag">${LV[a.lvl]}</span><span class="tag">${a.time}</span><span class="tag">Обновлено ${a.upd}</span></div>
  </div></section>
  <section class="band"><div class="wrap art">
-  <main>${a.body}<a class="cp-strip" href="#plan"><span><b>Контент-план на неделю под вашу нишу</b>Восемь ниш: от кафе до товаров на Wildberries.</span><i>Выбрать нишу →</i></a></main>
+  <main>${a.body}${a.lock?lockBox(id,a):`<a class="cp-strip" href="#plan"><span><b>Контент-план на неделю под вашу нишу</b>Восемь ниш: от кафе до товаров на Wildberries.</span><i>Выбрать нишу →</i></a>`}</main>
   <aside>${socBox(id)}
    ${rel.length?`<div class="box"><h3>Ещё в разделе</h3>${rel.map(m=>`<p><a href="#m-${m[3]}">${m[0]}</a></p>`).join('')}</div>`:''}
    <div class="box"><h3>Раздел</h3><p style="margin:0"><a href="#s-${s.id}">${s.t}</a></p><span style="color:var(--mute);font-size:15px">${pm(s.m.length)}</span></div>
@@ -7909,7 +6022,7 @@ function drawHits(){
  Object.entries(A).map(([k,a])=>[k,a,(a.t+' '+a.lead+' '+a.body).toLowerCase().split(q).length-1]).filter(x=>x[2]).sort((x,y)=>y[2]-x[2]).forEach(([k,a,c])=>{const m=sec(a.sec).m.find(m=>m[3]===k);m&&add(m,sec(a.sec),3)});
  out.sort((a,b)=>a[2]-b[2]);
  box.className='hits';box.hidden=false;
- box.innerHTML=out.length?out.slice(0,4).map(([m,s])=>`<a href="${m[3]?'#m-'+m[3]:'#s-'+s.id}">${m[0]}<small>${s.t} · ${KD[m[2]]}</small></a>`).join(''):`<a href="#s-ads">Ничего не нашлось<small>Попробуйте другое слово. Всего материалов: ${total}</small></a>`;
+ box.innerHTML=out.length?out.slice(0,4).map(([m,s])=>`<a href="${m[3]?'#m-'+m[3]:'#s-'+s.id}">${m[0]}<small>${s.t} · ${KD[m[2]]}${isLock(m[3])?' · в маршруте':''}</small></a>`).join(''):`<a href="#s-ads">Ничего не нашлось<small>Попробуйте другое слово. Всего материалов: ${total}</small></a>`;
 }
 
 function render(){
