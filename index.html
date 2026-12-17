@@ -89,6 +89,15 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .ab-gal figure:first-child{grid-row:span 2}
 .ab-gal img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
 .ab-gal figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(21,21,28,.78);color:#fff;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;line-height:1.35}
+.ab-book{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,44px)}
+.ab-book h2{margin-bottom:.35em}
+.ab-book .sub{font-size:18px;line-height:1.55;max-width:680px;margin:0 0 24px}
+.ab-book .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ab-book .opt{background:var(--soft);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.ab-book h3{margin:0 0 8px;font-size:20px}
+.ab-book .opt p{margin:0 0 18px;line-height:1.55}
+.ab-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:auto;padding:0 22px;border-radius:999px;background:var(--lime);color:var(--graph);font-weight:800;text-decoration:none}
+@media(max-width:640px){.ab-book .opts{grid-template-columns:minmax(0,1fr)}.ab-btn{width:100%;padding:0 12px;text-align:center;font-size:15px}}
 .ab-note{font-size:13px;color:var(--mute);margin-top:18px}
 .author{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--card);border-radius:24px;padding:22px 26px}
 .author img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
@@ -6999,6 +7008,7 @@ function socBox(id){
   :`<span><i>${ic}</i>${n}<small>скоро</small></span>`).join('')}</div></div>`;
 }
 
+const BOOK='https://t.me/yaa_1ts';
 function about(){
  const cases=[
   {t:'Йога с Дашей',w:'Январь — май 2026 · преподаватель йоги',
@@ -7036,6 +7046,14 @@ function about(){
   <div class="ab-cases">${cases.map(c=>`<article class="ab-case"><h3>${c.t}</h3><p class="when">${c.w}</p><div><h4>Что делал</h4><ul>${c.d.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="res"><h4>Результат</h4><ul>${c.r.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="lnk">${c.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></article>`).join('')}</div>
   <p class="ab-more">Ещё работал с архитектурным проектом «Архдесант» и банным комплексом «АйсПар», снимаю как фотограф.</p>
  </div></section>
+ <section class="band"><div class="wrap"><div class="ab-book">
+  <h2>Разберём ваш SMM по косточкам</h2>
+  <p class="sub">Без «осталось два места» и «успешного успеха». Смотрим на ваши соцсети и решаем, что делать дальше.</p>
+  <div class="opts">
+   <div class="opt"><h3>Разбор аккаунта</h3><p>Посмотрю профиль, контент и статистику. Покажу, что мешает расти и что исправить в первую очередь.</p><a class="ab-btn" href="${BOOK}" target="_blank" rel="noopener">Записаться на разбор</a></div>
+   <div class="opt"><h3>Консультация</h3><p>Отвечу на ваши вопросы: с чего начать, как выбрать тон общения, что снимать и как читать аналитику.</p><a class="ab-btn" href="${BOOK}" target="_blank" rel="noopener">Записаться на консультацию</a></div>
+  </div>
+ </div></div></section>
  <section class="band"><div class="wrap">
   <h2>За кадром</h2>
   <div class="ab-gal">${gal.map(([f,c])=>`<figure><img src="${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
