@@ -30,8 +30,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0 0 .5em;text-transform:uppercase;hyphens:auto;overflow-wrap:break-word}
-.hero h1{hyphens:manual;font-size:min(56px,9.2cqi);line-height:1.16;margin-bottom:.45em}
+h1,h2{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0 0 .5em;text-transform:uppercase;hyphens:manual;overflow-wrap:normal}
+.hero h1{font-size:min(56px,7.4cqi);line-height:1.16;margin-bottom:.45em}
 h1{font-size:clamp(30px,4.6vw,52px)}h2{font-size:clamp(22px,2.8vw,32px)}
 h3{font-size:18px;font-weight:800;margin:0 0 .5em;line-height:1.25}
 a{color:inherit}p{margin:0 0 1em}
@@ -224,7 +224,7 @@ body.lock{overflow:hidden}
 .mlist{display:grid;gap:8px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:16px 20px;border-radius:18px;background:var(--card);text-decoration:none}
 a.mrow:hover b{text-decoration:underline}
-.mrow b{font-weight:700;font-size:16px;hyphens:auto}
+.mrow b{font-weight:700;font-size:16px}
 .tag{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
 .tag.ok{background:var(--lime);color:var(--graph)}
 @media(max-width:560px){.mrow{gap:8px 10px;padding:14px 16px}.mrow .tag{font-size:12px;padding:3px 9px}}
@@ -366,7 +366,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
  fix=n=>{const a=n.nodeValue;if(!/\s/.test(a)||!/\S/.test(a)||n.parentElement?.closest(SK))return;
   const b=a.replace(P,'$1'+N).replace(U,'$1'+N).replace(W,'$1$2'+N).replace(W,'$1$2'+N);if(b!==a)n.nodeValue=b},
  walk=r=>{if(r.nodeType===3)return fix(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())fix(n)};
- new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)walk(n)}).observe(document,{childList:true,subtree:true})})()
+ /* Слова в заголовках не рвутся: если слово шире колонки, уменьшается шрифт заголовка */
+ fit=()=>{const a=[...document.querySelectorAll('h1,h2')];for(const h of a)h.style.fontSize='';
+  for(const h of a)for(let i=0;i<3&&h.clientWidth&&h.scrollWidth>h.clientWidth;i++)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*h.clientWidth/h.scrollWidth*10)/10+'px'};
+ new MutationObserver(l=>{let f=0;for(const m of l)for(const n of m.addedNodes){walk(n);if(n.nodeType===1&&(n.matches('h1,h2')||n.querySelector('h1,h2')))f=1}if(f)fit()}).observe(document,{childList:true,subtree:true});
+ addEventListener('resize',fit);document.fonts?.addEventListener?.('loadingdone',fit)})()
 </script>
 </head>
 <body>
