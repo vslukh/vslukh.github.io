@@ -89,6 +89,10 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .ab-gal figure:first-child{grid-row:span 2}
 .ab-gal img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
 .ab-gal figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(21,21,28,.78);color:#fff;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;line-height:1.35}
+.band:has(.ab-crumbs,.ab-cases,.ab-book,.ab-gal){padding-block:clamp(16px,2vw,26px)}
+.band:has(.ab-crumbs){padding-top:clamp(24px,3vw,44px)}
+.band:has(.ab-gal){padding-bottom:clamp(32px,5vw,72px)}
+.ab-more{margin-bottom:0}
 .ab-book{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,44px)}
 .ab-book h2{margin-bottom:.35em}
 .ab-book .sub{font-size:18px;line-height:1.55;max-width:680px;margin:0 0 24px}
