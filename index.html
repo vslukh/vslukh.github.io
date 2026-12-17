@@ -7690,7 +7690,7 @@ function cpOut(){
  const p=CP[cpN];
  const days=p?`<div class="cp-days">${p.d.map((d,i)=>`<article class="cp-day"><p class="cp-top"><span>${i?'Вторник':'Понедельник'}</span>${d[0]}</p><h3>${d[1]}</h3><dl><dt>Что снять</dt><dd>${d[2]}</dd><dt>Текст на экране</dt><dd><b>${d[3]}</b></dd><dt>Подпись</dt><dd>${d[4]}</dd><dt>Сторис</dt><dd><ol>${d[5].map(x=>`<li>${x}</li>`).join('')}</ol></dd></dl></article>`).join('')}</div>`:'';
  return `<div class="cp-tabs" role="group" aria-label="Ниша">${CP.map((x,i)=>`<button type="button" data-cp="${i}" aria-pressed="${i===cpN}">${x.t}</button>`).join('')}<button type="button" data-cp="${CP.length}" aria-pressed="${!p}">Другая ниша</button></div>${days}
- <div class="cp-get"><div><h3>${p?'Ещё пять дней пришлю лично':'Не нашли свою нишу?'}</h3><p>${p?'Бесплатно. Напишите мне, и я пришлю план целиком: темы, тексты и сторис до воскресенья.':'Расскажите, чем занимаетесь, и я соберу план на неделю под вас. Тоже бесплатно.'}</p></div><a class="ab-btn" href="${cpLink(cpN)}" target="_blank" rel="noopener">${p?'Получить всю неделю':'Написать в Telegram'}</a></div>`;
+ <div class="cp-get"><div><h3>${p?'Ещё пять дней пришлю лично':'Не нашли свою нишу?'}</h3><p>${p?'Напишите мне, и я пришлю план целиком: темы, тексты и сторис до воскресенья.':'Расскажите, чем занимаетесь, и я соберу план на неделю под вас.'}</p></div><a class="ab-btn" href="${cpLink(cpN)}" target="_blank" rel="noopener">${p?'Получить всю неделю':'Написать в Telegram'}</a></div>`;
 }
 
 function home(){
@@ -7776,7 +7776,7 @@ function article(id){
   <div class="meta">${me?`<span class="tag kd">${KD[me[2]]}</span>`:''}<span class="tag">${LV[a.lvl]}</span><span class="tag">${a.time}</span><span class="tag">Обновлено ${a.upd}</span></div>
  </div></section>
  <section class="band"><div class="wrap art">
-  <main>${a.body}<a class="cp-strip" href="#plan"><span><b>Контент-план на неделю под вашу нишу</b>Бесплатно. Восемь ниш: от кафе до товаров на Wildberries.</span><i>Выбрать нишу →</i></a></main>
+  <main>${a.body}<a class="cp-strip" href="#plan"><span><b>Контент-план на неделю под вашу нишу</b>Восемь ниш: от кафе до товаров на Wildberries.</span><i>Выбрать нишу →</i></a></main>
   <aside>${socBox(id)}
    ${rel.length?`<div class="box"><h3>Ещё в разделе</h3>${rel.map(m=>`<p><a href="#m-${m[3]}">${m[0]}</a></p>`).join('')}</div>`:''}
    <div class="box"><h3>Раздел</h3><p style="margin:0"><a href="#s-${s.id}">${s.t}</a></p><span style="color:var(--mute);font-size:15px">${pm(s.m.length)}</span></div>
